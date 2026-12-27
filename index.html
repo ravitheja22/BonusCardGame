@@ -5,6 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <meta name="description" content="Bonus — trick-taking card game for 2–8 players. Bid exact for a +10 bonus. Play vs robots or friends by room code.">
+<meta name="bonus-build" content="222b83176be0">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#F4F5F7">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Bonus">
+<link rel="apple-touch-icon" href="icon.svg">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect x='14' y='8' width='72' height='84' rx='12' fill='%23FFFFFF' stroke='%235B4CF0' stroke-width='7'/%3E%3Ctext x='50' y='68' font-size='52' text-anchor='middle' fill='%23E5484D' font-family='Arial,sans-serif' font-weight='bold'%3EA%3C/text%3E%3C/svg%3E">
 <title>Bonus — card game</title>
 <!-- Only external dependency: PeerJS (WebRTC signaling broker), inlined below.
@@ -53,7 +61,7 @@ button:focus-visible,input:focus-visible,.handcard:focus-visible{
   padding:calc(10px + env(safe-area-inset-top)) calc(12px + env(safe-area-inset-right))
           calc(10px + env(safe-area-inset-bottom)) calc(12px + env(safe-area-inset-left))}
 .screen{display:flex;flex-direction:column;gap:12px;min-height:calc(100dvh - 20px)}
-.screen.game{gap:8px;height:calc(100dvh - 28px);min-height:0;overflow:hidden}
+.screen.game{gap:8px;height:calc(100dvh - 20px);min-height:0;overflow:hidden}
 .center-screen{align-items:center;justify-content:center;text-align:center}
 .topbar{display:flex;align-items:center;gap:8px;min-height:40px}
 .logo{font-weight:800;letter-spacing:-.01em;font-size:18px}
@@ -68,6 +76,9 @@ button:focus-visible,input:focus-visible,.handcard:focus-visible{
 .tag{text-align:center;color:var(--secondary);font-size:17px;margin:0;font-weight:600}
 .tag.small{font-size:15px}
 .foot{text-align:center;color:var(--secondary);font-size:13px;margin:auto 0 0;padding-top:10px}
+.offlinebar{margin:0;text-align:center;background:var(--chip);color:var(--ink);
+  border:1px solid var(--border);border-radius:999px;padding:8px 14px;
+  font-size:13px;font-weight:700}
 .error{background:#FEF3F2;color:var(--bad);border:1px solid #FECDCA;border-radius:16px;
   padding:12px 14px;font-size:14px;line-height:1.45;margin:0;font-weight:600}
 body.dark .error{background:#2A1512;border-color:#5C2B24;color:#FDA29B}
@@ -133,15 +144,30 @@ body.dark .bigbtn.alt{background:#F4F5F7;color:#17181C}
   border-radius:50%;background:var(--ink);color:var(--bg);font-size:12px;font-weight:800;
   display:flex;align-items:center;justify-content:center;border:2px solid var(--surface)}
 /* game header */
-.gamehead{display:flex;align-items:center;gap:8px;min-height:46px}
-.roundlabel{font-weight:800;font-size:16px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.gamehead{display:flex;align-items:center;gap:6px;min-height:46px}
+.gamehead .iconbtn{padding:7px 10px}
+.roundlabel{font-weight:800;font-size:15px;font-variant-numeric:tabular-nums;white-space:nowrap}
 .roundlabel small{display:block;font-size:12px;color:var(--secondary);font-weight:700}
 .gamehead .spacer{flex:1}
-.trumpmodule{display:flex;align-items:center;gap:9px;background:var(--surface);
-  border:2px solid var(--accent);border-radius:16px;padding:4px 12px 4px 5px}
+.trumpmodule{display:flex;align-items:center;gap:8px;background:var(--surface);
+  border:2px solid var(--accent);border-radius:16px;padding:4px 10px 4px 5px}
 .trumpmodule .tlabel{font-size:12px;font-weight:800;letter-spacing:.1em;color:var(--secondary);
   text-transform:uppercase;line-height:1.15}
-.trumpmodule .tname{font-size:17px;font-weight:800;line-height:1.15;white-space:nowrap}
+.trumpmodule .tname{font-size:16px;font-weight:800;line-height:1.2;white-space:nowrap;
+  display:inline-flex;align-items:center;gap:5px}
+.trumpmodule .tname .suitsvg{width:19px;height:19px}
+/* crisp SVG suits; color follows deck setting + theme */
+.suitsvg{display:inline-block;vertical-align:-.12em;flex:0 0 auto}
+.suitsvg path,.suitsvg circle,.suitsvg polygon{fill:currentColor}
+.suitink0,.suitink3{color:#17181C}
+.suitink1,.suitink2{color:var(--red)}
+body.fourcolor .suitink2{color:#175CD3}
+body.fourcolor .suitink3{color:#067647}
+body.dark .suitink0,body.dark .suitink3{color:#F4F5F7}
+body.dark.fourcolor .suitink2{color:#84ADFF}
+body.dark.fourcolor .suitink3{color:#32D583}
+.bidcontext .suitsvg{width:15px;height:15px;vertical-align:-2px}
+.ledlabel .suitsvg{width:15px;height:15px;vertical-align:-2px}
 .note{margin:0;text-align:center;color:var(--bad);font-size:13px;font-weight:700}
 /* opponents */
 .opponents{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
@@ -178,8 +204,8 @@ body.dark .bigbtn.alt{background:#F4F5F7;color:#17181C}
 .felt{position:relative;flex:1;min-height:150px;border-radius:24px;overflow:hidden;
   background:var(--surface);border:1px solid var(--border)}
 .trumpmark{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
-  font-size:clamp(160px,44vmin,300px);line-height:1;font-weight:800;
   color:rgba(23,24,28,.07);pointer-events:none;z-index:0;user-select:none}
+.trumpmark .suitsvg{width:min(44vmin,300px);height:min(44vmin,300px)}
 body.dark .trumpmark{color:rgba(244,245,247,.08)}
 .trumpmark.redmark{color:rgba(229,72,77,.10)}
 .trumpmark.bluemark{color:rgba(23,92,211,.10)}
@@ -219,10 +245,39 @@ body.fourcolor .card.suit3{color:#067647}
 .card .corner{position:absolute;font-weight:800;line-height:1.05;text-align:center}
 .card .corner.tl{top:4px;left:5px}
 .card .corner.br{bottom:4px;right:5px;transform:rotate(180deg)}
+.card .corner .suitsvg{display:block;width:.95em;height:.95em;margin:1px auto 0}
 .card .pip{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-weight:700}
+.card .pip .suitsvg{width:1em;height:1em}
 .card.trump{outline:2px solid var(--accent);outline-offset:-2px}
-.card.minicard{width:32px;height:44px;border-radius:8px;flex:0 0 auto}
-.card.minicard .corner{font-size:12px}.card.minicard .pip{font-size:17px}
+/* trump face: rank + one large centered suit, nothing else */
+.card.minicard{width:38px;height:53px;border-radius:9px;flex:0 0 auto}
+.card .minirank{position:absolute;top:3px;left:6px;font-weight:800;line-height:1}
+.card.minicard .minirank{font-size:14px}
+.card .minipip{position:absolute;inset:0;display:flex;align-items:center;
+  justify-content:center;padding-top:11px}
+.card.minicard .minipip .suitsvg{width:23px;height:23px}
+/* bidding-stage trump showcase, center panel */
+.felt.bidding{flex:1 1 auto;min-height:118px}
+.trumpshow{position:relative;z-index:1;height:100%;display:flex;align-items:center;
+  justify-content:center;gap:18px;padding:10px 16px}
+@keyframes showIn{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:scale(1)}}
+.trumpshow.reveal{animation:showIn .35s cubic-bezier(.22,.61,.21,1) both}
+.card.showcasecard{width:84px;height:118px;border-radius:14px;flex:0 0 auto;
+  box-shadow:var(--shadow-lift)}
+.card.showcasecard .minirank{font-size:19px;top:6px;left:9px}
+.card.showcasecard .minipip{padding-top:16px}
+.card.showcasecard .minipip .suitsvg{width:52px;height:52px}
+.showcasetext{min-width:0}
+.showlabel{font-size:12px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;
+  color:var(--secondary)}
+.showname{font-size:34px;font-weight:800;line-height:1.1;display:flex;align-items:center;gap:8px;
+  white-space:nowrap}
+.showname .suitsvg{width:30px;height:30px}
+.showsub{color:var(--secondary);font-size:14px;font-weight:600;margin-top:3px}
+.felt.many .card.showcasecard{width:66px;height:92px}
+.felt.many .card.showcasecard .minipip .suitsvg{width:40px;height:40px}
+.felt.many .showname{font-size:28px}
+.felt.many .showname .suitsvg{width:25px;height:25px}
 .card.trickcard{width:56px;height:78px;margin:0 auto}
 .card.trickcard .corner{font-size:15px}.card.trickcard .pip{font-size:28px}
 .card.trickcard.winning{outline:3px solid var(--good);box-shadow:var(--shadow-lift)}
@@ -265,7 +320,7 @@ body.dark .card.handcard.illegal::after{opacity:.62}
 .prompt .who{color:var(--secondary)}
 .myline{display:flex;align-items:center;gap:12px;font-weight:800;padding:0 2px}
 .myline .avatar{width:34px;height:34px;font-size:15px;background:var(--accent)}
-.myname{flex:1 1 0;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:17px}
+.myname{flex:1 1 auto;min-width:64px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:17px}
 .myline .bidfig{flex:0 0 auto;margin-top:0}
 .myline .figcol b{font-size:32px}
 /* bidding sheet + scores */
@@ -335,18 +390,37 @@ body.dark .card.handcard.illegal::after{opacity:.62}
 .felt.many .card.trickcard{width:48px;height:67px}
 .felt.many .card.trickcard .corner{font-size:13px}
 .felt.many .card.trickcard .pip{font-size:24px}
-/* My bidding sheet open: collapse trick panel so hand+trump stay visible. */
-.screen.game.bidding-mine .felt{flex:0 0 46px;min-height:46px}
+/* Bidding: trump showcase owns the center; compress chrome around it so
+   sheet + hand + corner trump all stay visible, even 8 players on SE. */
 .screen.game.bidding-mine .bidsheet{padding:12px 14px 13px}
 .screen.game.bidding-mine .bidbtn{width:50px;height:50px}
 .screen.game.bidding-mine .hand{min-height:84px;padding-top:8px}
 .screen.game.bidding-mine .myline .figcol b{font-size:27px}
-.screen.game.bidding-mine .trumpmark{font-size:84px}
-.screen.game.bidding-mine .feltlabel{font-size:14px}
+.screen.game.bidding-many{gap:6px}
+.screen.game.bidding-many .opp{padding:5px 2px 4px}
+.screen.game.bidding-many .opp .avatar{width:24px;height:24px;font-size:12px}
+.screen.game.bidding-many .oppname{font-size:12px}
+.screen.game.bidding-many .figcol b{font-size:19px}
+.screen.game.bidding-many .figcol small{font-size:12px;margin-top:1px}
+.screen.game.bidding-many .felt.bidding{min-height:96px}
+.screen.game.bidding-many .card.showcasecard{width:60px;height:84px}
+.screen.game.bidding-many .card.showcasecard .minipip .suitsvg{width:36px;height:36px}
+.screen.game.bidding-many .showname{font-size:25px}
+.screen.game.bidding-many .showname .suitsvg{width:22px;height:22px}
+.screen.game.bidding-many .showsub{font-size:12px}
+.screen.game.bidding-many .bidsheet{padding:10px 12px 11px}
+.screen.game.bidding-many .bidtitle{font-size:16px}
+.screen.game.bidding-many .bidcontext{margin:3px 0 8px}
+.screen.game.bidding-many .bidbtn{width:46px;height:46px;font-size:20px}
+.screen.game.bidding-many .needpanel{padding:8px 14px 9px}
+.screen.game.bidding-many .needbig{font-size:22px}
+.screen.game.bidding-many .hand{min-height:76px;padding-top:4px;padding-bottom:2px}
+.screen.game.bidding-many button.card.handcard{width:min(54px,14.5vw)}
+.screen.game.bidding-many .myline .figcol b{font-size:24px}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms!important;animation-delay:0ms!important;
     transition-duration:.01ms!important}
-  .trickslot.collecting,.trumpmark.reveal,.card.trickcard.just-played,
+  .trickslot.collecting,.trumpmark.reveal,.trumpshow.reveal,.card.trickcard.just-played,
   .opp.bidlock,.bidsheet,.modal,.needpanel.celebrate,.card.handcard.shake{animation:none!important}
 }
 @media (max-height:720px){
@@ -724,11 +798,36 @@ function topBar(extra) {
 }
 const rankName = c => ({ 11: "Jack", 12: "Queen", 13: "King", 14: "Ace" }[rankOf(c)] || rankOf(c));
 const cardName = c => `${rankName(c)} of ${SUIT_MANY[suitOf(c)]}`;
+/* Crisp inline SVG suit symbols (text glyphs rendered mushy at small sizes
+   on iPhone). Fill follows currentColor; CSS suitink classes set the color
+   per deck setting / theme. */
+const SUIT_PATHS = [
+  // spade
+  '<path d="M50 4C63 26 88 41 88 61c0 14-10 24-23 24-7 0-12-4-15-9 2 9 6 16 13 20H37c7-4 11-11 13-20-3 5-8 9-15 9-13 0-23-10-23-24C12 41 37 26 50 4z"/>',
+  // heart
+  '<path d="M50 90C21 64 7 47 7 30 7 16 18 6 31 6c10 0 17 6 19 14 2-8 9-14 19-14 13 0 24 10 24 24 0 17-14 34-43 60z"/>',
+  // diamond
+  '<polygon points="50,3 86,50 50,97 14,50"/>',
+  // club
+  '<circle cx="50" cy="29" r="21"/><circle cx="29" cy="59" r="21"/><circle cx="71" cy="59" r="21"/>' +
+  '<path d="M50 56c-2 16-6 30-14 40h28c-8-10-12-24-14-40z"/>',
+];
+function suitSVG(suit, cls) {
+  return `<svg class="suitsvg ${cls || ""}" viewBox="0 0 100 100" aria-hidden="true" focusable="false">${SUIT_PATHS[suit]}</svg>`;
+}
+/* Trump face: rank + ONE large centered suit. No multi-pip layout, no tiny
+   inverted corner — reads instantly at mini and showcase sizes. */
+function trumpFaceHTML(c, cls) {
+  const r = RANK_LABEL[rankOf(c)] || rankOf(c);
+  return `<div class="card suit${suitOf(c)} trump ${cls}" role="img" aria-label="${esc(cardName(c))}">
+    <span class="minirank" aria-hidden="true">${r}</span>
+    <span class="minipip" aria-hidden="true">${suitSVG(suitOf(c))}</span></div>`;
+}
 function cardHTML(c, cls, style, opts) {
   opts = opts || {};
-  const r = RANK_LABEL[rankOf(c)] || rankOf(c), s = SUITS[suitOf(c)];
-  const inner = `<span class="corner tl" aria-hidden="true">${r}<br>${s}</span><span class="pip" aria-hidden="true">${s}</span>
-    <span class="corner br" aria-hidden="true">${r}<br>${s}</span>`;
+  const r = RANK_LABEL[rankOf(c)] || rankOf(c), s = suitSVG(suitOf(c));
+  const inner = `<span class="corner tl" aria-hidden="true">${r}${s}</span><span class="pip" aria-hidden="true">${s}</span>
+    <span class="corner br" aria-hidden="true">${r}${s}</span>`;
   const attrs = `class="card suit${suitOf(c)} ${cls || ""}" ${style ? `style="${style}"` : ""} data-card="${c}"`;
   if (opts.button)
     return `<button type="button" ${attrs} aria-label="${esc(opts.label || cardName(c))}"
@@ -755,6 +854,8 @@ function renderHome(error) {
     ${topBar()}
     <h1 class="title">Bonus<span class="dot">.</span></h1>
     <p class="tag">Bid exact. +10 bonus.</p>
+    ${navigator.onLine === false
+      ? `<p class="offlinebar" role="status">Offline — solo ready. Rooms need internet.</p>` : ""}
     ${error ? `<p class="error">${esc(error)}</p>
       <button class="ghostbtn" data-action="diagnostics">Run connection diagnostics</button>
       <pre class="diag" id="diag" hidden></pre>` : ""}
@@ -1061,7 +1162,7 @@ function renderGame(v) {
       : "You bid first";
     center = `<div class="bidsheet" role="dialog" aria-label="Your bid">
       <div class="bidtitle">How many tricks will you win?</div>
-      <div class="bidcontext">${context}<br>Bid so far <b>${totalBid}</b> of <b>${v.handSize}</b> tricks · trump ${SUITS[v.trumpSuit]} ${SUIT_MANY[v.trumpSuit]}</div>
+      <div class="bidcontext">${context}<br>Bid so far <b>${totalBid}</b> of <b>${v.handSize}</b> tricks · trump <span class="suitink${v.trumpSuit}">${suitSVG(v.trumpSuit)}</span> ${SUIT_MANY[v.trumpSuit]}</div>
       <div class="bidrow">
       ${Array.from({ length: v.handSize + 1 }, (_, b) =>
         `<button class="bidbtn" data-action="bid" data-b="${b}" aria-label="Bid ${b}">${b}</button>`).join("")}
@@ -1071,23 +1172,33 @@ function renderGame(v) {
   }
   const trumpRank = RANK_LABEL[rankOf(v.trumpCard)] || rankOf(v.trumpCard);
   const myBidding = v.phase === "bidding" && v.turn === me;
-  app().innerHTML = `<div class="screen game${myBidding ? " bidding-mine" : ""}">
+  const bidding = v.phase === "bidding";
+  // Bidding stage: trump showcased big in the center panel the whole phase.
+  const showcase = bidding ? `<div class="trumpshow${trumpReveal ? " reveal" : ""}"
+      role="img" aria-label="Trump is ${SUIT_MANY[v.trumpSuit]}, flipped card ${cardName(v.trumpCard)}">
+      ${trumpFaceHTML(v.trumpCard, "showcasecard")}
+      <div class="showcasetext">
+        <div class="showlabel">Trump</div>
+        <div class="showname suitink${v.trumpSuit}">${suitSVG(v.trumpSuit)} ${SUIT_NAMES[v.trumpSuit]}</div>
+        <div class="showsub">${trumpRank} of ${SUIT_MANY[v.trumpSuit]} flipped · out of play</div>
+      </div></div>` : "";
+  app().innerHTML = `<div class="screen game${myBidding ? " bidding-mine" : ""}${bidding ? " bidding-phase" : ""}${bidding && n > 4 ? " bidding-many" : ""}">
     <div class="gamehead">
       <span class="roundlabel">Round ${v.handSize}<small>of ${v.maxHand}</small></span>
       <span class="spacer"></span>
       <button class="iconbtn" data-action="settings" aria-label="Settings">Settings</button>
       <span class="trumpmodule" role="img" aria-label="Trump ${trumpRank} of ${SUIT_MANY[v.trumpSuit]}">
-        ${cardHTML(v.trumpCard, "minicard trump", "", { label: cardName(v.trumpCard) })}
+        ${trumpFaceHTML(v.trumpCard, "minicard")}
         <span><span class="tlabel">Trump</span><br>
-        <span class="tname">${trumpRank}${SUITS[v.trumpSuit]} ${SUIT_NAMES[v.trumpSuit]}</span></span>
+        <span class="tname">${trumpRank} <span class="suitink${v.trumpSuit}">${suitSVG(v.trumpSuit)}</span> ${SUIT_NAMES[v.trumpSuit]}</span></span>
       </span>
     </div>
     ${v.note ? `<p class="note">${esc(v.note)}</p>` : ""}
     <div class="opponents ${n > 4 ? "many" : ""}">${opponents.map(chip).join("")}</div>
     ${(v.phase === "roundEnd" || v.phase === "gameEnd") ? "" :
-      `<div class="felt ${n > 5 ? "many" : ""}"><div class="trumpmark ${markCls}${trumpReveal ? " reveal" : ""}" aria-hidden="true">${SUITS[v.trumpSuit]}</div>
-      ${ledSuit !== null ? `<div class="ledlabel">${SUITS[ledSuit]} ${SUIT_NAMES[ledSuit]} led</div>` : ""}
-      ${trickCards}${trickCards ? "" : `<div class="feltlabel">${v.phase === "bidding" ? "Bidding" : ""}</div>`}</div>`}
+      `<div class="felt ${n > 5 ? "many" : ""}${bidding ? " bidding" : ""}"><div class="trumpmark ${markCls}${trumpReveal ? " reveal" : ""}" aria-hidden="true">${suitSVG(v.trumpSuit)}</div>
+      ${ledSuit !== null ? `<div class="ledlabel"><span class="suitink${ledSuit}">${suitSVG(ledSuit)}</span> ${SUIT_NAMES[ledSuit]} led</div>` : ""}
+      ${bidding ? showcase : trickCards}</div>`}
     ${myBidding ? "" : needPanelHTML(v)}
     ${center}
     ${myBidding ? "" : `<div class="promptrow"><span class="prompt status" aria-live="polite">${esc(promptText(v))}</span>
@@ -1136,11 +1247,11 @@ function animateGame(v, fx) {
       el.animate([{ transform: "scale(.82)", opacity: 0 }, { transform: "scale(1)", opacity: 1 }],
         { duration: 320, delay: 100 + i * 55, easing: ease, fill: "backwards" });
     });
-    const tc = document.querySelector(".trumpbox .minicard");
-    if (tc) tc.animate(
-      [{ transform: "rotateY(88deg) scale(.8)", opacity: .4 },
-       { transform: "rotateY(0deg) scale(1)", opacity: 1 }],
-      { duration: 400, delay: 140, easing: ease, fill: "backwards" });
+    document.querySelectorAll(".trumpmodule .minicard, .trumpshow .showcasecard")
+      .forEach(tc => tc.animate(
+        [{ transform: "rotateY(88deg) scale(.8)", opacity: .4 },
+         { transform: "rotateY(0deg) scale(1)", opacity: 1 }],
+        { duration: 400, delay: 140, easing: ease, fill: "backwards" }));
   }
   // Played cards travel from hand / opponent chip to their trick spot.
   fx.newCards.forEach((p, k) => {
@@ -1743,8 +1854,11 @@ document.addEventListener("click", e => {
   else if (a === "resume") resumeSolo();
   else if (a === "discardSave") { store.del("bonusSoloSave"); renderHome(); }
   else if (a === "solo") startSolo(myName(), store.get("bonusSeats", 4));
-  else if (a === "create") hostRoom(myName());
-  else if (a === "join") joinRoom(myName(), $("#code").value);
+  else if (a === "create" || a === "join") {
+    if (navigator.onLine === false) renderHome("Rooms need internet. Solo works offline.");
+    else if (a === "create") hostRoom(myName());
+    else joinRoom(myName(), $("#code").value);
+  }
   else if (a === "copy") {
     const link = inviteLink();
     const done = () => { btn.textContent = "Copied"; setTimeout(() => btn.textContent = "Copy invite link", 2000); };
@@ -1800,6 +1914,23 @@ window.__bonusDemo = function (kind) {
     S = { mode: "solo", muted: !!SETTINGS.muted, timers: [], demo: true, note: "",
       seats: mkSeats(["Ravi", "Bolt", "Pixel", "Nova", "Echo", "Gizmo", "Orbit", "Vega"]) };
     S.g = createGame(8, 7); S.g.handSize = 5; startRound(S.g, rng); // 6 cards, I bid first
+    renderGame(viewFor(0)); return;
+  }
+  if (kind === "bidding4") {
+    // Ravi's Dec 27 screenshot: round 3, trump 5♦, Nova bid 0, Ravi to bid,
+    // hand 3♦ 6♠ J♣.
+    S = { mode: "solo", muted: !!SETTINGS.muted, timers: [], demo: true, note: "",
+      seats: mkSeats(["Ravi", "Bolt", "Pixel", "Nova"]) };
+    S.g = createGame(4, 2); S.g.handSize = 2; startRound(S.g, rng); // 3 cards
+    const C = (suit, rank) => suit * 13 + (rank - 2);
+    S.g.trumpCard = C(2, 5); S.g.trumpSuit = 2;
+    S.g.hands = [
+      [C(2, 3), C(0, 6), C(3, 11)],
+      [C(0, 14), C(1, 13), C(3, 4)],
+      [C(1, 14), C(2, 12), C(0, 9)],
+      [C(3, 14), C(1, 7), C(2, 10)],
+    ];
+    applyBid(S.g, 3, 0); // Nova bids first (left of dealer Pixel), then Ravi
     renderGame(viewFor(0)); return;
   }
   if (kind === "info4") {
@@ -1913,6 +2044,18 @@ window.__bonusDemo = function (kind) {
 
 applySettings();
 renderHome();
+/* Offline PWA: register the service worker (same-origin, relative to this
+   page's folder so /BonusCardGame/ works). Silently skipped on file:// —
+   the standalone copy just plays solo without caching. */
+if ("serviceWorker" in navigator && /^https?:$/.test(location.protocol)) {
+  const base = location.pathname.endsWith("/")
+    ? location.pathname
+    : location.pathname.slice(0, location.pathname.lastIndexOf("/") + 1);
+  navigator.serviceWorker.register(base + "sw.js", { scope: base, updateViaCache: "none" })
+    .catch(() => {});
+}
+window.addEventListener("online", () => { if (S.mode === "home") renderHome(); });
+window.addEventListener("offline", () => { if (S.mode === "home") renderHome(); });
 }
 </script>
 </body>

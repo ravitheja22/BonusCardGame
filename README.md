@@ -49,4 +49,19 @@ that reports whether your browser can gather direct and relay candidates.
 ## Files
 
 - `index.html` — the whole game, one self-contained file.
+- `sw.js` + `manifest.webmanifest` + `icon.svg` — offline/PWA support.
 - `.nojekyll` — tells GitHub Pages to serve files as-is.
+
+## Offline play (airplane mode)
+
+Bonus is a PWA. Open it once while online (ideally **Add to Home Screen**),
+and solo-vs-robots then works fully offline — settings and an in-progress
+solo game are kept on the device. Friend rooms need internet; offline, the
+game says so instead of hanging.
+
+Updates: the service worker (`sw.js`) precaches the game under a cache name
+stamped by `build.py` from a hash of the sources, so every push gets a fresh
+cache. `index.html` is stale-while-revalidate — an online reload serves the
+cached game instantly and fetches the newest build in the background, so the
+next load is current. You are never stuck on a stale build for more than one
+extra load.
