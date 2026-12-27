@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <meta name="description" content="Bonus — trick-taking card game for 2–8 players. Bid exact for a +10 bonus. Play vs robots or friends by room code.">
-<meta name="bonus-build" content="222b83176be0">
+<meta name="bonus-build" content="2d0315978e03">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#F4F5F7">
 <meta name="mobile-web-app-capable" content="yes">
@@ -245,7 +245,7 @@ body.fourcolor .card.suit3{color:#067647}
 .card .corner{position:absolute;font-weight:800;line-height:1.05;text-align:center}
 .card .corner.tl{top:4px;left:5px}
 .card .corner.br{bottom:4px;right:5px;transform:rotate(180deg)}
-.card .corner .suitsvg{display:block;width:.95em;height:.95em;margin:1px auto 0}
+/* no corner suit pips: rank corners + one centered suit, nothing overlaps */
 .card .pip{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-weight:700}
 .card .pip .suitsvg{width:1em;height:1em}
 .card.trump{outline:2px solid var(--accent);outline-offset:-2px}
@@ -279,7 +279,7 @@ body.fourcolor .card.suit3{color:#067647}
 .felt.many .showname{font-size:28px}
 .felt.many .showname .suitsvg{width:25px;height:25px}
 .card.trickcard{width:56px;height:78px;margin:0 auto}
-.card.trickcard .corner{font-size:15px}.card.trickcard .pip{font-size:28px}
+.card.trickcard .corner{font-size:15px}.card.trickcard .pip{font-size:30px}
 .card.trickcard.winning{outline:3px solid var(--good);box-shadow:var(--shadow-lift)}
 @keyframes justPlayed{
   0%{box-shadow:0 0 0 3px var(--accent),var(--shadow-lift)}
@@ -288,7 +288,7 @@ body.fourcolor .card.suit3{color:#067647}
 .hand{display:flex;justify-content:center;align-items:flex-end;padding:16px 2px 8px;min-height:108px}
 button.card.handcard{width:min(70px,17.5vw);aspect-ratio:5/7;flex:0 0 auto;touch-action:none;
   cursor:pointer;transition:transform .25s cubic-bezier(.22,.61,.21,1),box-shadow .25s ease}
-.card.handcard .corner{font-size:16px}.card.handcard .pip{font-size:31px}
+.card.handcard .corner{font-size:16px}.card.handcard .pip{font-size:34px}
 .card.handcard.legal{transform:translateY(-10px)}
 .card.handcard.selected{transform:translateY(-26px);outline:3px solid var(--accent);
   outline-offset:-1px;box-shadow:var(--shadow-lift);z-index:30!important}
@@ -382,14 +382,14 @@ body.dark .card.handcard.illegal::after{opacity:.62}
 .tutbody .tutbig{font-size:30px;font-weight:800;display:block;margin-bottom:6px}
 @media (min-width:700px){
   .card.trickcard{width:66px;height:93px}
-  .card.trickcard .corner{font-size:17px}.card.trickcard .pip{font-size:34px}
-  .card.handcard .corner{font-size:18px}.card.handcard .pip{font-size:35px}
+  .card.trickcard .corner{font-size:17px}.card.trickcard .pip{font-size:36px}
+  .card.handcard .corner{font-size:18px}.card.handcard .pip{font-size:38px}
   .title{font-size:68px}
   .needbig{font-size:32px}
 }
 .felt.many .card.trickcard{width:48px;height:67px}
 .felt.many .card.trickcard .corner{font-size:13px}
-.felt.many .card.trickcard .pip{font-size:24px}
+.felt.many .card.trickcard .pip{font-size:25px}
 /* Bidding: trump showcase owns the center; compress chrome around it so
    sheet + hand + corner trump all stay visible, even 8 players on SE. */
 .screen.game.bidding-mine .bidsheet{padding:12px 14px 13px}
@@ -416,6 +416,7 @@ body.dark .card.handcard.illegal::after{opacity:.62}
 .screen.game.bidding-many .needbig{font-size:22px}
 .screen.game.bidding-many .hand{min-height:76px;padding-top:4px;padding-bottom:2px}
 .screen.game.bidding-many button.card.handcard{width:min(54px,14.5vw)}
+.screen.game.bidding-many .card.handcard .pip{font-size:26px}
 .screen.game.bidding-many .myline .figcol b{font-size:24px}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms!important;animation-delay:0ms!important;
@@ -427,7 +428,7 @@ body.dark .card.handcard.illegal::after{opacity:.62}
   .screen.game{gap:6px}
   .hand{min-height:92px;padding-top:12px}
   button.card.handcard{width:min(60px,15.5vw)}
-  .card.handcard .pip{font-size:27px}
+  .card.handcard .pip{font-size:29px}
   .felt{min-height:118px}
   .needpanel{padding:9px 14px 10px}
   .needbig{font-size:24px}
@@ -825,9 +826,12 @@ function trumpFaceHTML(c, cls) {
 }
 function cardHTML(c, cls, style, opts) {
   opts = opts || {};
+  /* Minimal face: rank corners only + ONE large centered suit. No corner
+     suit pips — at trick-card size they ran diagonally into the center
+     suit and overlapped into a blob (Ravi, Dec 27). */
   const r = RANK_LABEL[rankOf(c)] || rankOf(c), s = suitSVG(suitOf(c));
-  const inner = `<span class="corner tl" aria-hidden="true">${r}${s}</span><span class="pip" aria-hidden="true">${s}</span>
-    <span class="corner br" aria-hidden="true">${r}${s}</span>`;
+  const inner = `<span class="corner tl" aria-hidden="true">${r}</span><span class="pip" aria-hidden="true">${s}</span>
+    <span class="corner br" aria-hidden="true">${r}</span>`;
   const attrs = `class="card suit${suitOf(c)} ${cls || ""}" ${style ? `style="${style}"` : ""} data-card="${c}"`;
   if (opts.button)
     return `<button type="button" ${attrs} aria-label="${esc(opts.label || cardName(c))}"
@@ -1952,6 +1956,27 @@ window.__bonusDemo = function (kind) {
     S.g.phase = "playing"; S.g.leader = 2; S.g.turn = 0; S.g.trickNo = 1;
     S.g.trick = [{ seat: 2, card: C(1, 4), cut: false },
                  { seat: 3, card: C(1, 10), cut: false }];
+    renderGame(viewFor(0)); return;
+  }
+  if (kind === "clubs4") {
+    // Ravi's Dec 27 screenshot: round 3, trump 6♠, clubs led 8♣ 6♣ K♣,
+    // Ravi to play holding 10♠ 4♥ 6♦ (no clubs).
+    S = { mode: "solo", muted: !!SETTINGS.muted, timers: [], demo: true, note: "",
+      seats: mkSeats(["Ravi", "Bolt", "Pixel", "Nova"]) };
+    S.g = createGame(4, 0); S.g.handSize = 2; startRound(S.g, rng); // 3 cards
+    const C = (suit, rank) => suit * 13 + (rank - 2);
+    S.g.trumpCard = C(0, 6); S.g.trumpSuit = 0;
+    S.g.bids = [1, 1, 0, 1]; S.g.tricks = [0, 0, 0, 0];
+    S.g.hands = [
+      [C(0, 10), C(1, 4), C(2, 6)],
+      [C(0, 14), C(1, 13)],
+      [C(1, 14), C(2, 12)],
+      [C(0, 13), C(2, 14)],
+    ];
+    S.g.phase = "playing"; S.g.leader = 1; S.g.turn = 0; S.g.trickNo = 1;
+    S.g.trick = [{ seat: 1, card: C(3, 8), cut: false },
+                 { seat: 2, card: C(3, 6), cut: false },
+                 { seat: 3, card: C(3, 13), cut: false }];
     renderGame(viewFor(0)); return;
   }
   if (kind === "play8") {
