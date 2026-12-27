@@ -94,16 +94,24 @@ input{-webkit-user-select:text;user-select:text}
   width:32px;height:32px;font-size:18px;cursor:pointer;flex:0 0 auto}
 /* game table */
 .tableinfo{display:flex;align-items:center;gap:10px}
-.trumpbox{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--muted);line-height:1.25}
-.trumpbox b{color:var(--cream);font-size:14px}
+.trumpbox{display:flex;align-items:center;gap:8px;font-size:11px;color:var(--muted);line-height:1.25;
+  background:rgba(0,0,0,.28);border:1.5px solid rgba(255,217,104,.55);border-radius:14px;padding:4px 10px 4px 5px}
+.trumpbox b{color:var(--gold);font-size:16px;letter-spacing:.02em}
+.trumpsuit{font-family:Georgia,"Times New Roman",serif;font-size:30px;line-height:1;color:var(--cream)}
+.trumpsuit.red{color:#ff8a7a}
 .status{flex:1;text-align:center;font-weight:800;font-size:15px}
 .note{margin:0;text-align:center;color:var(--gold);font-size:13px;font-weight:700}
 .opponents{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
 .opp{background:rgba(0,0,0,.25);border:2px solid rgba(255,255,255,.14);border-radius:14px;
-  padding:7px 10px;min-width:104px;max-width:170px;flex:1 1 104px;text-align:center}
+  padding:7px 10px;min-width:104px;max-width:170px;flex:1 1 104px;text-align:center;
+  transition:border-color .45s ease,background-color .45s ease,transform .45s ease,box-shadow .45s ease}
 .opponents.many .opp{min-width:82px;flex-basis:82px;padding:5px 6px}
-.opp.turn{border-color:var(--gold);background:rgba(255,217,104,.16)}
-.opp.won{border-color:#7be495}
+.opp.turn{border-color:var(--gold);background:rgba(255,217,104,.16);transform:scale(1.035);
+  box-shadow:0 0 14px rgba(255,217,104,.35)}
+.opp.won{border-color:#7be495;background:rgba(123,228,149,.16);transform:scale(1.035);
+  box-shadow:0 0 16px rgba(123,228,149,.45)}
+@keyframes bidPulse{0%{transform:scale(1)}35%{transform:scale(1.06)}100%{transform:scale(1)}}
+.opp.bidlock,.myline.bidlock{animation:bidPulse .65s ease}
 .oppname{font-weight:800;font-size:14px;display:flex;align-items:center;justify-content:center;gap:5px}
 .oppnametext{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .oppname .aitag,.oppname .dealer{flex:0 0 auto}
@@ -112,16 +120,29 @@ input{-webkit-user-select:text;user-select:text}
 .dealer{display:inline-block;background:var(--cream);color:var(--ink);border-radius:50%;
   width:17px;height:17px;line-height:17px;font-size:11px;font-weight:800;text-align:center}
 .oppbacks{display:flex;align-items:center;justify-content:center;gap:4px;color:var(--muted);font-size:12px;font-weight:700}
-.felt{position:relative;flex:1;min-height:150px;border-radius:24px;
+.felt{position:relative;flex:1;min-height:150px;border-radius:24px;overflow:hidden;
   background:radial-gradient(90% 90% at 50% 50%,rgba(255,255,255,.07),rgba(0,0,0,.14));
   border:2px solid rgba(255,255,255,.14)}
-.feltlabel{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
-  color:rgba(255,246,234,.5);font-weight:800;font-size:20px;letter-spacing:.08em;text-transform:uppercase}
+.trumpmark{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+  font-family:Georgia,"Times New Roman",serif;font-size:clamp(170px,46vmin,320px);line-height:1;
+  color:rgba(255,217,104,.22);pointer-events:none;z-index:0;user-select:none}
+.trumpmark.redmark{color:rgba(255,96,80,.30)}
+@keyframes trumpMarkIn{from{opacity:0;transform:scale(.9)}to{opacity:1;transform:scale(1)}}
+.trumpmark.reveal{animation:trumpMarkIn .7s cubic-bezier(.22,.61,.21,1) both}
+.feltlabel{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;z-index:1;
+  pointer-events:none;text-shadow:0 1px 6px rgba(0,0,0,.45);
+  color:rgba(255,246,234,.65);font-weight:800;font-size:20px;letter-spacing:.08em;text-transform:uppercase}
 .trickslot{position:absolute;transform:translate(-50%,-50%);text-align:center;z-index:2}
 .trickname{font-size:11px;font-weight:700;color:var(--muted);margin-top:2px;
   text-shadow:0 1px 2px rgba(0,0,0,.6);max-width:76px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .cutbadge{position:absolute;top:-10px;right:-16px;background:var(--red);color:#fff;font-size:11px;
   font-weight:800;border-radius:999px;padding:2px 8px;transform:rotate(10deg);box-shadow:var(--shadow)}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+.trickslot.arriving .trickname,.trickslot.arriving .cutbadge{animation:fadeIn .5s ease .3s both}
+@keyframes collectSweep{
+  from{transform:translate(-50%,-50%) scale(1) rotate(0deg);opacity:1}
+  to{transform:translate(calc(-50% + var(--dx,0px)),calc(-50% + var(--dy,0px))) scale(.5) rotate(var(--rot,0deg));opacity:0}}
+.trickslot.collecting{animation:collectSweep .7s cubic-bezier(.45,0,.75,.4) forwards}
 /* cards */
 .card{position:relative;background:var(--card);border-radius:8px;border:1px solid #cfc8b8;
   box-shadow:0 2px 5px rgba(0,0,0,.35);font-family:Georgia,"Times New Roman",serif}
@@ -139,9 +160,17 @@ input{-webkit-user-select:text;user-select:text}
 .card.trickcard{width:54px;height:76px;margin:0 auto}
 .card.trickcard .corner{font-size:14px}.card.trickcard .pip{font-size:27px}
 .card.trickcard.winner{outline:3px solid #7be495;box-shadow:0 0 14px rgba(123,228,149,.8)}
+@keyframes justPlayed{
+  0%{box-shadow:0 0 0 3px var(--gold),0 0 22px rgba(255,217,104,.95)}
+  100%{box-shadow:0 2px 5px rgba(0,0,0,.35)}}
+.card.trickcard.just-played{animation:justPlayed 1s ease-out}
+@keyframes winnerGlow{
+  from{box-shadow:0 2px 5px rgba(0,0,0,.35)}
+  to{box-shadow:0 0 0 3px #7be495,0 0 20px rgba(123,228,149,.9)}}
+.card.trickcard.winner{animation:winnerGlow .6s ease .5s both}
 .hand{display:flex;justify-content:center;align-items:flex-end;padding:14px 2px 10px;min-height:104px}
 .card.handcard{width:min(68px,17vw);aspect-ratio:5/7;flex:0 0 auto;touch-action:none;
-  transition:transform .12s ease}
+  transition:transform .35s cubic-bezier(.22,.61,.21,1),opacity .3s ease,box-shadow .3s ease}
 .card.handcard .corner{font-size:15px}.card.handcard .pip{font-size:30px}
 .card.handcard.legal{transform:translateY(-13px);cursor:pointer;
   box-shadow:0 0 0 2px var(--gold),0 8px 14px rgba(0,0,0,.45)}
@@ -153,8 +182,9 @@ input{-webkit-user-select:text;user-select:text}
 .bidtitle{text-align:center;font-weight:800;margin-bottom:10px}
 .bidrow{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
 .bidbtn{width:56px;height:56px;font-size:22px;font-weight:800;border-radius:14px;cursor:pointer;
-  background:var(--cream);color:var(--ink);border:0;box-shadow:var(--shadow)}
-.bidbtn:active{transform:translateY(2px);box-shadow:none;background:var(--gold)}
+  background:var(--cream);color:var(--ink);border:0;box-shadow:var(--shadow);
+  transition:transform .18s ease,background-color .18s ease,box-shadow .18s ease}
+.bidbtn:active{transform:translateY(2px) scale(.94);box-shadow:none;background:var(--gold)}
 .scorepanel{background:rgba(0,0,0,.34);border:1px solid rgba(255,255,255,.2);border-radius:18px;
   padding:14px;display:flex;flex-direction:column;gap:12px;overflow-y:auto}
 .scoretitle{text-align:center;font-size:21px;font-weight:800}
@@ -179,6 +209,12 @@ input{-webkit-user-select:text;user-select:text}
   .card.trickcard .corner{font-size:16px}.card.trickcard .pip{font-size:33px}
   .card.handcard .corner{font-size:17px}.card.handcard .pip{font-size:34px}
   .title{font-size:68px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-delay:0ms!important;
+    transition-duration:.01ms!important}
+  .trickslot.collecting,.trumpmark.reveal,.card.trickcard.just-played,
+  .card.trickcard.winner,.opp.bidlock,.myline.bidlock{animation:none!important}
 }
 @media (max-height:700px){
   .hand{min-height:88px;padding-top:10px}
@@ -469,6 +505,14 @@ const app = () => $("#app");
 const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const ROBOT_NAMES = ["Bolt", "Pixel", "Nova", "Echo", "Gizmo", "Orbit", "Vega"];
 const PEER_PREFIX = "bonus-card-game-v1-";
+/* Game-feel pacing (ms). Card travel 560; trick-end: last card lands ~560,
+   winner held, sweep starts 1450 for 700, resolve at 2150 (~1.6s after
+   landing). Robots act every 780-1000. Rules/AI/protocol unchanged. */
+const PACE = { cardTravel: 560, dealCard: 480, dealStagger: 55,
+  trickHold: 1450, trickSweep: 700, trickTotal: 2150,
+  robotMin: 780, robotVar: 220 };
+const reducedMotion = () => !!(window.matchMedia &&
+  window.matchMedia("(prefers-reduced-motion: reduce)").matches);
 let S = { mode: "home", muted: false, timers: [] };
 const store = {
   get(k, d) { try { const v = localStorage.getItem(k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } },
@@ -476,6 +520,14 @@ const store = {
 };
 function later(fn, ms) { const t = setTimeout(fn, ms); S.timers.push(t); return t; }
 function clearTimers() { S.timers.forEach(clearTimeout); S.timers = []; }
+/* One pending pacing timer per game state: a disconnect re-sync during the
+   trick-end hold or a robot turn must not schedule a second resolve/action
+   or restart the beat. */
+function scheduleOnce(key, fn, ms) {
+  if (S.scheduledKey === key) return;
+  S.scheduledKey = key;
+  later(() => { if (S.scheduledKey === key) S.scheduledKey = null; fn(); }, ms);
+}
 
 /* --- sound (WebAudio, unlocked on first tap, mute not persisted) --- */
 let audioCtx = null;
@@ -630,13 +682,37 @@ function statusText(v) {
 }
 function renderGame(v) {
   const n = v.players.length, me = v.mySeat;
+  const prev = S.lastView || null;
+  const sameRound = prev && prev.handSize === v.handSize && prev.players.length === n;
+  const dealing = v.phase === "bidding" && (!prev || !sameRound ||
+    prev.trumpCard !== v.trumpCard || prev.phase === "roundEnd" || prev.phase === "gameEnd");
+  const trumpReveal = dealing || !prev || prev.trumpSuit !== v.trumpSuit;
+  const newCards = sameRound ? v.trick.filter(p =>
+    !prev.trick.some(q => q.seat === p.seat && q.card === p.card)) : [];
+  const bidLocks = sameRound ? v.players.map((p, i) => i)
+    .filter(i => prev.players[i].bid === null && v.players[i].bid !== null) : [];
+  const turnChanged = !prev || prev.turn !== v.turn || prev.phase !== v.phase;
+  if (v.phase === "trickEnd") {
+    if (!prev || prev.phase !== "trickEnd" || prev.trickNo !== v.trickNo ||
+        prev.handSize !== v.handSize) S.trickEndAt = Date.now();
+  } else S.trickEndAt = null;
+  // Where cards travel from: my hand cards / opponent chips, pre re-render.
+  const startAt = {};
+  document.querySelectorAll(".handcard").forEach(el => {
+    const r = el.getBoundingClientRect();
+    startAt["card" + el.dataset.card] = { x: r.left + r.width / 2, y: r.top + r.height / 2 };
+  });
+  document.querySelectorAll(".opp[data-seat]").forEach(el => {
+    const r = el.getBoundingClientRect();
+    startAt["seat" + el.dataset.seat] = { x: r.left + r.width / 2, y: r.top + r.height / 2 };
+  });
   const isHostSide = S.mode === "solo" || S.mode === "host";
   const opponents = [];
   for (let k = 1; k < n; k++) opponents.push((me + k) % n);
   const chip = i => {
     const p = v.players[i];
     const bidTxt = p.bid === null ? "bid –" : `bid ${p.bid} · took ${p.tricks}`;
-    return `<div class="opp ${v.turn === i && (v.phase === "bidding" || v.phase === "playing") ? "turn" : ""} ${v.phase === "trickEnd" && v.lastWinner === i ? "won" : ""}">
+    return `<div data-seat="${i}" class="opp ${v.turn === i && (v.phase === "bidding" || v.phase === "playing") ? "turn" : ""} ${v.phase === "trickEnd" && v.lastWinner === i ? "won" : ""}">
       <div class="oppname"><span class="oppnametext">${esc(p.name)}</span>${p.isAI ? ' <span class="aitag">AI</span>' : ""}${v.dealer === i ? ' <span class="dealer" title="Dealer">D</span>' : ""}</div>
       <div class="oppmeta">${bidTxt} · ${p.total} pts</div>
       <div class="oppbacks">${cardBackHTML("mini")}<span>×${p.cardCount}</span></div>
@@ -648,7 +724,7 @@ function renderGame(v) {
     const ang = (90 + rel * 360 / n) * Math.PI / 180;
     const x = 50 + 34 * Math.cos(ang), y = 50 + 36 * Math.sin(ang);
     const win = v.phase === "trickEnd" && v.lastWinner === p.seat;
-    return `<div class="trickslot" style="left:${x}%;top:${y}%">
+    return `<div class="trickslot" data-seat="${p.seat}" style="left:${x}%;top:${y}%">
       ${cardHTML(p.card, "trickcard" + (win ? " winner" : "") + (suitOf(p.card) === v.trumpSuit ? " trump" : ""))}
       <div class="trickname">${p.seat === me ? "You" : esc(v.players[p.seat].name)}</div>
       ${p.cut ? `<div class="cutbadge">Cut!</div>` : ""}
@@ -679,20 +755,95 @@ function renderGame(v) {
   app().innerHTML = `<div class="screen game">
     ${topBar(`Round ${v.handSize}/${v.maxHand}`)}
     <div class="tableinfo">
-      <span class="trumpbox">${cardHTML(v.trumpCard, "minicard trump")}<span>Trump<br><b>${SUIT_NAMES[v.trumpSuit]}</b></span></span>
+      <span class="trumpbox">${cardHTML(v.trumpCard, "minicard trump")}<span class="trumpsuit ${v.trumpSuit === 1 || v.trumpSuit === 2 ? "red" : ""}" aria-hidden="true">${SUITS[v.trumpSuit]}</span><span>TRUMP<br><b>${SUIT_NAMES[v.trumpSuit]}</b></span></span>
       <span class="status">${esc(statusText(v))}</span>
       <button class="ghostbtn small" data-action="scores">Scores</button>
     </div>
     ${v.note ? `<p class="note">${esc(v.note)}</p>` : ""}
     <div class="opponents ${n > 5 ? "many" : ""}">${opponents.map(chip).join("")}</div>
     ${(v.phase === "roundEnd" || v.phase === "gameEnd") ? "" :
-      `<div class="felt">${trickCards || `<div class="feltlabel">${v.phase === "bidding" ? "Bidding" : ""}</div>`}</div>`}
+      `<div class="felt"><div class="trumpmark ${v.trumpSuit === 1 || v.trumpSuit === 2 ? "redmark" : ""}${trumpReveal ? " reveal" : ""}" aria-hidden="true">${SUITS[v.trumpSuit]}</div>${trickCards}${trickCards ? "" : `<div class="feltlabel">${v.phase === "bidding" ? "Bidding" : ""}</div>`}</div>`}
     ${center}
     <div class="myline"><span>${esc(v.players[me].name)}${v.dealer === me ? ' <span class="dealer">D</span>' : ""}</span>
       <span class="mymeta">${myBidTxt}</span>
       <button class="ghostbtn small" data-action="leave">Leave</button></div>
     ${hand.length ? `<div class="hand">${handHTML}</div>` : ""}
   </div>`;
+  S.lastView = JSON.parse(JSON.stringify(v));
+  animateGame(v, { dealing, newCards, bidLocks, turnChanged, startAt });
+}
+function animateGame(v, fx) {
+  const me = v.mySeat, n = v.players.length;
+  const felt = document.querySelector(".felt");
+  // Trick collection sweep toward the winner (CSS handles reduced motion).
+  if (v.phase === "trickEnd" && felt) {
+    const fr = felt.getBoundingClientRect();
+    const relW = (v.lastWinner - me + n) % n;
+    const angW = (90 + relW * 360 / n) * Math.PI / 180;
+    const tx = fr.left + fr.width / 2 + Math.cos(angW) * (fr.width / 2 + 36);
+    const ty = fr.top + fr.height / 2 + Math.sin(angW) * (fr.height / 2 + 36);
+    const elapsed = S.trickEndAt ? Date.now() - S.trickEndAt : 0;
+    document.querySelectorAll(".trickslot").forEach(slot => {
+      const r = slot.getBoundingClientRect();
+      slot.style.setProperty("--dx", (tx - (r.left + r.width / 2)) + "px");
+      slot.style.setProperty("--dy", (ty - (r.top + r.height / 2)) + "px");
+      slot.style.setProperty("--rot", (Number(slot.dataset.seat) % 2 ? -9 : 9) + "deg");
+      slot.style.animationDelay = (PACE.trickHold - elapsed) + "ms";
+      slot.classList.add("collecting");
+    });
+  }
+  if (reducedMotion() || !document.body.animate) return;
+  const ease = "cubic-bezier(.22,.61,.21,1)";
+  if (fx.dealing) {
+    document.querySelectorAll(".handcard").forEach((el, i) => {
+      el.animate([{ transform: "translateY(30px) rotate(2deg)", opacity: 0 },
+                  { opacity: 1 }],
+        { duration: PACE.dealCard, delay: i * PACE.dealStagger, easing: ease, fill: "backwards" });
+    });
+    document.querySelectorAll(".oppbacks").forEach((el, i) => {
+      el.animate([{ transform: "scale(.55)", opacity: 0 }, { transform: "scale(1)", opacity: 1 }],
+        { duration: 420, delay: 140 + i * 75, easing: ease, fill: "backwards" });
+    });
+    const tc = document.querySelector(".trumpbox .minicard");
+    if (tc) tc.animate(
+      [{ transform: "rotateY(88deg) scale(.8)", opacity: .4 },
+       { transform: "rotateY(0deg) scale(1)", opacity: 1 }],
+      { duration: 620, delay: 180, easing: ease, fill: "backwards" });
+  }
+  // Played cards travel from hand / opponent chip to their trick spot.
+  fx.newCards.forEach((p, k) => {
+    const slot = document.querySelector(`.trickslot[data-seat="${p.seat}"]`);
+    if (!slot) return;
+    const cardEl = slot.querySelector(".trickcard");
+    const r = cardEl.getBoundingClientRect();
+    const end = { x: r.left + r.width / 2, y: r.top + r.height / 2 };
+    let from = p.seat === me ? fx.startAt["card" + p.card] : fx.startAt["seat" + p.seat];
+    if (!from && felt) {
+      const fr = felt.getBoundingClientRect();
+      from = p.seat === me
+        ? { x: fr.left + fr.width / 2, y: fr.bottom + 70 }
+        : { x: fr.left + fr.width / 2, y: fr.top - 50 };
+    }
+    if (!from) return;
+    const dx = from.x - end.x, dy = from.y - end.y;
+    slot.classList.add("arriving");
+    cardEl.classList.add("just-played");
+    cardEl.animate(
+      [{ transform: `translate(${dx}px,${dy}px) scale(.85) rotate(${dx > 0 ? -5 : 5}deg)`, opacity: .96 },
+       { transform: "translate(0,0) scale(1) rotate(0deg)", opacity: 1 }],
+      { duration: PACE.cardTravel, delay: k * 90, easing: ease, fill: "backwards" });
+  });
+  fx.bidLocks.forEach(seat => {
+    const el = seat === me ? document.querySelector(".myline")
+      : document.querySelector(`.opp[data-seat="${seat}"]`);
+    if (el) el.classList.add("bidlock");
+  });
+  if (fx.turnChanged) {
+    const st = document.querySelector(".status");
+    if (st) st.animate([{ opacity: .25, transform: "translateY(3px)" },
+                        { opacity: 1, transform: "translateY(0)" }],
+      { duration: 420, easing: ease });
+  }
 }
 function scorePanelHTML(v, isHostSide) {
   const final = v.phase === "gameEnd";
@@ -758,6 +909,7 @@ function startSolo(name, totalSeats) {
   beginMatch();
 }
 function beginMatch() {
+  S.lastView = null; S.scheduledKey = null; S.trickEndAt = null;
   S.g = createGame(S.seats.length, Math.floor(Math.random() * S.seats.length));
   startRound(S.g);
   S.note = "";
@@ -771,14 +923,23 @@ function sync() {
   const g = S.g;
   if (g.phase === "trickEnd") {
     if (g.lastWinner === 0) sndWin();
-    later(() => { resolveTrick(g); if (g.phase === "roundEnd" || g.phase === "gameEnd") sndEnd(); sync(); }, 1500);
-  } else if ((g.phase === "bidding" || g.phase === "playing") && S.seats[g.turn].isAI) {
-    later(() => {
-      if (S.g !== g) return;
-      if (g.phase === "bidding") { applyBid(g, g.turn, aiBid(g, g.turn)); }
-      else if (g.phase === "playing") { applyPlay(g, g.turn, aiChooseCard(g, g.turn)); sndCard(); }
+    scheduleOnce(`trickEnd:${g.handSize}:${g.trickNo}:${g.lastWinner}`, () => {
+      if (S.g !== g || g.phase !== "trickEnd") return;
+      resolveTrick(g);
+      if (g.phase === "roundEnd" || g.phase === "gameEnd") sndEnd();
       sync();
-    }, 650 + Math.random() * 550);
+    }, PACE.trickTotal);
+  } else if ((g.phase === "bidding" || g.phase === "playing") && S.seats[g.turn].isAI) {
+    const seat = g.turn;
+    const key = `ai:${g.phase}:${g.handSize}:${g.trickNo}:${seat}:` +
+      `${g.trick.length}:${g.bids.filter(b => b !== null).length}`;
+    scheduleOnce(key, () => {
+      if (S.g !== g || g.turn !== seat || !S.seats[seat].isAI) return;
+      if (g.phase === "bidding") { applyBid(g, seat, aiBid(g, seat)); }
+      else if (g.phase === "playing") { applyPlay(g, seat, aiChooseCard(g, seat)); sndCard(); }
+      else return;
+      sync();
+    }, PACE.robotMin + Math.random() * PACE.robotVar);
   }
 }
 function hostAction(seat, msg) {
@@ -847,6 +1008,7 @@ function hostRoom(name) {
   clearTimers(); teardownPeer();
   const code = genCode();
   S = { ...S, mode: "host", code, g: null, note: "", demo: false,
+        lastView: null, scheduledKey: null, trickEndAt: null,
         seats: [{ id: "host", name, isAI: false }] };
   renderConnecting("Creating room…", "");
   const mine = S;
@@ -904,7 +1066,8 @@ function joinRoom(name, code) {
   clearTimers(); teardownPeer();
   code = String(code || "").toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 5);
   if (code.length < 4) { renderHome("Enter the room code."); return; }
-  S = { ...S, mode: "guest", code, seats: [], view: null, leaving: false, demo: false };
+  S = { ...S, mode: "guest", code, seats: [], view: null, leaving: false, demo: false,
+        lastView: null, scheduledKey: null, trickEndAt: null };
   renderConnecting("Joining " + code + "…", "");
   const mine = S;
   let joined = false, relayTried = false;
@@ -1126,6 +1289,15 @@ window.__bonusDemo = function (kind) {
     while (S.g.phase === "bidding") applyBid(S.g, S.g.turn, aiBid(S.g, S.g.turn, rng));
     applyPlay(S.g, S.g.turn, aiChooseCard(S.g, S.g.turn, rng));
     applyPlay(S.g, S.g.turn, aiChooseCard(S.g, S.g.turn, rng));
+    renderGame(viewFor(0)); return;
+  }
+  if (kind === "trickWon") {
+    S = { mode: "solo", muted: S.muted, timers: [], demo: true, note: "", lastView: null,
+      seats: mkSeats(["Ravi", "Bolt", "Pixel", "Nova"]) };
+    S.g = createGame(4, 1); S.g.handSize = 3; startRound(S.g, rng); // 4 cards
+    S.g.totals = [34, 28, 41, 19];
+    while (S.g.phase === "bidding") applyBid(S.g, S.g.turn, aiBid(S.g, S.g.turn, rng));
+    while (S.g.phase === "playing") applyPlay(S.g, S.g.turn, aiChooseCard(S.g, S.g.turn, rng));
     renderGame(viewFor(0)); return;
   }
   if (kind === "roundEnd" || kind === "gameEnd") {
