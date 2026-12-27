@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="color-scheme" content="dark">
+<meta name="color-scheme" content="light dark">
 <meta name="description" content="Bonus — trick-taking card game for 2–8 players. Bid exact for a +10 bonus. Play vs robots or friends by room code.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect x='14' y='8' width='72' height='84' rx='12' fill='%23FFFDF8' stroke='%2314532d' stroke-width='7'/%3E%3Ctext x='50' y='68' font-size='52' text-anchor='middle' fill='%23c0392b' font-family='Georgia,serif' font-weight='bold'%3EA%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect x='14' y='8' width='72' height='84' rx='12' fill='%23FFFFFF' stroke='%235B4CF0' stroke-width='7'/%3E%3Ctext x='50' y='68' font-size='52' text-anchor='middle' fill='%23E5484D' font-family='Arial,sans-serif' font-weight='bold'%3EA%3C/text%3E%3C/svg%3E">
 <title>Bonus — card game</title>
 <!-- Only external dependency: PeerJS (WebRTC signaling broker), inlined below.
      Some browsers block third-party scripts, which killed multiplayer in
@@ -20,218 +20,348 @@
     isUnifiedPlanSupported:${this.isUnifiedPlanSupported()}`}constructor(){this.isIOS="undefined"!=typeof navigator&&["iPad","iPhone","iPod"].includes(navigator.platform),this.supportedBrowsers=["firefox","chrome","safari"],this.minFirefoxVersion=59,this.minChromeVersion=72,this.minSafariVersion=605}},el=e=>!e||/^[A-Za-z0-9]+(?:[ _-][A-Za-z0-9]+)*$/.test(e),eh=()=>Math.random().toString(36).slice(2),eu={iceServers:[{urls:"stun:stun.l.google.com:19302"},{urls:["turn:eu-0.turn.peerjs.com:3478","turn:us-0.turn.peerjs.com:3478"],username:"peerjs",credential:"peerjsp"}],sdpSemantics:"unified-plan"},ef=new class extends n{noop(){}blobToArrayBuffer(e,t){let n=new FileReader;return n.onload=function(e){e.target&&t(e.target.result)},n.readAsArrayBuffer(e),n}binaryStringToArrayBuffer(e){let t=new Uint8Array(e.length);for(let n=0;n<e.length;n++)t[n]=255&e.charCodeAt(n);return t.buffer}isSecure(){return"https:"===location.protocol}constructor(...e){super(...e),this.CLOUD_HOST="0.peerjs.com",this.CLOUD_PORT=443,this.chunkedBrowsers={Chrome:1,chrome:1},this.defaultConfig=eu,this.browser=ed.getBrowser(),this.browserVersion=ed.getVersion(),this.pack=s,this.unpack=i,this.supports=function(){let e,t={browser:ed.isBrowserSupported(),webRTC:ed.isWebRTCSupported(),audioVideo:!1,data:!1,binaryBlob:!1,reliable:!1};if(!t.webRTC)return t;try{let n;e=new RTCPeerConnection(eu),t.audioVideo=!0;try{n=e.createDataChannel("_PEERJSTEST",{ordered:!0}),t.data=!0,t.reliable=!!n.ordered;try{n.binaryType="blob",t.binaryBlob=!ed.isIOS}catch(e){}}catch(e){}finally{n&&n.close()}}catch(e){}finally{e&&e.close()}return t}(),this.validateId=el,this.randomToken=eh}};"use strict";var em=new class{get logLevel(){return this._logLevel}set logLevel(e){this._logLevel=e}log(...e){this._logLevel>=3&&this._print(3,...e)}warn(...e){this._logLevel>=2&&this._print(2,...e)}error(...e){this._logLevel>=1&&this._print(1,...e)}setLogFunction(e){this._print=e}_print(e,...t){let n=["PeerJS: ",...t];for(let e in n)n[e]instanceof Error&&(n[e]="("+n[e].name+") "+n[e].message);e>=3?console.log(...n):e>=2?console.warn("WARNING",...n):e>=1&&console.error("ERROR",...n)}constructor(){this._logLevel=0}},e_={},eg=Object.prototype.hasOwnProperty,ey="~";function eC(){}function ev(e,t,n){this.fn=e,this.context=t,this.once=n||!1}function eb(e,t,n,r,i){if("function"!=typeof n)throw TypeError("The listener must be a function");var s=new ev(n,r||e,i),o=ey?ey+t:t;return e._events[o]?e._events[o].fn?e._events[o]=[e._events[o],s]:e._events[o].push(s):(e._events[o]=s,e._eventsCount++),e}function eT(e,t){0==--e._eventsCount?e._events=new eC:delete e._events[t]}function eS(){this._events=new eC,this._eventsCount=0}Object.create&&(eC.prototype=Object.create(null),new eC().__proto__||(ey=!1)),eS.prototype.eventNames=function(){var e,t,n=[];if(0===this._eventsCount)return n;for(t in e=this._events)eg.call(e,t)&&n.push(ey?t.slice(1):t);return Object.getOwnPropertySymbols?n.concat(Object.getOwnPropertySymbols(e)):n},eS.prototype.listeners=function(e){var t=ey?ey+e:e,n=this._events[t];if(!n)return[];if(n.fn)return[n.fn];for(var r=0,i=n.length,s=Array(i);r<i;r++)s[r]=n[r].fn;return s},eS.prototype.listenerCount=function(e){var t=ey?ey+e:e,n=this._events[t];return n?n.fn?1:n.length:0},eS.prototype.emit=function(e,t,n,r,i,s){var o=ey?ey+e:e;if(!this._events[o])return!1;var a,c,p=this._events[o],d=arguments.length;if(p.fn){switch(p.once&&this.removeListener(e,p.fn,void 0,!0),d){case 1:return p.fn.call(p.context),!0;case 2:return p.fn.call(p.context,t),!0;case 3:return p.fn.call(p.context,t,n),!0;case 4:return p.fn.call(p.context,t,n,r),!0;case 5:return p.fn.call(p.context,t,n,r,i),!0;case 6:return p.fn.call(p.context,t,n,r,i,s),!0}for(c=1,a=Array(d-1);c<d;c++)a[c-1]=arguments[c];p.fn.apply(p.context,a)}else{var l,h=p.length;for(c=0;c<h;c++)switch(p[c].once&&this.removeListener(e,p[c].fn,void 0,!0),d){case 1:p[c].fn.call(p[c].context);break;case 2:p[c].fn.call(p[c].context,t);break;case 3:p[c].fn.call(p[c].context,t,n);break;case 4:p[c].fn.call(p[c].context,t,n,r);break;default:if(!a)for(l=1,a=Array(d-1);l<d;l++)a[l-1]=arguments[l];p[c].fn.apply(p[c].context,a)}}return!0},eS.prototype.on=function(e,t,n){return eb(this,e,t,n,!1)},eS.prototype.once=function(e,t,n){return eb(this,e,t,n,!0)},eS.prototype.removeListener=function(e,t,n,r){var i=ey?ey+e:e;if(!this._events[i])return this;if(!t)return eT(this,i),this;var s=this._events[i];if(s.fn)s.fn!==t||r&&!s.once||n&&s.context!==n||eT(this,i);else{for(var o=0,a=[],c=s.length;o<c;o++)(s[o].fn!==t||r&&!s[o].once||n&&s[o].context!==n)&&a.push(s[o]);a.length?this._events[i]=1===a.length?a[0]:a:eT(this,i)}return this},eS.prototype.removeAllListeners=function(e){var t;return e?(t=ey?ey+e:e,this._events[t]&&eT(this,t)):(this._events=new eC,this._eventsCount=0),this},eS.prototype.off=eS.prototype.removeListener,eS.prototype.addListener=eS.prototype.on,eS.prefixed=ey,eS.EventEmitter=eS,e_=eS;var ek=function(e){return e.Data="data",e.Media="media",e}({}),eR=function(e){return e.BrowserIncompatible="browser-incompatible",e.Disconnected="disconnected",e.InvalidID="invalid-id",e.InvalidKey="invalid-key",e.Network="network",e.PeerUnavailable="peer-unavailable",e.SslUnavailable="ssl-unavailable",e.ServerError="server-error",e.SocketError="socket-error",e.SocketClosed="socket-closed",e.UnavailableID="unavailable-id",e.WebRTC="webrtc",e}({}),eP=function(e){return e.NegotiationFailed="negotiation-failed",e.ConnectionClosed="connection-closed",e}({}),ew=function(e){return e.NotOpenYet="not-open-yet",e.MessageToBig="message-too-big",e}({}),eE=function(e){return e.Binary="binary",e.BinaryUTF8="binary-utf8",e.JSON="json",e.None="raw",e}({}),ex=function(e){return e.Message="message",e.Disconnected="disconnected",e.Error="error",e.Close="close",e}({}),eD=function(e){return e.Heartbeat="HEARTBEAT",e.Candidate="CANDIDATE",e.Offer="OFFER",e.Answer="ANSWER",e.Open="OPEN",e.Error="ERROR",e.IdTaken="ID-TAKEN",e.InvalidKey="INVALID-KEY",e.Leave="LEAVE",e.Expire="EXPIRE",e}({});let eI="1.5.5";class eM extends e_.EventEmitter{start(e,t){this._id=e;let n=`${this._baseUrl}&id=${e}&token=${t}`;!this._socket&&this._disconnected&&(this._socket=new WebSocket(n+"&version="+eI),this._disconnected=!1,this._socket.onmessage=e=>{let t;try{t=JSON.parse(e.data),em.log("Server message received:",t)}catch(t){em.log("Invalid server message",e.data);return}this.emit(ex.Message,t)},this._socket.onclose=e=>{this._disconnected||(em.log("Socket closed.",e),this._cleanup(),this._disconnected=!0,this.emit(ex.Disconnected))},this._socket.onopen=()=>{this._disconnected||(this._sendQueuedMessages(),em.log("Socket open"),this._scheduleHeartbeat())})}_scheduleHeartbeat(){this._wsPingTimer=setTimeout(()=>{this._sendHeartbeat()},this.pingInterval)}_sendHeartbeat(){if(!this._wsOpen())return void em.log("Cannot send heartbeat, because socket closed");let e=JSON.stringify({type:eD.Heartbeat});this._socket.send(e),this._scheduleHeartbeat()}_wsOpen(){return!!this._socket&&1===this._socket.readyState}_sendQueuedMessages(){let e=[...this._messagesQueue];for(let t of(this._messagesQueue=[],e))this.send(t)}send(e){if(this._disconnected)return;if(!this._id)return void this._messagesQueue.push(e);if(!e.type)return void this.emit(ex.Error,"Invalid message");if(!this._wsOpen())return;let t=JSON.stringify(e);this._socket.send(t)}close(){this._disconnected||(this._cleanup(),this._disconnected=!0)}_cleanup(){this._socket&&(this._socket.onopen=this._socket.onmessage=this._socket.onclose=null,this._socket.close(),this._socket=void 0),clearTimeout(this._wsPingTimer)}constructor(e,t,n,r,i,s=5e3){super(),this.pingInterval=s,this._disconnected=!0,this._messagesQueue=[],this._baseUrl=(e?"wss://":"ws://")+t+":"+n+r+"peerjs?key="+i}}class eO{startConnection(e){let t=this._startPeerConnection();if(this.connection.peerConnection=t,this.connection.type===ek.Media&&e._stream&&this._addTracksToConnection(e._stream,t),e.originator){let n=this.connection,r={ordered:!!e.reliable},i=t.createDataChannel(n.label,r);n._initializeDataChannel(i),this._makeOffer()}else this.handleSDP("OFFER",e.sdp)}_startPeerConnection(){em.log("Creating RTCPeerConnection.");let e=new RTCPeerConnection(this.connection.provider.options.config);return this._setupListeners(e),e}_setupListeners(e){let t=this.connection.peer,n=this.connection.connectionId,r=this.connection.type,i=this.connection.provider;em.log("Listening for ICE candidates."),e.onicecandidate=e=>{e.candidate&&e.candidate.candidate&&(em.log(`Received ICE candidates for ${t}:`,e.candidate),i.socket.send({type:eD.Candidate,payload:{candidate:e.candidate,type:r,connectionId:n},dst:t}))},e.oniceconnectionstatechange=()=>{switch(e.iceConnectionState){case"failed":em.log("iceConnectionState is failed, closing connections to "+t),this.connection.emitError(eP.NegotiationFailed,"Negotiation of connection to "+t+" failed."),this.connection.close();break;case"closed":em.log("iceConnectionState is closed, closing connections to "+t),this.connection.emitError(eP.ConnectionClosed,"Connection to "+t+" closed."),this.connection.close();break;case"disconnected":em.log("iceConnectionState changed to disconnected on the connection with "+t);break;case"completed":e.onicecandidate=()=>{}}this.connection.emit("iceStateChanged",e.iceConnectionState)},em.log("Listening for data channel"),e.ondatachannel=e=>{em.log("Received data channel");let r=e.channel;i.getConnection(t,n)._initializeDataChannel(r)},em.log("Listening for remote stream"),e.ontrack=e=>{em.log("Received remote stream");let r=e.streams[0],s=i.getConnection(t,n);s.type===ek.Media&&this._addStreamToMediaConnection(r,s)}}cleanup(){em.log("Cleaning up PeerConnection to "+this.connection.peer);let e=this.connection.peerConnection;if(!e)return;this.connection.peerConnection=null,e.onicecandidate=e.oniceconnectionstatechange=e.ondatachannel=e.ontrack=()=>{};let t="closed"!==e.signalingState,n=!1,r=this.connection.dataChannel;r&&(n=!!r.readyState&&"closed"!==r.readyState),(t||n)&&e.close()}async _makeOffer(){let e=this.connection.peerConnection,t=this.connection.provider;try{let n=await e.createOffer(this.connection.options.constraints);em.log("Created offer."),this.connection.options.sdpTransform&&"function"==typeof this.connection.options.sdpTransform&&(n.sdp=this.connection.options.sdpTransform(n.sdp)||n.sdp);try{await e.setLocalDescription(n),em.log("Set localDescription:",n,`for:${this.connection.peer}`);let r={sdp:n,type:this.connection.type,connectionId:this.connection.connectionId,metadata:this.connection.metadata};if(this.connection.type===ek.Data){let e=this.connection;r={...r,label:e.label,reliable:e.reliable,serialization:e.serialization}}t.socket.send({type:eD.Offer,payload:r,dst:this.connection.peer})}catch(e){"OperationError: Failed to set local offer sdp: Called in wrong state: kHaveRemoteOffer"!=e&&(t.emitError(eR.WebRTC,e),em.log("Failed to setLocalDescription, ",e))}}catch(e){t.emitError(eR.WebRTC,e),em.log("Failed to createOffer, ",e)}}async _makeAnswer(){let e=this.connection.peerConnection,t=this.connection.provider;try{let n=await e.createAnswer();em.log("Created answer."),this.connection.options.sdpTransform&&"function"==typeof this.connection.options.sdpTransform&&(n.sdp=this.connection.options.sdpTransform(n.sdp)||n.sdp);try{await e.setLocalDescription(n),em.log("Set localDescription:",n,`for:${this.connection.peer}`),t.socket.send({type:eD.Answer,payload:{sdp:n,type:this.connection.type,connectionId:this.connection.connectionId},dst:this.connection.peer})}catch(e){t.emitError(eR.WebRTC,e),em.log("Failed to setLocalDescription, ",e)}}catch(e){t.emitError(eR.WebRTC,e),em.log("Failed to create answer, ",e)}}async handleSDP(e,t){t=new RTCSessionDescription(t);let n=this.connection.peerConnection,r=this.connection.provider;em.log("Setting remote description",t);try{await n.setRemoteDescription(t),em.log(`Set remoteDescription:${e} for:${this.connection.peer}`),"OFFER"===e&&await this._makeAnswer()}catch(e){r.emitError(eR.WebRTC,e),em.log("Failed to setRemoteDescription, ",e)}}async handleCandidate(e){em.log("handleCandidate:",e);try{await this.connection.peerConnection.addIceCandidate(e),em.log(`Added ICE candidate for:${this.connection.peer}`)}catch(e){this.connection.provider.emitError(eR.WebRTC,e),em.log("Failed to handleCandidate, ",e)}}_addTracksToConnection(e,t){if(em.log(`add tracks from stream ${e.id} to peer connection`),!t.addTrack)return em.error("Your browser does't support RTCPeerConnection#addTrack. Ignored.");e.getTracks().forEach(n=>{t.addTrack(n,e)})}_addStreamToMediaConnection(e,t){em.log(`add stream ${e.id} to media connection ${t.connectionId}`),t.addStream(e)}constructor(e){this.connection=e}}class eL extends e_.EventEmitter{emitError(e,t){em.error("Error:",t),this.emit("error",new eA(`${e}`,t))}}class eA extends Error{constructor(e,t){"string"==typeof t?super(t):(super(),Object.assign(this,t)),this.type=e}}class ej extends eL{get open(){return this._open}constructor(e,t,n){super(),this.peer=e,this.provider=t,this.options=n,this._open=!1,this.metadata=n.metadata}}class eB extends ej{get type(){return ek.Media}get localStream(){return this._localStream}get remoteStream(){return this._remoteStream}_initializeDataChannel(e){this.dataChannel=e,this.dataChannel.onopen=()=>{em.log(`DC#${this.connectionId} dc connection success`),this.emit("willCloseOnRemote")},this.dataChannel.onclose=()=>{em.log(`DC#${this.connectionId} dc closed for:`,this.peer),this.close()}}addStream(e){em.log("Receiving stream",e),this._remoteStream=e,super.emit("stream",e)}handleMessage(e){let t=e.type,n=e.payload;switch(e.type){case eD.Answer:this._negotiator.handleSDP(t,n.sdp),this._open=!0;break;case eD.Candidate:this._negotiator.handleCandidate(n.candidate);break;default:em.warn(`Unrecognized message type:${t} from peer:${this.peer}`)}}answer(e,t={}){if(this._localStream)return void em.warn("Local stream already exists on this MediaConnection. Are you answering a call twice?");for(let n of(this._localStream=e,t&&t.sdpTransform&&(this.options.sdpTransform=t.sdpTransform),this._negotiator.startConnection({...this.options._payload,_stream:e}),this.provider._getMessages(this.connectionId)))this.handleMessage(n);this._open=!0}close(){this._negotiator&&(this._negotiator.cleanup(),this._negotiator=null),this._localStream=null,this._remoteStream=null,this.provider&&(this.provider._removeConnection(this),this.provider=null),this.options&&this.options._stream&&(this.options._stream=null),this.open&&(this._open=!1,super.emit("close"))}constructor(e,t,n){super(e,t,n),this._localStream=this.options._stream,this.connectionId=this.options.connectionId||eB.ID_PREFIX+ef.randomToken(),this._negotiator=new eO(this),this._localStream&&this._negotiator.startConnection({_stream:this._localStream,originator:!0})}}eB.ID_PREFIX="mc_";class eU{_buildRequest(e){let t=this._options.secure?"https":"http",{host:n,port:r,path:i,key:s}=this._options,o=new URL(`${t}://${n}:${r}${i}${s}/${e}`);return o.searchParams.set("ts",`${Date.now()}${Math.random()}`),o.searchParams.set("version",eI),fetch(o.href,{referrerPolicy:this._options.referrerPolicy})}async retrieveId(){try{let e=await this._buildRequest("id");if(200!==e.status)throw Error(`Error. Status:${e.status}`);return e.text()}catch(t){em.error("Error retrieving ID",t);let e="";throw"/"===this._options.path&&this._options.host!==ef.CLOUD_HOST&&(e=" If you passed in a `path` to your self-hosted PeerServer, you'll also need to pass in that same path when creating a new Peer."),Error("Could not get an ID from the server."+e)}}async listAllPeers(){try{let e=await this._buildRequest("peers");if(200!==e.status){if(401===e.status){let e="";throw e=this._options.host===ef.CLOUD_HOST?"It looks like you're using the cloud server. You can email team@peerjs.com to enable peer listing for your API key.":"You need to enable `allow_discovery` on your self-hosted PeerServer to use this feature.",Error("It doesn't look like you have permission to list peers IDs. "+e)}throw Error(`Error. Status:${e.status}`)}return e.json()}catch(e){throw em.error("Error retrieving list peers",e),Error("Could not get list peers from the server."+e)}}constructor(e){this._options=e}}class eF extends ej{get type(){return ek.Data}_initializeDataChannel(e){this.dataChannel=e,this.dataChannel.onopen=()=>{em.log(`DC#${this.connectionId} dc connection success`),this._open=!0,this.emit("open")},this.dataChannel.onmessage=e=>{em.log(`DC#${this.connectionId} dc onmessage:`,e.data)},this.dataChannel.onclose=()=>{em.log(`DC#${this.connectionId} dc closed for:`,this.peer),this.close()}}close(e){if(e?.flush)return void this.send({__peerData:{type:"close"}});this._negotiator&&(this._negotiator.cleanup(),this._negotiator=null),this.provider&&(this.provider._removeConnection(this),this.provider=null),this.dataChannel&&(this.dataChannel.onopen=null,this.dataChannel.onmessage=null,this.dataChannel.onclose=null,this.dataChannel=null),this.open&&(this._open=!1,super.emit("close"))}send(e,t=!1){return this.open?this._send(e,t):void this.emitError(ew.NotOpenYet,"Connection is not open. You should listen for the `open` event before sending messages.")}async handleMessage(e){let t=e.payload;switch(e.type){case eD.Answer:await this._negotiator.handleSDP(e.type,t.sdp);break;case eD.Candidate:await this._negotiator.handleCandidate(t.candidate);break;default:em.warn("Unrecognized message type:",e.type,"from peer:",this.peer)}}constructor(e,t,n){super(e,t,n),this.connectionId=this.options.connectionId||eF.ID_PREFIX+eh(),this.label=this.options.label||this.connectionId,this.reliable=!!this.options.reliable,this._negotiator=new eO(this),this._negotiator.startConnection(this.options._payload||{originator:!0,reliable:this.reliable})}}eF.ID_PREFIX="dc_",eF.MAX_BUFFERED_AMOUNT=8388608;class eN extends eF{get bufferSize(){return this._bufferSize}_initializeDataChannel(e){super._initializeDataChannel(e),this.dataChannel.binaryType="arraybuffer",this.dataChannel.addEventListener("message",e=>this._handleDataMessage(e))}_bufferedSend(e){(this._buffering||!this._trySend(e))&&(this._buffer.push(e),this._bufferSize=this._buffer.length)}_trySend(e){if(!this.open)return!1;if(this.dataChannel.bufferedAmount>eF.MAX_BUFFERED_AMOUNT)return this._buffering=!0,setTimeout(()=>{this._buffering=!1,this._tryBuffer()},50),!1;try{this.dataChannel.send(e)}catch(e){return em.error(`DC#:${this.connectionId} Error when sending:`,e),this._buffering=!0,this.close(),!1}return!0}_tryBuffer(){if(!this.open||0===this._buffer.length)return;let e=this._buffer[0];this._trySend(e)&&(this._buffer.shift(),this._bufferSize=this._buffer.length,this._tryBuffer())}close(e){if(e?.flush)return void this.send({__peerData:{type:"close"}});this._buffer=[],this._bufferSize=0,super.close()}constructor(...e){super(...e),this._buffer=[],this._bufferSize=0,this._buffering=!1}}class ez extends eN{close(e){super.close(e),this._chunkedData={}}_handleDataMessage({data:e}){let t=i(e),n=t.__peerData;if(n)return"close"===n.type?void this.close():void this._handleChunk(t);this.emit("data",t)}_handleChunk(e){let t=e.__peerData,n=this._chunkedData[t]||{data:[],count:0,total:e.total};if(n.data[e.n]=new Uint8Array(e.data),n.count++,this._chunkedData[t]=n,n.total===n.count){delete this._chunkedData[t];let e=function(e){let t=0;for(let n of e)t+=n.byteLength;let n=new Uint8Array(t),r=0;for(let t of e)n.set(t,r),r+=t.byteLength;return n}(n.data);this._handleDataMessage({data:e})}}_send(e,t){let n=s(e);return n instanceof Promise?this._send_blob(n):!t&&n.byteLength>this.chunker.chunkedMTU?void this._sendChunks(n):void this._bufferedSend(n)}async _send_blob(e){let t=await e;if(t.byteLength>this.chunker.chunkedMTU)return void this._sendChunks(t);this._bufferedSend(t)}_sendChunks(e){let t=this.chunker.chunk(e);for(let e of(em.log(`DC#${this.connectionId} Try to send ${t.length} chunks...`),t))this.send(e,!0)}constructor(e,t,r){super(e,t,r),this.chunker=new n,this.serialization=eE.Binary,this._chunkedData={}}}class e$ extends eN{_handleDataMessage({data:e}){super.emit("data",e)}_send(e,t){this._bufferedSend(e)}constructor(...e){super(...e),this.serialization=eE.None}}class eV extends eN{_handleDataMessage({data:e}){let t=this.parse(this.decoder.decode(e)),n=t.__peerData;if(n&&"close"===n.type)return void this.close();this.emit("data",t)}_send(e,t){let n=this.encoder.encode(this.stringify(e));if(n.byteLength>=ef.chunkedMTU)return void this.emitError(ew.MessageToBig,"Message too big for JSON channel");this._bufferedSend(n)}constructor(...e){super(...e),this.serialization=eE.JSON,this.encoder=new TextEncoder,this.decoder=new TextDecoder,this.stringify=JSON.stringify,this.parse=JSON.parse}}class eG extends eL{get id(){return this._id}get options(){return this._options}get open(){return this._open}get socket(){return this._socket}get connections(){let e=Object.create(null);for(let[t,n]of this._connections)e[t]=n;return e}get destroyed(){return this._destroyed}get disconnected(){return this._disconnected}_createServerConnection(){let e=new eM(this._options.secure,this._options.host,this._options.port,this._options.path,this._options.key,this._options.pingInterval);return e.on(ex.Message,e=>{this._handleMessage(e)}),e.on(ex.Error,e=>{this._abort(eR.SocketError,e)}),e.on(ex.Disconnected,()=>{this.disconnected||(this.emitError(eR.Network,"Lost connection to server."),this.disconnect())}),e.on(ex.Close,()=>{this.disconnected||this._abort(eR.SocketClosed,"Underlying socket is already closed.")}),e}_initialize(e){this._id=e,this.socket.start(e,this._options.token)}_handleMessage(e){let t=e.type,n=e.payload,r=e.src;switch(t){case eD.Open:this._lastServerId=this.id,this._open=!0,this.emit("open",this.id);break;case eD.Error:this._abort(eR.ServerError,n.msg);break;case eD.IdTaken:this._abort(eR.UnavailableID,`ID "${this.id}" is taken`);break;case eD.InvalidKey:this._abort(eR.InvalidKey,`API KEY "${this._options.key}" is invalid`);break;case eD.Leave:em.log(`Received leave message from ${r}`),this._cleanupPeer(r),this._connections.delete(r);break;case eD.Expire:this.emitError(eR.PeerUnavailable,`Could not connect to peer ${r}`);break;case eD.Offer:{let e=n.connectionId,t=this.getConnection(r,e);if(t&&(t.close(),em.warn(`Offer received for existing Connection ID:${e}`)),n.type===ek.Media){let i=new eB(r,this,{connectionId:e,_payload:n,metadata:n.metadata});t=i,this._addConnection(r,t),this.emit("call",i)}else{if(n.type!==ek.Data)return void em.warn(`Received malformed connection type:${n.type}`);let i=new this._serializers[n.serialization](r,this,{connectionId:e,_payload:n,metadata:n.metadata,label:n.label,serialization:n.serialization,reliable:n.reliable});t=i,this._addConnection(r,t),this.emit("connection",i)}for(let n of this._getMessages(e))t.handleMessage(n);break}default:{if(!n)return void em.warn(`You received a malformed message from ${r} of type ${t}`);let i=n.connectionId,s=this.getConnection(r,i);s&&s.peerConnection?s.handleMessage(e):i?this._storeMessage(i,e):em.warn("You received an unrecognized message:",e)}}}_storeMessage(e,t){this._lostMessages.has(e)||this._lostMessages.set(e,[]),this._lostMessages.get(e).push(t)}_getMessages(e){let t=this._lostMessages.get(e);return t?(this._lostMessages.delete(e),t):[]}connect(e,t={}){if(t={serialization:"default",...t},this.disconnected){em.warn("You cannot connect to a new Peer because you called .disconnect() on this Peer and ended your connection with the server. You can create a new Peer to reconnect, or call reconnect on this peer if you believe its ID to still be available."),this.emitError(eR.Disconnected,"Cannot connect to new Peer after disconnecting from server.");return}let n=new this._serializers[t.serialization](e,this,t);return this._addConnection(e,n),n}call(e,t,n={}){if(this.disconnected){em.warn("You cannot connect to a new Peer because you called .disconnect() on this Peer and ended your connection with the server. You can create a new Peer to reconnect."),this.emitError(eR.Disconnected,"Cannot connect to new Peer after disconnecting from server.");return}if(!t)return void em.error("To call a peer, you must provide a stream from your browser's `getUserMedia`.");let r=new eB(e,this,{...n,_stream:t});return this._addConnection(e,r),r}_addConnection(e,t){em.log(`add connection ${t.type}:${t.connectionId} to peerId:${e}`),this._connections.has(e)||this._connections.set(e,[]),this._connections.get(e).push(t)}_removeConnection(e){let t=this._connections.get(e.peer);if(t){let n=t.indexOf(e);-1!==n&&t.splice(n,1)}this._lostMessages.delete(e.connectionId)}getConnection(e,t){let n=this._connections.get(e);if(!n)return null;for(let e of n)if(e.connectionId===t)return e;return null}_delayedAbort(e,t){setTimeout(()=>{this._abort(e,t)},0)}_abort(e,t){em.error("Aborting!"),this.emitError(e,t),this._lastServerId?this.disconnect():this.destroy()}destroy(){this.destroyed||(em.log(`Destroy peer with ID:${this.id}`),this.disconnect(),this._cleanup(),this._destroyed=!0,this.emit("close"))}_cleanup(){for(let e of this._connections.keys())this._cleanupPeer(e),this._connections.delete(e);this.socket.removeAllListeners()}_cleanupPeer(e){let t=this._connections.get(e);if(t)for(let e of t)e.close()}disconnect(){if(this.disconnected)return;let e=this.id;em.log(`Disconnect peer with ID:${e}`),this._disconnected=!0,this._open=!1,this.socket.close(),this._lastServerId=e,this._id=null,this.emit("disconnected",e)}reconnect(){if(this.disconnected&&!this.destroyed)em.log(`Attempting reconnection to server with ID ${this._lastServerId}`),this._disconnected=!1,this._initialize(this._lastServerId);else if(this.destroyed)throw Error("This peer cannot reconnect to the server. It has already been destroyed.");else if(this.disconnected||this.open)throw Error(`Peer ${this.id} cannot reconnect because it is not disconnected from the server!`);else em.error("In a hurry? We're still trying to make the initial connection!")}listAllPeers(e=e=>{}){this._api.listAllPeers().then(t=>e(t)).catch(e=>this._abort(eR.ServerError,e))}constructor(e,t){let n;if(super(),this._serializers={raw:e$,json:eV,binary:ez,"binary-utf8":ez,default:ez},this._id=null,this._lastServerId=null,this._destroyed=!1,this._disconnected=!1,this._open=!1,this._connections=new Map,this._lostMessages=new Map,e&&e.constructor==Object?t=e:e&&(n=e.toString()),t={debug:0,host:ef.CLOUD_HOST,port:ef.CLOUD_PORT,path:"/",key:eG.DEFAULT_KEY,token:ef.randomToken(),config:ef.defaultConfig,referrerPolicy:"strict-origin-when-cross-origin",serializers:{},...t},this._options=t,this._serializers={...this._serializers,...this.options.serializers},"/"===this._options.host&&(this._options.host=window.location.hostname),this._options.path&&("/"!==this._options.path[0]&&(this._options.path="/"+this._options.path),"/"!==this._options.path[this._options.path.length-1]&&(this._options.path+="/")),void 0===this._options.secure&&this._options.host!==ef.CLOUD_HOST?this._options.secure=ef.isSecure():this._options.host==ef.CLOUD_HOST&&(this._options.secure=!0),this._options.logFunction&&em.setLogFunction(this._options.logFunction),em.logLevel=this._options.debug||0,this._api=new eU(t),this._socket=this._createServerConnection(),!ef.supports.audioVideo&&!ef.supports.data)return void this._delayedAbort(eR.BrowserIncompatible,"The current browser does not support WebRTC");if(n&&!ef.validateId(n))return void this._delayedAbort(eR.InvalidID,`ID "${n}" is invalid`);n?this._initialize(n):this._api.retrieveId().then(e=>this._initialize(e)).catch(e=>this._abort(eR.ServerError,e))}}eG.DEFAULT_KEY="peerjs",window.peerjs={Peer:eG,util:ef},window.Peer=eG})();
 //# sourceMappingURL=peerjs.min.js.map</script>
 <style>
+/* Minimalist flat system (Dec 27 redesign): light canvas, white panels,
+   violet hero accent, no felt/gradients/textures. */
 :root{
-  --felt:#17603a; --felt-dark:#0e4529; --felt-deep:#09331e;
-  --cream:#FFF6EA; --card:#FFFDF8; --ink:#1d2b22; --muted:#b9d6c3;
-  --gold:#FFD968; --red:#c0392b; --shadow:0 3px 0 rgba(0,0,0,.35);
+  --bg:#F4F5F7; --surface:#FFFFFF; --ink:#17181C; --secondary:#5F6472;
+  --accent:#5B4CF0; --accent-ink:#FFFFFF; --red:#E5484D;
+  --border:#E3E5EA; --chip:#EEF0F3; --good:#067647; --bad:#B42318;
+  --card:#FFFFFF; --card-border:#D8DBE2; --illegal-veil:#E8EAEF;
+  --shadow-lift:0 10px 24px rgba(23,24,28,.18);
+  --shadow-card:0 2px 6px rgba(23,24,28,.10);
+}
+body.dark{
+  --bg:#101014; --surface:#1B1C21; --ink:#F4F5F7; --secondary:#A6ABB8;
+  --accent:#7A6CFF; --border:#2C2E36; --chip:#26282F;
+  --card:#FFFFFF; --card-border:#3A3D47; --illegal-veil:#2A2C33;
+  --shadow-lift:0 10px 24px rgba(0,0,0,.5);
+  --shadow-card:0 2px 6px rgba(0,0,0,.4);
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 [hidden]{display:none!important}
 html,body{margin:0;padding:0}
 body{
-  font-family:-apple-system,system-ui,"Segoe UI",sans-serif;color:var(--cream);
-  background:radial-gradient(120% 90% at 50% 30%,var(--felt) 0%,var(--felt-dark) 55%,var(--felt-deep) 100%);
-  min-height:100dvh;
+  font-family:Inter,-apple-system,system-ui,"Segoe UI",Roboto,sans-serif;
+  color:var(--ink);background:var(--bg);min-height:100dvh;font-size:15px;
   -webkit-user-select:none;user-select:none;-webkit-touch-callout:none;
 }
 input{-webkit-user-select:text;user-select:text}
-#app{max-width:780px;margin:0 auto;padding:10px 12px calc(10px + env(safe-area-inset-bottom))}
+button{font-family:inherit}
+button:focus-visible,input:focus-visible,.handcard:focus-visible{
+  outline:3px solid var(--accent);outline-offset:2px}
+#app{max-width:780px;margin:0 auto;
+  padding:calc(10px + env(safe-area-inset-top)) calc(12px + env(safe-area-inset-right))
+          calc(10px + env(safe-area-inset-bottom)) calc(12px + env(safe-area-inset-left))}
 .screen{display:flex;flex-direction:column;gap:12px;min-height:calc(100dvh - 20px)}
 .screen.game{gap:8px;height:calc(100dvh - 28px);min-height:0;overflow:hidden}
 .center-screen{align-items:center;justify-content:center;text-align:center}
-.topbar{display:flex;align-items:center;gap:8px;min-height:38px}
-.logo{font-weight:800;letter-spacing:.02em;font-size:17px}
-.topmid{flex:1;text-align:center;color:var(--muted);font-size:14px;font-weight:600}
-.iconbtn{background:rgba(255,255,255,.12);color:var(--cream);border:1px solid rgba(255,255,255,.25);
-  border-radius:999px;padding:6px 12px;font-size:13px;font-weight:700;cursor:pointer}
-.title{font-size:56px;margin:14px 0 0;text-align:center;letter-spacing:-.02em}
+.topbar{display:flex;align-items:center;gap:8px;min-height:40px}
+.logo{font-weight:800;letter-spacing:-.01em;font-size:18px}
+.topmid{flex:1;text-align:center;color:var(--secondary);font-size:14px;font-weight:700;
+  font-variant-numeric:tabular-nums}
+.iconbtn{background:var(--surface);color:var(--ink);border:1px solid var(--border);
+  border-radius:999px;padding:7px 13px;font-size:13px;font-weight:700;cursor:pointer;min-height:36px}
+.iconbtn:active{transform:scale(.96)}
+.title{font-size:56px;margin:10px 0 0;text-align:center;letter-spacing:-.03em;font-weight:800}
+.title .dot{color:var(--accent)}
 .small-title{font-size:32px}
-.tag{text-align:center;color:var(--muted);font-size:17px;margin:0}
+.tag{text-align:center;color:var(--secondary);font-size:17px;margin:0;font-weight:600}
 .tag.small{font-size:15px}
-.foot{text-align:center;color:var(--muted);font-size:13px;margin:auto 0 0;padding-top:10px}
-.error{background:rgba(192,57,43,.25);border:1px solid rgba(255,160,140,.5);border-radius:12px;
-  padding:10px 12px;font-size:14px;line-height:1.4;margin:0}
-.diag{background:rgba(0,0,0,.35);border-radius:12px;padding:10px;font-size:12px;white-space:pre-wrap;margin:0}
-.field{display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:700;color:var(--muted)}
+.foot{text-align:center;color:var(--secondary);font-size:13px;margin:auto 0 0;padding-top:10px}
+.error{background:#FEF3F2;color:var(--bad);border:1px solid #FECDCA;border-radius:16px;
+  padding:12px 14px;font-size:14px;line-height:1.45;margin:0;font-weight:600}
+body.dark .error{background:#2A1512;border-color:#5C2B24;color:#FDA29B}
+.diag{background:var(--chip);border-radius:16px;padding:12px;font-size:12px;white-space:pre-wrap;margin:0}
+.field{display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:700;color:var(--secondary)}
 .field input,.joinrow input{
-  font-size:17px;padding:12px 14px;border-radius:12px;border:2px solid rgba(255,255,255,.25);
-  background:rgba(0,0,0,.25);color:var(--cream);outline:none;width:100%}
-.field input:focus,.joinrow input:focus{border-color:var(--gold)}
-.panel{background:rgba(0,0,0,.22);border:1px solid rgba(255,255,255,.16);border-radius:18px;
-  padding:16px;display:flex;flex-direction:column;gap:12px}
+  font-size:17px;padding:13px 14px;border-radius:14px;border:2px solid var(--border);
+  background:var(--surface);color:var(--ink);outline:none;width:100%}
+.field input:focus,.joinrow input:focus{border-color:var(--accent)}
+.panel{background:var(--surface);border:1px solid var(--border);border-radius:24px;
+  padding:18px;display:flex;flex-direction:column;gap:12px}
 .panelhead{font-size:16px;font-weight:800}
-.seatpick{display:flex;gap:8px}
-.seatchip{flex:1;padding:12px 0;font-size:17px;font-weight:800;border-radius:12px;cursor:pointer;
-  background:rgba(255,255,255,.1);color:var(--cream);border:2px solid transparent}
-.seatchip.on{background:var(--gold);color:var(--ink);border-color:var(--gold)}
-.hint{color:var(--muted);font-size:13px}
+.seatpick{display:flex;gap:6px}
+.seatchip{flex:1;padding:12px 0;font-size:16px;font-weight:800;border-radius:12px;cursor:pointer;
+  background:var(--chip);color:var(--ink);border:2px solid transparent;min-height:48px;
+  font-variant-numeric:tabular-nums}
+.seatchip.on{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.diffpick{display:flex;gap:6px}
+.diffchip{flex:1;padding:10px 0;font-size:14px;font-weight:700;border-radius:12px;cursor:pointer;
+  background:var(--chip);color:var(--secondary);border:2px solid transparent;min-height:44px}
+.diffchip.on{background:var(--surface);color:var(--ink);border-color:var(--accent)}
+.hint{color:var(--secondary);font-size:13px}
 .hint.center,.center{text-align:center;align-self:center}
-.bigbtn{background:var(--gold);color:var(--ink);border:0;border-radius:999px;padding:15px 22px;
-  font-size:17px;font-weight:800;cursor:pointer;box-shadow:var(--shadow);width:100%}
-.bigbtn.alt{background:var(--cream)}
-.bigbtn:disabled{opacity:.45;cursor:default}
-.bigbtn:active:not(:disabled){transform:translateY(2px);box-shadow:none}
-.ghostbtn{background:transparent;color:var(--cream);border:1px solid rgba(255,255,255,.35);
-  border-radius:999px;padding:9px 16px;font-size:14px;font-weight:700;cursor:pointer}
-.ghostbtn.small{padding:6px 12px;font-size:13px}
+.bigbtn{background:var(--accent);color:var(--accent-ink);border:0;border-radius:999px;
+  padding:15px 22px;font-size:17px;font-weight:800;cursor:pointer;width:100%;min-height:54px}
+.bigbtn.alt{background:var(--ink);color:var(--bg)}
+body.dark .bigbtn.alt{background:#F4F5F7;color:#17181C}
+.bigbtn:disabled{opacity:.4;cursor:default}
+.bigbtn:active:not(:disabled){transform:scale(.98)}
+.ghostbtn{background:var(--surface);color:var(--ink);border:1px solid var(--border);
+  border-radius:999px;padding:9px 16px;font-size:14px;font-weight:700;cursor:pointer;min-height:40px}
+.ghostbtn.small{padding:6px 12px;font-size:13px;min-height:36px}
+.ghostbtn:active{transform:scale(.96)}
 .joinrow{display:flex;gap:10px}
 .joinrow input{flex:1;text-transform:uppercase;letter-spacing:.25em;text-align:center;font-weight:800}
 .joinbtn{width:auto;flex:0 0 110px}
 .btnrow{display:flex;gap:10px}
 .btnrow .bigbtn{flex:1}
+.resumebar{display:flex;align-items:center;gap:10px;background:var(--accent);color:#fff;
+  border-radius:24px;padding:14px 16px}
+.resumebar .grow{flex:1;font-weight:800}
+.resumebar .sub{display:block;font-weight:600;font-size:13px;opacity:.85}
+.resumebar button{background:#fff;color:var(--accent);border:0;border-radius:999px;
+  padding:10px 16px;font-weight:800;cursor:pointer;min-height:44px}
+.resumebar button.plain{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.6)}
 /* lobby */
-.codebox{text-align:center;background:rgba(0,0,0,.22);border:1px solid rgba(255,255,255,.16);
-  border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:8px;align-items:center}
-.codelabel{color:var(--muted);font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.12em}
+.codebox{text-align:center;background:var(--surface);border:1px solid var(--border);
+  border-radius:24px;padding:18px;display:flex;flex-direction:column;gap:8px;align-items:center}
+.codelabel{color:var(--secondary);font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.14em}
 .code{font-size:46px;font-weight:800;letter-spacing:.18em;line-height:1}
 .seatlist{display:flex;flex-direction:column;gap:8px}
-.seatrow{display:flex;align-items:center;justify-content:space-between;gap:10px;
-  background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.14);border-radius:12px;padding:12px 14px}
-.seatname{font-weight:700;font-size:16px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.aitag{font-size:11px;font-weight:800;color:var(--ink);background:var(--muted);
-  border-radius:999px;padding:2px 8px;vertical-align:2px}
-.removebtn{background:rgba(255,255,255,.14);color:var(--cream);border:0;border-radius:999px;
-  width:32px;height:32px;font-size:18px;cursor:pointer;flex:0 0 auto}
-/* game table */
-.tableinfo{display:flex;align-items:center;gap:10px}
-.trumpbox{display:flex;align-items:center;gap:8px;font-size:11px;color:var(--muted);line-height:1.25;
-  background:rgba(0,0,0,.28);border:1.5px solid rgba(255,217,104,.55);border-radius:14px;padding:4px 10px 4px 5px}
-.trumpbox b{color:var(--gold);font-size:16px;letter-spacing:.02em}
-.trumpsuit{font-family:Georgia,"Times New Roman",serif;font-size:30px;line-height:1;color:var(--cream)}
-.trumpsuit.red{color:#ff8a7a}
-.status{flex:1;text-align:center;font-weight:800;font-size:15px}
-.note{margin:0;text-align:center;color:var(--gold);font-size:13px;font-weight:700}
+.seatrow{display:flex;align-items:center;gap:12px;background:var(--surface);
+  border:1px solid var(--border);border-radius:16px;padding:10px 14px}
+.seatname{font-weight:700;font-size:16px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1}
+.aitag{font-size:12px;font-weight:800;color:var(--secondary);background:var(--chip);
+  border-radius:999px;padding:3px 9px}
+.removebtn{background:var(--chip);color:var(--ink);border:0;border-radius:999px;
+  width:36px;height:36px;font-size:18px;cursor:pointer;flex:0 0 auto}
+.avatar{position:relative;flex:0 0 auto;width:38px;height:38px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;color:#fff;
+  font-weight:800;font-size:16px}
+.avatar .dealerbadge{position:absolute;right:-7px;bottom:-7px;width:19px;height:19px;
+  border-radius:50%;background:var(--ink);color:var(--bg);font-size:12px;font-weight:800;
+  display:flex;align-items:center;justify-content:center;border:2px solid var(--surface)}
+/* game header */
+.gamehead{display:flex;align-items:center;gap:8px;min-height:46px}
+.roundlabel{font-weight:800;font-size:16px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.roundlabel small{display:block;font-size:12px;color:var(--secondary);font-weight:700}
+.gamehead .spacer{flex:1}
+.trumpmodule{display:flex;align-items:center;gap:9px;background:var(--surface);
+  border:2px solid var(--accent);border-radius:16px;padding:4px 12px 4px 5px}
+.trumpmodule .tlabel{font-size:12px;font-weight:800;letter-spacing:.1em;color:var(--secondary);
+  text-transform:uppercase;line-height:1.15}
+.trumpmodule .tname{font-size:17px;font-weight:800;line-height:1.15;white-space:nowrap}
+.note{margin:0;text-align:center;color:var(--bad);font-size:13px;font-weight:700}
+/* opponents */
 .opponents{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
-.opp{background:rgba(0,0,0,.25);border:2px solid rgba(255,255,255,.14);border-radius:14px;
-  padding:6px 8px 7px;min-width:96px;max-width:170px;flex:1 1 96px;text-align:center;
-  transition:border-color .45s ease,background-color .45s ease,transform .45s ease,box-shadow .45s ease}
-.opponents.many .opp{min-width:80px;flex-basis:80px;padding:5px 4px 6px}
-.opp.turn{border-color:var(--gold);background:rgba(255,217,104,.16);transform:scale(1.035);
-  box-shadow:0 0 14px rgba(255,217,104,.35)}
-.opp.won{border-color:#7be495;background:rgba(123,228,149,.16);transform:scale(1.035);
-  box-shadow:0 0 16px rgba(123,228,149,.45)}
-@keyframes bidPulse{0%{transform:scale(1)}35%{transform:scale(1.06)}100%{transform:scale(1)}}
-.opp.bidlock,.myline.bidlock{animation:bidPulse .65s ease}
-.oppname{font-weight:800;font-size:14px;display:flex;align-items:center;justify-content:center}
-.oppnametext{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
-.opponents.many .oppname{font-size:12px}
+.opp{background:var(--surface);border:2px solid var(--border);border-radius:20px;
+  padding:8px 6px 7px;min-width:100px;max-width:190px;flex:1 1 100px;text-align:center;
+  transition:border-color .3s ease,transform .3s ease,box-shadow .3s ease}
+.opponents.many .opp{min-width:76px;flex:1 1 calc(25% - 8px);max-width:150px;padding:7px 3px 6px}
+.opp.turn{border-color:var(--ring,var(--accent));transform:translateY(-2px);
+  box-shadow:0 0 0 2px var(--ring,var(--accent))}
+.opp.won{border-color:var(--good);box-shadow:0 0 0 2px var(--good)}
+@keyframes bidPulse{0%{transform:scale(1)}35%{transform:scale(1.05)}100%{transform:scale(1)}}
+.opp.bidlock{animation:bidPulse .5s ease}
+.opphead{display:flex;align-items:center;justify-content:center;gap:7px;min-width:0}
+.opp .avatar{width:30px;height:30px;font-size:14px}
+.opponents.many .avatar{width:26px;height:26px;font-size:13px}
+.oppname{font-weight:800;font-size:14px;white-space:nowrap;overflow:hidden;
+  text-overflow:ellipsis;min-width:0}
+.opponents.many .oppname{font-size:13px}
 /* won / bid: the dominant in-play figure */
 .bidfig{display:inline-flex;align-items:flex-start;justify-content:center;gap:5px;
-  margin-top:3px;color:var(--cream);line-height:1}
-.figcol{display:flex;flex-direction:column;align-items:center;min-width:27px}
+  margin-top:2px;color:var(--ink);line-height:1}
+.figcol{display:flex;flex-direction:column;align-items:center;min-width:34px}
 .figcol b{font-size:30px;font-weight:800;line-height:1;font-variant-numeric:tabular-nums}
-.figcol small{font-size:9px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;
-  color:var(--muted);margin-top:3px}
-.figsep{font-size:22px;font-weight:700;color:var(--muted);line-height:1.2}
-.figcol b.pending{color:var(--muted)}
-.bidfig.ontarget{color:var(--gold)}
-.bidfig.over{color:#ff9d8f}
-.opponents.many .figcol{min-width:22px}
+.figcol small{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;
+  color:var(--secondary);margin-top:3px}
+.figsep{font-size:22px;font-weight:700;color:var(--secondary);line-height:1.25}
+.figcol b.pending{color:var(--secondary)}
+.bidfig.ontarget{color:var(--good)}
+.bidfig.over{color:var(--bad)}
+.opponents.many .figcol{min-width:28px}
 .opponents.many .figcol b{font-size:23px}
 .opponents.many .figsep{font-size:17px}
+/* trick panel */
 .felt{position:relative;flex:1;min-height:150px;border-radius:24px;overflow:hidden;
-  background:radial-gradient(90% 90% at 50% 50%,rgba(255,255,255,.07),rgba(0,0,0,.14));
-  border:2px solid rgba(255,255,255,.14)}
+  background:var(--surface);border:1px solid var(--border)}
 .trumpmark{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
-  font-family:Georgia,"Times New Roman",serif;font-size:clamp(170px,46vmin,320px);line-height:1;
-  color:rgba(255,217,104,.22);pointer-events:none;z-index:0;user-select:none}
-.trumpmark.redmark{color:rgba(255,96,80,.30)}
-@keyframes trumpMarkIn{from{opacity:0;transform:scale(.9)}to{opacity:1;transform:scale(1)}}
-.trumpmark.reveal{animation:trumpMarkIn .7s cubic-bezier(.22,.61,.21,1) both}
+  font-size:clamp(160px,44vmin,300px);line-height:1;font-weight:800;
+  color:rgba(23,24,28,.07);pointer-events:none;z-index:0;user-select:none}
+body.dark .trumpmark{color:rgba(244,245,247,.08)}
+.trumpmark.redmark{color:rgba(229,72,77,.10)}
+.trumpmark.bluemark{color:rgba(23,92,211,.10)}
+.trumpmark.greenmark{color:rgba(6,118,71,.10)}
+@keyframes trumpMarkIn{from{opacity:0;transform:scale(.92)}to{opacity:1;transform:scale(1)}}
+.trumpmark.reveal{animation:trumpMarkIn .4s cubic-bezier(.22,.61,.21,1) both}
+.ledlabel{position:absolute;top:10px;left:12px;z-index:3;background:var(--chip);
+  color:var(--ink);font-size:13px;font-weight:800;border-radius:999px;padding:5px 12px}
 .feltlabel{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;z-index:1;
-  pointer-events:none;text-shadow:0 1px 6px rgba(0,0,0,.45);
-  color:rgba(255,246,234,.65);font-weight:800;font-size:20px;letter-spacing:.08em;text-transform:uppercase}
+  pointer-events:none;color:var(--secondary);font-weight:800;font-size:18px;
+  letter-spacing:.06em;text-transform:uppercase}
 .trickslot{position:absolute;transform:translate(-50%,-50%);text-align:center;z-index:2}
-.trickname{font-size:11px;font-weight:700;color:var(--muted);margin-top:2px;
-  text-shadow:0 1px 2px rgba(0,0,0,.6);max-width:76px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.cutbadge{position:absolute;top:-10px;right:-16px;background:var(--red);color:#fff;font-size:11px;
-  font-weight:800;border-radius:999px;padding:2px 8px;transform:rotate(10deg);box-shadow:var(--shadow)}
+.trickname{display:inline-block;background:var(--surface);border:1px solid var(--border);
+  border-radius:999px;padding:1px 8px;position:relative;z-index:6;
+  font-size:12px;font-weight:700;color:var(--secondary);margin-top:3px;
+  max-width:80px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cutbadge{position:absolute;bottom:-10px;right:-24px;background:var(--red);color:#fff;font-size:12px;
+  font-weight:800;border-radius:999px;padding:3px 9px;transform:rotate(10deg);z-index:4}
+.winbadge{position:absolute;bottom:-14px;left:50%;transform:translateX(-50%) rotate(-3deg);
+  background:var(--good);color:#fff;font-size:12px;font-weight:800;
+  border-radius:999px;padding:3px 9px;z-index:4;white-space:nowrap}
 @keyframes fadeIn{from{opacity:0}to{opacity:1}}
-.trickslot.arriving .trickname,.trickslot.arriving .cutbadge{animation:fadeIn .5s ease .3s both}
+.trickslot.arriving .trickname,.trickslot.arriving .cutbadge,
+.trickslot.arriving .winbadge{animation:fadeIn .35s ease .2s both}
 @keyframes collectSweep{
   from{transform:translate(-50%,-50%) scale(1) rotate(0deg);opacity:1}
-  to{transform:translate(calc(-50% + var(--dx,0px)),calc(-50% + var(--dy,0px))) scale(.5) rotate(var(--rot,0deg));opacity:0}}
-.trickslot.collecting{animation:collectSweep .7s cubic-bezier(.45,0,.75,.4) forwards}
+  to{transform:translate(calc(-50% + var(--dx,0px)),calc(-50% + var(--dy,0px))) scale(.45) rotate(var(--rot,0deg));opacity:0}}
+.trickslot.collecting{animation:collectSweep .4s cubic-bezier(.45,0,.75,.4) forwards}
 /* cards */
-.card{position:relative;background:var(--card);border-radius:8px;border:1px solid #cfc8b8;
-  box-shadow:0 2px 5px rgba(0,0,0,.35);font-family:Georgia,"Times New Roman",serif}
-.card.red{color:var(--red)} .card.black{color:#222}
-.card .corner{position:absolute;font-weight:700;line-height:1.05;text-align:center}
-.card .corner.tl{top:3px;left:4px}
-.card .corner.br{bottom:3px;right:4px;transform:rotate(180deg)}
-.card .pip{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
-.card.trump{outline:2px solid var(--gold);outline-offset:-2px}
-.card.minicard{width:34px;height:48px}
-.card.minicard .corner{font-size:11px}.card.minicard .pip{font-size:17px}
-.card.trickcard{width:54px;height:76px;margin:0 auto}
-.card.trickcard .corner{font-size:14px}.card.trickcard .pip{font-size:27px}
-.card.trickcard.winner{outline:3px solid #7be495;box-shadow:0 0 14px rgba(123,228,149,.8)}
+.card{position:relative;background:var(--card);border-radius:12px;border:1px solid var(--card-border);
+  box-shadow:var(--shadow-card);color:#17181C;padding:0}
+.card.suit1{color:var(--red)}
+.card.suit2{color:var(--red)}
+.card.suit0,.card.suit3{color:#17181C}
+body.fourcolor .card.suit2{color:#175CD3}
+body.fourcolor .card.suit3{color:#067647}
+.card .corner{position:absolute;font-weight:800;line-height:1.05;text-align:center}
+.card .corner.tl{top:4px;left:5px}
+.card .corner.br{bottom:4px;right:5px;transform:rotate(180deg)}
+.card .pip{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-weight:700}
+.card.trump{outline:2px solid var(--accent);outline-offset:-2px}
+.card.minicard{width:32px;height:44px;border-radius:8px;flex:0 0 auto}
+.card.minicard .corner{font-size:12px}.card.minicard .pip{font-size:17px}
+.card.trickcard{width:56px;height:78px;margin:0 auto}
+.card.trickcard .corner{font-size:15px}.card.trickcard .pip{font-size:28px}
+.card.trickcard.winning{outline:3px solid var(--good);box-shadow:var(--shadow-lift)}
 @keyframes justPlayed{
-  0%{box-shadow:0 0 0 3px var(--gold),0 0 22px rgba(255,217,104,.95)}
-  100%{box-shadow:0 2px 5px rgba(0,0,0,.35)}}
-.card.trickcard.just-played{animation:justPlayed 1s ease-out}
-@keyframes winnerGlow{
-  from{box-shadow:0 2px 5px rgba(0,0,0,.35)}
-  to{box-shadow:0 0 0 3px #7be495,0 0 20px rgba(123,228,149,.9)}}
-.card.trickcard.winner{animation:winnerGlow .6s ease .5s both}
-.hand{display:flex;justify-content:center;align-items:flex-end;padding:14px 2px 10px;min-height:104px}
-.card.handcard{width:min(68px,17vw);aspect-ratio:5/7;flex:0 0 auto;touch-action:none;
-  transition:transform .35s cubic-bezier(.22,.61,.21,1),opacity .3s ease,box-shadow .3s ease}
-.card.handcard .corner{font-size:15px}.card.handcard .pip{font-size:30px}
-.card.handcard.legal{transform:translateY(-13px);cursor:pointer;
-  box-shadow:0 0 0 2px var(--gold),0 8px 14px rgba(0,0,0,.45)}
-.card.handcard.illegal{opacity:.45}
+  0%{box-shadow:0 0 0 3px var(--accent),var(--shadow-lift)}
+  100%{box-shadow:var(--shadow-card)}}
+.card.trickcard.just-played{animation:justPlayed .8s ease-out}
+.hand{display:flex;justify-content:center;align-items:flex-end;padding:16px 2px 8px;min-height:108px}
+button.card.handcard{width:min(70px,17.5vw);aspect-ratio:5/7;flex:0 0 auto;touch-action:none;
+  cursor:pointer;transition:transform .25s cubic-bezier(.22,.61,.21,1),box-shadow .25s ease}
+.card.handcard .corner{font-size:16px}.card.handcard .pip{font-size:31px}
+.card.handcard.legal{transform:translateY(-10px)}
+.card.handcard.selected{transform:translateY(-26px);outline:3px solid var(--accent);
+  outline-offset:-1px;box-shadow:var(--shadow-lift);z-index:30!important}
+.card.handcard.illegal{cursor:default}
+.card.handcard.illegal::after{content:"";position:absolute;inset:0;border-radius:12px;
+  background:var(--illegal-veil);opacity:.88}
+body.dark .card.handcard.illegal::after{opacity:.62}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}
+  55%{transform:translateX(6px)}80%{transform:translateX(-3px)}}
+.card.handcard.shake{animation:shake .35s ease}
+/* need panel (hero) + prompt */
+.needpanel{background:var(--accent);color:#fff;border-radius:24px;padding:12px 16px 13px;
+  display:flex;align-items:center;gap:14px;transition:background-color .3s ease}
+.needpanel.made{background:var(--good)}
+.needpanel.over{background:var(--bad)}
+.needmain{flex:1;min-width:0}
+.needbig{font-size:28px;font-weight:800;line-height:1.1;letter-spacing:-.01em}
+.needsub{font-size:13px;font-weight:600;opacity:.88;margin-top:2px}
+.needsegs{display:flex;gap:5px;flex:0 0 auto;max-width:46%}
+.seg{width:16px;height:34px;border-radius:6px;background:rgba(255,255,255,.32);
+  transition:background-color .3s ease,transform .3s ease}
+.seg.filled{background:#fff}
+.seg.extra{background:#FFD60A}
+@keyframes celebrate{0%{transform:scale(1)}30%{transform:scale(1.035)}
+  55%{transform:scale(1)}80%{transform:scale(1.02)}100%{transform:scale(1)}}
+.needpanel.celebrate{animation:celebrate .9s ease 2}
+.promptrow{display:flex;align-items:center;gap:8px;min-height:38px}
+.prompt{flex:1;font-size:16px;font-weight:700;line-height:1.3}
+.prompt .who{color:var(--secondary)}
 .myline{display:flex;align-items:center;gap:12px;font-weight:800;padding:0 2px}
-.myname{flex:1 1 0;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
-  font-size:17px;transition:color .45s ease}
-.myline.turn .myname{color:var(--gold)}
-.myline.won .myname{color:#7be495}
+.myline .avatar{width:34px;height:34px;font-size:15px;background:var(--accent)}
+.myname{flex:1 1 0;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:17px}
 .myline .bidfig{flex:0 0 auto;margin-top:0}
 .myline .figcol b{font-size:32px}
-.myline .ghostbtn{flex:0 0 auto}
-/* bidding + scores */
-.bidpanel{background:rgba(0,0,0,.3);border:1px solid rgba(255,255,255,.18);border-radius:18px;padding:12px}
-.bidtitle{text-align:center;font-weight:800;margin-bottom:10px}
+/* bidding sheet + scores */
+.bidsheet{background:var(--surface);border:1px solid var(--border);border-radius:24px;
+  padding:14px 16px 16px;box-shadow:var(--shadow-lift)}
+@keyframes sheetUp{from{transform:translateY(18px);opacity:0}to{transform:translateY(0);opacity:1}}
+.bidsheet{animation:sheetUp .3s cubic-bezier(.22,.61,.21,1) both}
+.bidtitle{text-align:center;font-weight:800;font-size:17px}
+.bidcontext{text-align:center;color:var(--secondary);font-size:13px;font-weight:600;margin:5px 0 11px;
+  line-height:1.45}
+.bidcontext b{color:var(--ink)}
 .bidrow{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
-.bidbtn{width:56px;height:56px;font-size:22px;font-weight:800;border-radius:14px;cursor:pointer;
-  background:var(--cream);color:var(--ink);border:0;box-shadow:var(--shadow);
-  transition:transform .18s ease,background-color .18s ease,box-shadow .18s ease}
-.bidbtn:active{transform:translateY(2px) scale(.94);box-shadow:none;background:var(--gold)}
-.scorepanel{background:rgba(0,0,0,.34);border:1px solid rgba(255,255,255,.2);border-radius:18px;
-  padding:14px;display:flex;flex-direction:column;gap:12px;overflow-y:auto}
-.scoretitle{text-align:center;font-size:21px;font-weight:800}
-.scoretable{width:100%;border-collapse:collapse;font-size:14px}
-.scoretable th{color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.06em;
+.bidbtn{width:58px;height:58px;font-size:23px;font-weight:800;border-radius:16px;cursor:pointer;
+  background:var(--chip);color:var(--ink);border:2px solid transparent;
+  font-variant-numeric:tabular-nums;transition:transform .15s ease,background-color .15s ease}
+.bidbtn:active{transform:scale(.93);background:var(--accent);color:#fff}
+.scorepanel{background:var(--surface);border:1px solid var(--border);border-radius:24px;
+  padding:16px 14px;display:flex;flex-direction:column;gap:12px;overflow-y:auto}
+.scoretitle{text-align:center;font-size:22px;font-weight:800}
+.scoretable{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}
+.scoretable th{color:var(--secondary);font-size:12px;text-transform:uppercase;letter-spacing:.06em;
   text-align:right;padding:4px 6px}
 .scoretable th:first-child{text-align:left}
-.scoretable td{padding:6px;text-align:right;border-top:1px solid rgba(255,255,255,.12)}
-.scoretable td:first-child{text-align:left;font-weight:700;max-width:150px;
+.scoretable td{padding:7px 4px;text-align:right;border-top:1px solid var(--border)}
+.scoretable td:first-child{text-align:left;font-weight:700;max-width:none;
   overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.scoretable tr.winrow td{color:var(--gold)}
-/* modal */
-.modalwrap{position:fixed;inset:0;background:rgba(0,0,0,.55);display:flex;align-items:center;
-  justify-content:center;padding:18px;z-index:50}
-.modal{background:var(--felt-dark);border:1px solid rgba(255,255,255,.25);border-radius:20px;
-  padding:20px;max-width:440px;width:100%;max-height:86dvh;overflow-y:auto;
-  display:flex;flex-direction:column;gap:14px}
-.modal h2{margin:0;font-size:21px}
-.rules{margin:0;padding-left:20px;line-height:1.55;font-size:15px}
+.scoretable tr.winrow td{color:var(--accent);font-weight:800}
+.exactbadge{display:inline-block;background:var(--good);color:#fff;font-size:12px;font-weight:800;
+  border-radius:999px;padding:2px 8px;margin-left:6px;vertical-align:1px}
+.overbadge{display:inline-block;background:var(--bad);color:#fff;font-size:12px;font-weight:800;
+  border-radius:999px;padding:2px 8px;margin-left:6px;vertical-align:1px}
+/* modal / settings / tutorial */
+.modalwrap{position:fixed;inset:0;background:rgba(16,16,20,.5);display:flex;align-items:flex-end;
+  justify-content:center;padding:0;z-index:50}
+.modal{background:var(--surface);color:var(--ink);border-radius:24px 24px 0 0;
+  padding:22px 20px calc(20px + env(safe-area-inset-bottom));max-width:560px;width:100%;
+  max-height:88dvh;overflow-y:auto;display:flex;flex-direction:column;gap:14px;
+  animation:sheetUp .3s cubic-bezier(.22,.61,.21,1) both}
+@media (min-width:700px){
+  .modalwrap{align-items:center;padding:18px}
+  .modal{border-radius:24px}
+}
+.modal h2{margin:0;font-size:22px;font-weight:800}
+.rules{margin:0;padding-left:20px;line-height:1.6;font-size:15px}
+.setrow{display:flex;align-items:center;gap:12px;padding:6px 0}
+.setrow .grow{flex:1}
+.setrow .setname{font-weight:800;font-size:16px}
+.setrow .setsub{color:var(--secondary);font-size:13px;margin-top:1px}
+.toggle{flex:0 0 auto;width:58px;height:34px;border-radius:999px;border:0;cursor:pointer;
+  background:var(--chip);position:relative;transition:background-color .25s ease}
+.toggle::after{content:"";position:absolute;top:3px;left:3px;width:28px;height:28px;
+  border-radius:50%;background:#fff;box-shadow:var(--shadow-card);transition:left .25s ease}
+.toggle[aria-pressed="true"]{background:var(--accent)}
+.toggle[aria-pressed="true"]::after{left:27px}
+.tutdots{display:flex;gap:6px;justify-content:center}
+.tutdots span{width:8px;height:8px;border-radius:50%;background:var(--border)}
+.tutdots span.on{background:var(--accent)}
+.tutbody{font-size:16px;line-height:1.55;min-height:96px}
+.tutbody .tutbig{font-size:30px;font-weight:800;display:block;margin-bottom:6px}
 @media (min-width:700px){
   .card.trickcard{width:66px;height:93px}
-  .card.trickcard .corner{font-size:16px}.card.trickcard .pip{font-size:33px}
-  .card.handcard .corner{font-size:17px}.card.handcard .pip{font-size:34px}
+  .card.trickcard .corner{font-size:17px}.card.trickcard .pip{font-size:34px}
+  .card.handcard .corner{font-size:18px}.card.handcard .pip{font-size:35px}
   .title{font-size:68px}
+  .needbig{font-size:32px}
 }
+.felt.many .card.trickcard{width:48px;height:67px}
+.felt.many .card.trickcard .corner{font-size:13px}
+.felt.many .card.trickcard .pip{font-size:24px}
+/* My bidding sheet open: collapse trick panel so hand+trump stay visible. */
+.screen.game.bidding-mine .felt{flex:0 0 46px;min-height:46px}
+.screen.game.bidding-mine .bidsheet{padding:12px 14px 13px}
+.screen.game.bidding-mine .bidbtn{width:50px;height:50px}
+.screen.game.bidding-mine .hand{min-height:84px;padding-top:8px}
+.screen.game.bidding-mine .myline .figcol b{font-size:27px}
+.screen.game.bidding-mine .trumpmark{font-size:84px}
+.screen.game.bidding-mine .feltlabel{font-size:14px}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms!important;animation-delay:0ms!important;
     transition-duration:.01ms!important}
   .trickslot.collecting,.trumpmark.reveal,.card.trickcard.just-played,
-  .card.trickcard.winner,.opp.bidlock,.myline.bidlock{animation:none!important}
+  .opp.bidlock,.bidsheet,.modal,.needpanel.celebrate,.card.handcard.shake{animation:none!important}
 }
-@media (max-height:700px){
-  .hand{min-height:88px;padding-top:10px}
-  .card.handcard{width:min(58px,15vw)}
-  .felt{min-height:120px}
+@media (max-height:720px){
+  .screen.game{gap:6px}
+  .hand{min-height:92px;padding-top:12px}
+  button.card.handcard{width:min(60px,15.5vw)}
+  .card.handcard .pip{font-size:27px}
+  .felt{min-height:118px}
+  .needpanel{padding:9px 14px 10px}
+  .needbig{font-size:24px}
+  .seg{height:28px;width:14px}
+  .opp{padding:6px 4px 5px}
+  .figcol b{font-size:25px}
+  .opponents.many .figcol b{font-size:20px}
+  .bidbtn{width:52px;height:52px}
 }
 </style>
 </head>
@@ -517,19 +647,38 @@ const app = () => $("#app");
 const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const ROBOT_NAMES = ["Bolt", "Pixel", "Nova", "Echo", "Gizmo", "Orbit", "Vega"];
 const PEER_PREFIX = "bonus-card-game-v1-";
-/* Game-feel pacing (ms). Card travel 560; trick-end: last card lands ~560,
-   winner held, sweep starts 1450 for 700, resolve at 2150 (~1.6s after
-   landing). Robots act every 780-1000. Rules/AI/protocol unchanged. */
-const PACE = { cardTravel: 560, dealCard: 480, dealStagger: 55,
-  trickHold: 1450, trickSweep: 700, trickTotal: 2150,
+/* Game-feel pacing (ms), flat redesign: motion 150-400, winner hold beat
+   retained (sweep at 1150 for 400, resolve 1650). Robots 780-1000.
+   Rules/AI/protocol unchanged. */
+const PACE = { cardTravel: 400, dealCard: 340, dealStagger: 38,
+  trickHold: 1150, trickSweep: 400, trickTotal: 1650,
   robotMin: 780, robotVar: 220 };
 const reducedMotion = () => !!(window.matchMedia &&
   window.matchMedia("(prefers-reduced-motion: reduce)").matches);
-let S = { mode: "home", muted: false, timers: [] };
 const store = {
   get(k, d) { try { const v = localStorage.getItem(k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } },
   set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} },
+  del(k) { try { localStorage.removeItem(k); } catch (e) {} },
 };
+/* Persisted settings: theme, four-color deck, sound, robot difficulty. */
+const SETTINGS = Object.assign(
+  { dark: false, fourColor: false, muted: false, difficulty: "normal" },
+  store.get("bonusSettings", {}));
+function saveSettings() { store.set("bonusSettings", SETTINGS); }
+function applySettings() {
+  document.body.classList.toggle("dark", !!SETTINGS.dark);
+  document.body.classList.toggle("fourcolor", !!SETTINGS.fourColor);
+}
+let S = { mode: "home", muted: !!SETTINGS.muted, timers: [], selected: null };
+/* Opponent identity colors by absolute seat (host/me = violet). */
+const SEAT_COLORS = ["#5B4CF0", "#FFB224", "#12A594", "#E93D82",
+  "#2E90FA", "#12B76A", "#F79009", "#6941C6"];
+const seatColor = seat => SEAT_COLORS[seat % SEAT_COLORS.length];
+const SUIT_ONE = ["spade", "heart", "diamond", "club"];
+const SUIT_MANY = ["spades", "hearts", "diamonds", "clubs"];
+function haptic(pattern) {
+  try { if (navigator.vibrate) navigator.vibrate(pattern); } catch (e) {}
+}
 function later(fn, ms) { const t = setTimeout(fn, ms); S.timers.push(t); return t; }
 function clearTimers() { S.timers.forEach(clearTimeout); S.timers = []; }
 /* One pending pacing timer per game state: a disconnect re-sync during the
@@ -561,44 +710,71 @@ function tone(freq, dur, delay, gain) {
     o.start(t); o.stop(t + dur);
   } catch (e) {}
 }
-const sndCard = () => tone(520, 0.08, 0, 0.08);
-const sndBid = () => { tone(660, 0.1, 0, 0.1); tone(880, 0.12, 0.09, 0.1); };
-const sndWin = () => { tone(523, 0.12, 0, 0.1); tone(659, 0.12, 0.1, 0.1); tone(784, 0.18, 0.2, 0.1); };
-const sndEnd = () => { tone(784, 0.15, 0, 0.1); tone(659, 0.15, 0.14, 0.1); tone(523, 0.25, 0.28, 0.1); };
+const sndCard = () => tone(520, 0.07, 0, 0.05);
+const sndBid = () => { tone(660, 0.09, 0, 0.06); tone(880, 0.11, 0.08, 0.06); };
+const sndWin = () => { tone(523, 0.11, 0, 0.06); tone(659, 0.11, 0.09, 0.06); tone(784, 0.16, 0.18, 0.06); };
+const sndEnd = () => { tone(784, 0.14, 0, 0.06); tone(659, 0.14, 0.13, 0.06); tone(523, 0.22, 0.26, 0.06); };
+const sndExact = () => { tone(659, 0.12, 0, 0.07); tone(880, 0.14, 0.1, 0.07); tone(1175, 0.22, 0.2, 0.07); };
 
 function topBar(extra) {
   return `<div class="topbar"><span class="logo">Bonus</span><span class="topmid">${extra || ""}</span>
-    <button class="iconbtn" data-action="rules" aria-label="Rules">?</button>
-    <button class="iconbtn" data-action="mute" aria-label="Sound">${S.muted ? "Muted" : "Sound"}</button></div>`;
+    <button class="iconbtn" data-action="tutorial" aria-label="How to play">?</button>
+    <button class="iconbtn" data-action="settings" aria-label="Settings">Settings</button>
+    <button class="iconbtn" data-action="mute" aria-label="Sound ${S.muted ? "off" : "on"}">${S.muted ? "Muted" : "Sound"}</button></div>`;
 }
-function cardHTML(c, cls, style) {
+const rankName = c => ({ 11: "Jack", 12: "Queen", 13: "King", 14: "Ace" }[rankOf(c)] || rankOf(c));
+const cardName = c => `${rankName(c)} of ${SUIT_MANY[suitOf(c)]}`;
+function cardHTML(c, cls, style, opts) {
+  opts = opts || {};
   const r = RANK_LABEL[rankOf(c)] || rankOf(c), s = SUITS[suitOf(c)];
-  return `<div class="card ${isRed(c) ? "red" : "black"} ${cls || ""}" ${style ? `style="${style}"` : ""} data-card="${c}">
-    <span class="corner tl">${r}<br>${s}</span><span class="pip">${s}</span>
-    <span class="corner br">${r}<br>${s}</span></div>`;
+  const inner = `<span class="corner tl" aria-hidden="true">${r}<br>${s}</span><span class="pip" aria-hidden="true">${s}</span>
+    <span class="corner br" aria-hidden="true">${r}<br>${s}</span>`;
+  const attrs = `class="card suit${suitOf(c)} ${cls || ""}" ${style ? `style="${style}"` : ""} data-card="${c}"`;
+  if (opts.button)
+    return `<button type="button" ${attrs} aria-label="${esc(opts.label || cardName(c))}"
+      aria-pressed="${opts.pressed ? "true" : "false"}">${inner}</button>`;
+  return `<div ${attrs} role="img" aria-label="${esc(opts.label || cardName(c))}">${inner}</div>`;
+}
+function avatarHTML(seat, name, dealer) {
+  const initial = esc((String(name || "?").trim()[0] || "?").toUpperCase());
+  return `<span class="avatar" style="background:${seatColor(seat)}" aria-hidden="true">${initial}${
+    dealer ? `<span class="dealerbadge" title="Dealer">D</span>` : ""}</span>`;
 }
 /* --- home --- */
+function savedSolo() {
+  const s = store.get("bonusSoloSave", null);
+  return s && s.v === 1 && s.g && s.seats && s.g.phase !== "gameEnd" ? s : null;
+}
 function renderHome(error) {
   const name = store.get("bonusName", "");
   const seats = store.get("bonusSeats", 4);
   const roomParam = new URLSearchParams(location.search).get("room") || "";
-  S.mode = "home";
+  const save = savedSolo();
+  S.mode = "home"; S.selected = null;
   app().innerHTML = `<div class="screen home">
     ${topBar()}
-    <h1 class="title">Bonus</h1>
+    <h1 class="title">Bonus<span class="dot">.</span></h1>
     <p class="tag">Bid exact. +10 bonus.</p>
     ${error ? `<p class="error">${esc(error)}</p>
       <button class="ghostbtn" data-action="diagnostics">Run connection diagnostics</button>
       <pre class="diag" id="diag" hidden></pre>` : ""}
+    ${save ? `<div class="resumebar"><span class="grow">Game in progress
+        <span class="sub">Round ${save.g.handSize} of ${save.g.maxHand} · ${save.seats.length} players</span></span>
+      <button data-action="resume">Resume</button>
+      <button class="plain" data-action="discardSave">Discard</button></div>` : ""}
     <label class="field">Your name
       <input id="name" maxlength="16" placeholder="Name" value="${esc(name)}" autocomplete="off"></label>
     <div class="panel">
-      <div class="panelhead">Play vs robots</div>
-      <div class="seatpick" role="group" aria-label="Players">
-        ${[2,3,4,5,6,7,8].map(n => `<button class="seatchip ${n === seats ? "on" : ""}" data-action="seats" data-n="${n}">${n}</button>`).join("")}
+      <div class="panelhead">Play</div>
+      <div class="seatpick" role="group" aria-label="Players at the table">
+        ${[2,3,4,5,6,7,8].map(n => `<button class="seatchip ${n === seats ? "on" : ""}" data-action="seats" data-n="${n}" aria-label="${n} players" aria-pressed="${n === seats}">${n}</button>`).join("")}
       </div>
       <div class="hint" id="seatHint">${seats} players · rounds of 1–${maxHandSize(seats)} cards</div>
-      <button class="bigbtn" data-action="solo">Play vs robots</button>
+      <div class="diffpick" role="group" aria-label="Robot difficulty">
+        ${[["easy", "Easy"], ["normal", "Normal"], ["hard", "Hard"]].map(([d, label]) =>
+          `<button class="diffchip ${SETTINGS.difficulty === d ? "on" : ""}" data-action="difficulty" data-d="${d}" aria-pressed="${SETTINGS.difficulty === d}">${label} robots</button>`).join("")}
+      </div>
+      <button class="bigbtn" data-action="solo">Play</button>
     </div>
     <div class="panel">
       <div class="panelhead">Play with friends</div>
@@ -610,6 +786,7 @@ function renderHome(error) {
       </div>
       <div class="hint">2–8 players. Robots can fill seats.</div>
     </div>
+    <button class="ghostbtn center" data-action="tutorial">How to play</button>
     <p class="foot">Exact bid +10 · overbid −10 · underbid keeps tricks</p>
   </div>`;
 }
@@ -635,8 +812,10 @@ function renderLobby() {
     : `<p class="tag small">Waiting for the host to start…</p>`}
     <div class="seatlist">
       ${seats.map((p, i) => `<div class="seatrow">
-        <span class="seatname">${esc(p.name)}${p.isAI ? ' <span class="aitag">robot</span>' : ""}${i === 0 ? ' <span class="aitag">host</span>' : ""}</span>
-        ${isHost && p.isAI ? `<button class="removebtn" data-action="removeAI" data-i="${i}" aria-label="Remove robot">×</button>` : ""}
+        ${avatarHTML(i, p.name, false)}
+        <span class="seatname">${esc(p.name)}</span>
+        ${p.isAI ? '<span class="aitag">robot</span>' : ""}${i === 0 ? '<span class="aitag">host</span>' : ""}
+        ${isHost && p.isAI ? `<button class="removebtn" data-action="removeAI" data-i="${i}" aria-label="Remove robot ${esc(p.name)}">×</button>` : ""}
       </div>`).join("")}
     </div>
     <div class="hint center">${seats.length} / 8 players · rounds of 1–${maxHandSize(Math.max(2, seats.length))} cards</div>
@@ -690,17 +869,101 @@ function bidFigureHTML(p, phase) {
     <span class="figcol"><b${p.bid === null ? ' class="pending"' : ""}>${p.bid === null ? "—" : p.bid}</b><small>bid</small></span>
   </span>`;
 }
-function statusText(v) {
-  const me = v.mySeat, turnName = v.players[v.turn] ? v.players[v.turn].name : "";
-  if (v.phase === "bidding") return v.turn === me ? "Your bid — how many tricks?" : `${turnName} is bidding…`;
+/* Plain-language prompt: always what to do, or who to wait for. */
+function promptText(v) {
+  if (S.promptOverride && Date.now() < S.promptOverride.until)
+    return S.promptOverride.text;
+  const me = v.mySeat, turnP = v.players[v.turn];
+  const turnName = turnP ? turnP.name : "";
+  if (v.phase === "bidding") {
+    if (v.turn === me) return `Your bid. Trump is ${SUIT_MANY[v.trumpSuit]}.`;
+    return turnP && turnP.isAI ? `${turnName} is thinking…` : `Waiting for ${turnName} to bid…`;
+  }
   if (v.phase === "playing") {
-    if (v.turn === me) return v.trick.length === 0 ? "Your lead" : "Your turn";
-    return `${turnName} to play…`;
+    if (v.turn === me) {
+      if (v.trick.length === 0) {
+        const onlyTrump = v.myHand.every(c => suitOf(c) === v.trumpSuit);
+        return v.trickNo === 1 && !onlyTrump
+          ? `Your lead. Trump (${SUIT_MANY[v.trumpSuit]}) can't lead the first trick.`
+          : "Your lead.";
+      }
+      const led = suitOf(v.trick[0].card);
+      const canFollow = v.myHand.some(c => suitOf(c) === led);
+      return canFollow
+        ? `Your turn. Play a ${SUIT_ONE[led]}.`
+        : `No ${SUIT_MANY[led]}. Cut with ${SUIT_MANY[v.trumpSuit]} or discard.`;
+    }
+    return turnP && turnP.isAI ? `${turnName} is thinking…` : `Waiting for ${turnName}…`;
   }
-  if (v.phase === "trickEnd") {
-    return v.lastWinner === me ? "You won the trick" : `${v.players[v.lastWinner].name} won the trick`;
-  }
+  if (v.phase === "trickEnd")
+    return v.lastWinner === me ? "You won the trick." : `${v.players[v.lastWinner].name} won the trick.`;
+  if (v.phase === "roundEnd") return `Round ${v.handSize} done.`;
+  if (v.phase === "gameEnd") return "Game over.";
   return "";
+}
+function statusText(v) { return promptText(v); } // legacy alias for tests/hooks
+
+/* Hero need panel: how many more tricks, at a glance. */
+function needState(v) {
+  const p = v.players[v.mySeat];
+  if (v.phase === "roundEnd" || v.phase === "gameEnd") {
+    const rs = v.roundScores && v.roundScores[v.mySeat];
+    if (rs && rs.took === rs.bid)
+      return { cls: "made celebrate", big: "Exact bid +10",
+        sub: `Bid ${rs.bid} · won ${rs.took} · ${rs.points > 0 ? "+" : ""}${rs.points} this round`,
+        bid: rs.bid, won: rs.took, exact: true };
+    if (rs && rs.took > rs.bid)
+      return { cls: "over", big: `Over by ${rs.took - rs.bid}`,
+        sub: `Bid ${rs.bid} · won ${rs.took} · −10 this round`, bid: rs.bid, won: rs.took };
+    if (rs)
+      return { cls: "", big: `Short by ${rs.bid - rs.took}`,
+        sub: `Bid ${rs.bid} · won ${rs.took} · +${rs.points} this round`, bid: rs.bid, won: rs.took };
+  }
+  if (p.bid === null)
+    return { cls: "", big: "Your bid", sub: `Trump is ${SUIT_MANY[v.trumpSuit]} · ${v.handSize} trick${v.handSize === 1 ? "" : "s"} to win`,
+      bid: null, won: 0 };
+  const need = p.bid - p.tricks;
+  if (p.bid === 0 && p.tricks === 0)
+    return { cls: "made", big: "Win none", sub: "Bid 0 · stay clean for +10", bid: 0, won: 0 };
+  if (need > 0)
+    return { cls: "", big: `Win ${need} more`,
+      sub: `Bid ${p.bid} · won ${p.tricks}`, bid: p.bid, won: p.tricks };
+  if (need === 0)
+    return { cls: "made", big: "Bid made", sub: `Bid ${p.bid} · protect it, win no more`,
+      bid: p.bid, won: p.tricks };
+  return { cls: "over", big: `Over by ${-need}`,
+    sub: `Bid ${p.bid} · won ${p.tricks} · −10 locked`, bid: p.bid, won: p.tricks };
+}
+function needPanelHTML(v) {
+  const ns = needState(v);
+  let segs = "";
+  if (ns.bid !== null) {
+    const total = Math.max(1, ns.bid);
+    const filled = Math.min(ns.won, total);
+    const extra = Math.max(0, ns.won - Math.max(1, ns.bid));
+    segs = `<div class="needsegs" role="img" aria-label="won ${ns.won} of bid ${ns.bid}">${
+      Array.from({ length: total }, (_, i) =>
+        `<span class="seg ${i < filled || (ns.bid === 0 && ns.won === 0) ? "filled" : ""}"></span>`).join("")
+      }${Array.from({ length: Math.min(extra, 3) }, () => `<span class="seg extra"></span>`).join("")}</div>`;
+  }
+  return `<div class="needpanel ${ns.cls}" aria-live="polite">
+    <div class="needmain"><div class="needbig">${esc(ns.big)}</div>
+    <div class="needsub">${esc(ns.sub)}</div></div>${segs}</div>`;
+}
+function illegalReason(v, card) {
+  const me = v.mySeat;
+  if (v.phase === "bidding")
+    return v.turn === me ? "Bid first — tap a number below." : "Bidding isn't done yet.";
+  if (v.phase !== "playing") return "Wait for the next trick.";
+  if (v.turn !== me) return `Wait for ${v.players[v.turn].name}.`;
+  if (v.trick.length === 0 && v.trickNo === 1 && suitOf(card) === v.trumpSuit)
+    return `Trump can't lead the first trick.`;
+  if (v.trick.length) {
+    const led = suitOf(v.trick[0].card);
+    if (suitOf(card) !== led && v.myHand.some(c => suitOf(c) === led))
+      return `You must follow ${SUIT_MANY[led]}.`;
+  }
+  return "That card can't be played now.";
 }
 function renderGame(v) {
   const n = v.players.length, me = v.mySeat;
@@ -718,6 +981,17 @@ function renderGame(v) {
     if (!prev || prev.phase !== "trickEnd" || prev.trickNo !== v.trickNo ||
         prev.handSize !== v.handSize) S.trickEndAt = Date.now();
   } else S.trickEndAt = null;
+  if (S.selected !== null && !v.myHand.includes(S.selected)) S.selected = null;
+  if (!(v.phase === "playing" && v.turn === me)) S.selected = null;
+  // Haptics + exact-bid celebration sound on transitions (not in demos).
+  if (!S.demo && prev) {
+    if (v.turn === me && prev.turn !== me &&
+        (v.phase === "playing" || v.phase === "bidding")) haptic(18);
+    if (v.phase === "trickEnd" && prev.phase !== "trickEnd" && v.lastWinner === me)
+      haptic([24, 40, 24]);
+    if ((v.phase === "roundEnd" || v.phase === "gameEnd") &&
+        prev.phase !== v.phase && needState(v).exact) { sndExact(); haptic([30, 50, 30, 50, 60]); }
+  }
   // Where cards travel from: my hand cards / opponent chips, pre re-render.
   const startAt = {};
   document.querySelectorAll(".handcard").forEach(el => {
@@ -733,62 +1007,101 @@ function renderGame(v) {
   for (let k = 1; k < n; k++) opponents.push((me + k) % n);
   const chip = i => {
     const p = v.players[i];
-    return `<div data-seat="${i}" class="opp ${v.turn === i && (v.phase === "bidding" || v.phase === "playing") ? "turn" : ""} ${v.phase === "trickEnd" && v.lastWinner === i ? "won" : ""}">
-      <div class="oppname"><span class="oppnametext">${esc(p.name)}</span></div>
+    const active = v.turn === i && (v.phase === "bidding" || v.phase === "playing");
+    return `<div data-seat="${i}" style="--ring:${seatColor(i)}"
+      class="opp ${active ? "turn" : ""} ${v.phase === "trickEnd" && v.lastWinner === i ? "won" : ""}"
+      aria-label="${esc(p.name)}${i === v.dealer ? ", dealer" : ""}${active ? ", to play" : ""}">
+      <div class="opphead">${avatarHTML(i, p.name, i === v.dealer)}
+        <span class="oppname">${esc(p.name)}</span></div>
       ${bidFigureHTML(p, v.phase)}
     </div>`;
   };
-  // Trick cards positioned around the table by seat.
-  const trickCards = v.trick.map(p => {
+  // Current winning card (also during play, not just at trick end).
+  const winSeat = v.trick.length ? trickWinner(v.trick, v.trumpSuit) : null;
+  const trickCards = v.trick.map((p, pi) => {
     const rel = (p.seat - me + n) % n;
     const ang = (90 + rel * 360 / n) * Math.PI / 180;
-    const x = 50 + 34 * Math.cos(ang), y = 50 + 36 * Math.sin(ang);
-    const win = v.phase === "trickEnd" && v.lastWinner === p.seat;
-    return `<div class="trickslot" data-seat="${p.seat}" style="left:${x}%;top:${y}%">
-      ${cardHTML(p.card, "trickcard" + (win ? " winner" : "") + (suitOf(p.card) === v.trumpSuit ? " trump" : ""))}
+    const x = 50 + (n > 5 ? 23 : 29) * Math.cos(ang), y = 50 + (n > 5 ? 19 : 24) * Math.sin(ang);
+    const winning = winSeat === p.seat;
+    return `<div class="trickslot" data-seat="${p.seat}" style="left:${x}%;top:${y}%;z-index:${2 + pi}">
+      ${cardHTML(p.card, "trickcard" + (winning ? " winning winner" : "") + (suitOf(p.card) === v.trumpSuit ? " trump" : ""),
+        "", { label: `${cardName(p.card)} played by ${p.seat === me ? "you" : v.players[p.seat].name}${winning ? ", currently winning" : ""}` })}
       <div class="trickname">${p.seat === me ? "You" : esc(v.players[p.seat].name)}</div>
+      ${winning && v.trick.length > 1 ? `<div class="winbadge">Winning</div>` : ""}
       ${p.cut ? `<div class="cutbadge">Cut!</div>` : ""}
     </div>`;
   }).join("");
+  const ledSuit = v.trick.length ? suitOf(v.trick[0].card) : null;
+  const markCls = SETTINGS.fourColor
+    ? ["", "redmark", "bluemark", "greenmark"][v.trumpSuit]
+    : (v.trumpSuit === 1 || v.trumpSuit === 2 ? "redmark" : "");
   const hand = sortedHand(v.myHand, v.trumpSuit);
   const avail = Math.min(window.innerWidth, 780) - 20;
-  const cardW = Math.min(68, Math.max(46, window.innerWidth * 0.17));
+  const cardW = Math.min(70, Math.max(46, window.innerWidth * 0.175));
   const overlap = hand.length > 1 ? Math.max(6, (hand.length * cardW - avail) / (hand.length - 1)) : 0;
   const myTurnPlay = v.phase === "playing" && v.turn === me;
   const handHTML = hand.map((c, i) => {
     const legal = v.legal.includes(c);
+    const selected = S.selected === c;
     const cls = "handcard" + (suitOf(c) === v.trumpSuit ? " trump" : "")
-      + (myTurnPlay ? (legal ? " legal" : " illegal") : "");
-    return cardHTML(c, cls, `margin-left:${i === 0 ? 0 : -overlap}px;z-index:${i}`);
+      + (myTurnPlay ? (legal ? " legal" : " illegal") : "")
+      + (selected ? " selected" : "");
+    const label = cardName(c) + (suitOf(c) === v.trumpSuit ? ", trump" : "")
+      + (myTurnPlay ? (legal ? (selected ? ", selected, tap again to play" : ", legal, tap to select")
+                             : ", illegal") : "");
+    return cardHTML(c, cls, `margin-left:${i === 0 ? 0 : -overlap}px;z-index:${selected ? 30 : i}`,
+      { button: true, label, pressed: selected });
   }).join("");
   let center = "";
   if (v.phase === "bidding" && v.turn === me) {
-    center = `<div class="bidpanel"><div class="bidtitle">Your bid</div><div class="bidrow">
+    const locked = v.players.filter(p => p.bid !== null);
+    const totalBid = locked.reduce((a, p) => a + p.bid, 0);
+    const context = locked.length
+      ? locked.map(p => `${esc(p.name)} <b>${p.bid}</b>`).join(" · ")
+      : "You bid first";
+    center = `<div class="bidsheet" role="dialog" aria-label="Your bid">
+      <div class="bidtitle">How many tricks will you win?</div>
+      <div class="bidcontext">${context}<br>Bid so far <b>${totalBid}</b> of <b>${v.handSize}</b> tricks · trump ${SUITS[v.trumpSuit]} ${SUIT_MANY[v.trumpSuit]}</div>
+      <div class="bidrow">
       ${Array.from({ length: v.handSize + 1 }, (_, b) =>
-        `<button class="bidbtn" data-action="bid" data-b="${b}">${b}</button>`).join("")}
+        `<button class="bidbtn" data-action="bid" data-b="${b}" aria-label="Bid ${b}">${b}</button>`).join("")}
     </div></div>`;
   } else if (v.phase === "roundEnd" || v.phase === "gameEnd") {
     center = scorePanelHTML(v, isHostSide);
   }
-  app().innerHTML = `<div class="screen game">
-    ${topBar(`Round ${v.handSize}/${v.maxHand}`)}
-    <div class="tableinfo">
-      <span class="trumpbox">${cardHTML(v.trumpCard, "minicard trump")}<span class="trumpsuit ${v.trumpSuit === 1 || v.trumpSuit === 2 ? "red" : ""}" aria-hidden="true">${SUITS[v.trumpSuit]}</span><span>TRUMP<br><b>${SUIT_NAMES[v.trumpSuit]}</b></span></span>
-      <span class="status">${esc(statusText(v))}</span>
-      <button class="ghostbtn small" data-action="scores">Scores</button>
+  const trumpRank = RANK_LABEL[rankOf(v.trumpCard)] || rankOf(v.trumpCard);
+  const myBidding = v.phase === "bidding" && v.turn === me;
+  app().innerHTML = `<div class="screen game${myBidding ? " bidding-mine" : ""}">
+    <div class="gamehead">
+      <span class="roundlabel">Round ${v.handSize}<small>of ${v.maxHand}</small></span>
+      <span class="spacer"></span>
+      <button class="iconbtn" data-action="settings" aria-label="Settings">Settings</button>
+      <span class="trumpmodule" role="img" aria-label="Trump ${trumpRank} of ${SUIT_MANY[v.trumpSuit]}">
+        ${cardHTML(v.trumpCard, "minicard trump", "", { label: cardName(v.trumpCard) })}
+        <span><span class="tlabel">Trump</span><br>
+        <span class="tname">${trumpRank}${SUITS[v.trumpSuit]} ${SUIT_NAMES[v.trumpSuit]}</span></span>
+      </span>
     </div>
     ${v.note ? `<p class="note">${esc(v.note)}</p>` : ""}
-    <div class="opponents ${n > 5 ? "many" : ""}">${opponents.map(chip).join("")}</div>
+    <div class="opponents ${n > 4 ? "many" : ""}">${opponents.map(chip).join("")}</div>
     ${(v.phase === "roundEnd" || v.phase === "gameEnd") ? "" :
-      `<div class="felt"><div class="trumpmark ${v.trumpSuit === 1 || v.trumpSuit === 2 ? "redmark" : ""}${trumpReveal ? " reveal" : ""}" aria-hidden="true">${SUITS[v.trumpSuit]}</div>${trickCards}${trickCards ? "" : `<div class="feltlabel">${v.phase === "bidding" ? "Bidding" : ""}</div>`}</div>`}
+      `<div class="felt ${n > 5 ? "many" : ""}"><div class="trumpmark ${markCls}${trumpReveal ? " reveal" : ""}" aria-hidden="true">${SUITS[v.trumpSuit]}</div>
+      ${ledSuit !== null ? `<div class="ledlabel">${SUITS[ledSuit]} ${SUIT_NAMES[ledSuit]} led</div>` : ""}
+      ${trickCards}${trickCards ? "" : `<div class="feltlabel">${v.phase === "bidding" ? "Bidding" : ""}</div>`}</div>`}
+    ${myBidding ? "" : needPanelHTML(v)}
     ${center}
-    <div class="myline ${v.turn === me && (v.phase === "bidding" || v.phase === "playing") ? "turn" : ""} ${v.phase === "trickEnd" && v.lastWinner === me ? "won" : ""}">
+    ${myBidding ? "" : `<div class="promptrow"><span class="prompt status" aria-live="polite">${esc(promptText(v))}</span>
+      <button class="ghostbtn small" data-action="scores">Scores</button>
+      <button class="ghostbtn small" data-action="leave">Leave</button></div>`}
+    <div class="myline">
+      ${avatarHTML(me, v.players[me].name, me === v.dealer)}
       <span class="myname">${esc(v.players[me].name)}</span>
       ${bidFigureHTML(v.players[me], v.phase)}
-      <button class="ghostbtn small" data-action="leave">Leave</button></div>
+    </div>
     ${hand.length ? `<div class="hand">${handHTML}</div>` : ""}
   </div>`;
   S.lastView = JSON.parse(JSON.stringify(v));
+  S.currentView = v;
   animateGame(v, { dealing, newCards, bidLocks, turnChanged, startAt });
 }
 function animateGame(v, fx) {
@@ -821,13 +1134,13 @@ function animateGame(v, fx) {
     });
     document.querySelectorAll(".opp").forEach((el, i) => {
       el.animate([{ transform: "scale(.82)", opacity: 0 }, { transform: "scale(1)", opacity: 1 }],
-        { duration: 420, delay: 140 + i * 75, easing: ease, fill: "backwards" });
+        { duration: 320, delay: 100 + i * 55, easing: ease, fill: "backwards" });
     });
     const tc = document.querySelector(".trumpbox .minicard");
     if (tc) tc.animate(
       [{ transform: "rotateY(88deg) scale(.8)", opacity: .4 },
        { transform: "rotateY(0deg) scale(1)", opacity: 1 }],
-      { duration: 620, delay: 180, easing: ease, fill: "backwards" });
+      { duration: 400, delay: 140, easing: ease, fill: "backwards" });
   }
   // Played cards travel from hand / opponent chip to their trick spot.
   fx.newCards.forEach((p, k) => {
@@ -853,15 +1166,20 @@ function animateGame(v, fx) {
       { duration: PACE.cardTravel, delay: k * 90, easing: ease, fill: "backwards" });
   });
   fx.bidLocks.forEach(seat => {
-    const el = seat === me ? document.querySelector(".myline")
+    const el = seat === me ? document.querySelector(".needpanel")
       : document.querySelector(`.opp[data-seat="${seat}"]`);
-    if (el) el.classList.add("bidlock");
+    if (el) el.animate([{ transform: "scale(1)" }, { transform: "scale(1.04)" },
+                        { transform: "scale(1)" }], { duration: 380, easing: ease });
+  });
+  document.querySelectorAll(".needsegs .seg.filled").forEach((el, i) => {
+    el.animate([{ transform: "scaleY(.4)" }, { transform: "scaleY(1)" }],
+      { duration: 300, delay: i * 45, easing: ease, fill: "backwards" });
   });
   if (fx.turnChanged) {
     const st = document.querySelector(".status");
     if (st) st.animate([{ opacity: .25, transform: "translateY(3px)" },
                         { opacity: 1, transform: "translateY(0)" }],
-      { duration: 420, easing: ease });
+      { duration: 300, easing: ease });
   }
 }
 function scorePanelHTML(v, isHostSide) {
@@ -874,9 +1192,11 @@ function scorePanelHTML(v, isHostSide) {
     <div class="scoretitle">${final
       ? (winNames.length > 1 ? `Tie: ${winNames.map(esc).join(" & ")}` : `${esc(winNames[0])} wins`)
       : `Round ${v.handSize} done`}</div>
-    <table class="scoretable"><tr><th>Player</th><th>Bid</th><th>Took</th><th>Round</th><th>Total</th></tr>
-    ${rows.map(p => `<tr class="${final && p.total === best ? "winrow" : ""}">
-      <td>${esc(p.name)}${p.i === v.mySeat ? " (you)" : ""}</td>
+    <table class="scoretable"><tr><th>Player</th><th>Bid</th><th>Won</th><th>Round</th><th>Total</th></tr>
+    ${rows.map((p, rank) => `<tr class="${final && p.total === best ? "winrow" : ""}">
+      <td>${rank + 1}. ${esc(p.name)}${p.i === v.mySeat ? " (you)" : ""}${
+        p.rs && p.rs.took === p.rs.bid ? '<span class="exactbadge">Exact +10</span>'
+        : p.rs && p.rs.took > p.rs.bid ? '<span class="overbadge">Over −10</span>' : ""}</td>
       <td>${p.rs ? p.rs.bid : "–"}</td><td>${p.rs ? p.rs.took : "–"}</td>
       <td>${p.rs ? (p.rs.points > 0 ? "+" + p.rs.points : p.rs.points) : "–"}</td>
       <td><b>${p.total}</b></td></tr>`).join("")}
@@ -887,11 +1207,13 @@ function scorePanelHTML(v, isHostSide) {
       : `<p class="hint center">${final ? "Waiting for host…" : "Waiting for host to deal…"}</p>`}
   </div>`;
 }
-function showModal(html) {
+function showModal(html, noClose) {
   closeModal();
   const d = document.createElement("div");
   d.className = "modalwrap"; d.id = "modal";
-  d.innerHTML = `<div class="modal">${html}<button class="bigbtn" data-action="closemodal">Close</button></div>`;
+  d.innerHTML = `<div class="modal" role="dialog" aria-modal="true">${html}${
+    noClose ? "" : `<button class="bigbtn" data-action="closemodal">Close</button>`}</div>`;
+  d.addEventListener("click", e => { if (e.target === d) closeModal(); });
   document.body.appendChild(d);
 }
 function closeModal() { const m = $("#modal"); if (m) m.remove(); }
@@ -904,6 +1226,39 @@ function showRules() {
     <li>First lead can't be trump. Trick winner leads next.</li>
     <li>Exact bid: tricks <b>+10 bonus</b>. Overbid: <b>−10</b>. Underbid: tricks only.</li>
     <li>Highest total after the last round wins. Ties share the win.</li></ul>`);
+}
+function showSettings() {
+  const row = (key, name, sub) => `<div class="setrow"><span class="grow">
+      <span class="setname">${name}</span><div class="setsub">${sub}</div></span>
+    <button class="toggle" data-action="setting" data-k="${key}"
+      aria-label="${name}" aria-pressed="${!!SETTINGS[key]}"></button></div>`;
+  showModal(`<h2>Settings</h2>
+    ${row("dark", "Dark theme", "Flat dark canvas, same layout")}
+    ${row("fourColor", "Four-color deck", "Diamonds blue, clubs green")}
+    ${row("muted", "Mute sound", "Soft sounds off; remembered")}
+    <div class="setrow"><span class="grow"><span class="setname">How to play</span>
+      <div class="setsub">30-second refresher</div></span>
+      <button class="ghostbtn" data-action="tutorial">Open</button></div>`);
+}
+const TUTORIAL = [
+  ["Bid exact", "Each round, bid how many tricks you'll win. Hit it exactly and you get your tricks <b>+10 bonus</b>. Go over and it's <b>−10</b>. Come up short and you keep just your tricks."],
+  ["Trump", "A random card flips each round — its suit is <b>trump</b>. The big symbol in the middle and the module up top always show it."],
+  ["Follow or cut", "You must <b>follow suit</b> if you can. No card of the led suit? <b>Cut</b> with trump to win, or discard. First lead of a round can't be trump."],
+  ["Win what you need", "The violet panel always says it plainly: <b>Win 2 more</b>, <b>Bid made</b>, or <b>Win none</b>. Rounds grow 1, 2, 3… up to 10 cards. Highest total wins."],
+];
+function showTutorial(step) {
+  step = Math.max(0, Math.min(TUTORIAL.length - 1, step || 0));
+  S.tutStep = step;
+  const [head, body] = TUTORIAL[step];
+  showModal(`<h2>How to play</h2>
+    <div class="tutbody"><span class="tutbig">${head}</span>${body}</div>
+    <div class="tutdots">${TUTORIAL.map((_, i) =>
+      `<span class="${i === step ? "on" : ""}"></span>`).join("")}</div>
+    <div class="btnrow">
+      <button class="ghostbtn" data-action="tutskip" style="flex:1">Skip</button>
+      <button class="bigbtn" data-action="tutnext" style="flex:2">${
+        step === TUTORIAL.length - 1 ? "Got it" : "Next"}</button>
+    </div>`, true);
 }
 function showScores(v) {
   const rows = v.players.map((p, i) => ({ ...p, i })).sort((a, b) => b.total - a.total);
@@ -921,11 +1276,46 @@ function robotName(taken) {
 }
 function startSolo(name, totalSeats) {
   teardownPeer(); clearTimers();
+  store.del("bonusSoloSave");
   const seats = [{ id: "me", name, isAI: false }];
   while (seats.length < totalSeats)
     seats.push({ id: "ai" + seats.length, name: robotName(seats.map(s => s.name)), isAI: true });
-  S = { ...S, mode: "solo", seats, code: null, note: "", demo: false };
+  S = { ...S, mode: "solo", seats, code: null, note: "", demo: false, selected: null };
   beginMatch();
+}
+function resumeSolo() {
+  const save = savedSolo();
+  if (!save) { renderHome(); return; }
+  teardownPeer(); clearTimers();
+  S = { ...S, mode: "solo", seats: save.seats, g: save.g, code: null,
+        note: "", demo: false, selected: null, lastView: null,
+        scheduledKey: null, trickEndAt: null };
+  sync();
+}
+function saveSolo() {
+  if (S.mode !== "solo" || S.demo || !S.g) return;
+  if (S.g.phase === "gameEnd") { store.del("bonusSoloSave"); return; }
+  store.set("bonusSoloSave", { v: 1, seats: S.seats.map(p =>
+    ({ id: p.id, name: p.name, isAI: p.isAI })), g: S.g });
+}
+/* Difficulty = robot mistake rate only (solo). Normal = shipped AI as-is. */
+function robotBid(g, seat) {
+  if (S.mode !== "solo" || SETTINGS.difficulty === "normal") return aiBid(g, seat);
+  if (SETTINGS.difficulty === "hard")
+    return Math.max(0, Math.min(g.handSize,
+      Math.round(estimateTricks(g.hands[seat], g.trumpSuit, g.playerCount))));
+  const b = aiBid(g, seat);
+  return Math.random() < 0.4
+    ? Math.max(0, Math.min(g.handSize, b + (Math.random() < 0.5 ? -1 : 1))) : b;
+}
+function robotCard(g, seat) {
+  if (S.mode !== "solo" || SETTINGS.difficulty === "normal") return aiChooseCard(g, seat);
+  if (SETTINGS.difficulty === "hard") return aiChooseCard(g, seat, () => 0.5);
+  if (Math.random() < 0.35) {
+    const legal = legalCards(g, seat);
+    return legal[Math.floor(Math.random() * legal.length)];
+  }
+  return aiChooseCard(g, seat);
 }
 function beginMatch() {
   S.lastView = null; S.scheduledKey = null; S.trickEndAt = null;
@@ -936,6 +1326,7 @@ function beginMatch() {
 }
 function sync() {
   if (S.mode === "guest") return;
+  saveSolo();
   renderGame(viewFor(0));
   if (S.mode === "host") broadcastViews();
   if (S.demo) return;
@@ -954,8 +1345,8 @@ function sync() {
       `${g.trick.length}:${g.bids.filter(b => b !== null).length}`;
     scheduleOnce(key, () => {
       if (S.g !== g || g.turn !== seat || !S.seats[seat].isAI) return;
-      if (g.phase === "bidding") { applyBid(g, seat, aiBid(g, seat)); }
-      else if (g.phase === "playing") { applyPlay(g, seat, aiChooseCard(g, seat)); sndCard(); }
+      if (g.phase === "bidding") { applyBid(g, seat, robotBid(g, seat)); }
+      else if (g.phase === "playing") { applyPlay(g, seat, robotCard(g, seat)); sndCard(); }
       else return;
       sync();
     }, PACE.robotMin + Math.random() * PACE.robotVar);
@@ -966,7 +1357,8 @@ function hostAction(seat, msg) {
   if (!g) return;
   let ok = false;
   if (msg.type === "bid") { ok = applyBid(g, seat, msg.bid); if (ok && seat === 0) sndBid(); }
-  if (msg.type === "play") { ok = applyPlay(g, seat, msg.card); if (ok) sndCard(); }
+  if (msg.type === "play") { ok = applyPlay(g, seat, msg.card);
+    if (ok) { sndCard(); if (seat === 0) { S.selected = null; haptic(14); } } }
   if (ok) { S.note = ""; sync(); }
 }
 function broadcastViews() {
@@ -1156,6 +1548,7 @@ function guestOnMessage(msg) {
   } else if (msg.type === "view") {
     const prev = S.view;
     S.view = msg.view;
+    if (!S.view.myHand.includes(S.selected)) S.selected = null;
     renderGame(S.view);
     if (S.view.phase === "trickEnd" && S.view.lastWinner === S.view.mySeat) sndWin();
     if ((S.view.phase === "roundEnd" || S.view.phase === "gameEnd") &&
@@ -1201,8 +1594,7 @@ function leaveToHome() {
   clearTimers();
   S.leaving = true;
   teardownPeer();
-  const muted = S.muted;
-  S = { mode: "home", muted, timers: [] };
+  S = { mode: "home", muted: !!SETTINGS.muted, timers: [], selected: null };
   closeModal();
   renderHome();
 }
@@ -1212,35 +1604,144 @@ document.addEventListener("pointerdown", unlockAudio, { passive: true });
 document.addEventListener("contextmenu", e => {
   if (e.target.closest(".game, .card")) e.preventDefault();
 });
+function currentView() {
+  if (S.mode === "guest") return S.view || null;
+  if ((S.mode === "solo" || S.mode === "host") && S.g) return viewFor(0);
+  return S.currentView || null;
+}
+function playMyCard(card) {
+  S.selected = null; S.promptOverride = null;
+  if (S.mode === "guest") {
+    try { S.hostConn.send({ type: "play", card }); sndCard(); haptic(14); } catch (err) {}
+  } else hostAction(0, { type: "play", card });
+}
+function shakeCard(el, reason) {
+  el.classList.remove("shake"); void el.offsetWidth; el.classList.add("shake");
+  haptic([12, 30, 12]);
+  S.promptOverride = { text: reason, until: Date.now() + 2600 };
+  const pr = document.querySelector(".prompt");
+  if (pr) {
+    pr.textContent = reason;
+    clearTimeout(S.promptTimer);
+    S.promptTimer = setTimeout(() => {
+      const v = currentView(), el2 = document.querySelector(".prompt");
+      if (v && el2) el2.textContent = promptText(v);
+    }, 2650);
+  }
+}
+function refreshSelection() {
+  document.querySelectorAll(".handcard").forEach(el => {
+    const on = Number(el.dataset.card) === S.selected;
+    el.classList.toggle("selected", on);
+    el.setAttribute("aria-pressed", on ? "true" : "false");
+    if (on) el.style.zIndex = 30;
+  });
+}
+function tapHandCard(el) {
+  const v = currentView();
+  if (!v) return;
+  const card = Number(el.dataset.card);
+  const myTurnPlay = v.phase === "playing" && v.turn === v.mySeat;
+  if (!myTurnPlay || !v.legal.includes(card)) {
+    shakeCard(el, illegalReason(v, card));
+    return;
+  }
+  if (S.selected === card) { playMyCard(card); return; }
+  S.selected = card;
+  refreshSelection();
+  haptic(8);
+}
+/* Drag a legal card upward to play it; small movement = tap to select. */
+let drag = null;
+document.addEventListener("pointerdown", e => {
+  const el = e.target.closest(".handcard");
+  if (!el) return;
+  drag = { el, card: Number(el.dataset.card), y0: e.clientY, dy: 0, moved: false };
+});
+document.addEventListener("pointermove", e => {
+  if (!drag) return;
+  drag.dy = e.clientY - drag.y0;
+  if (Math.abs(drag.dy) > 8) drag.moved = true;
+  if (drag.moved && drag.el.classList.contains("legal")) {
+    const lift = Math.max(-90, Math.min(0, drag.dy));
+    drag.el.style.transform = `translateY(${lift - 10}px)`;
+    drag.el.style.zIndex = 40;
+  }
+}, { passive: true });
+document.addEventListener("pointerup", e => {
+  if (!drag) return;
+  const d = drag; drag = null;
+  d.el.style.transform = ""; d.el.style.zIndex = "";
+  if (!d.moved) return; // plain tap: click handler selects/plays
+  S.suppressClickUntil = Date.now() + 350;
+  const v = currentView();
+  if (d.dy < -48 && v && v.phase === "playing" && v.turn === v.mySeat &&
+      v.legal.includes(d.card)) {
+    playMyCard(d.card);
+  } else if (d.dy < -24) {
+    tapHandCard(d.el); // dragged an illegal card up: explain
+  }
+});
 document.addEventListener("click", e => {
-  const cardEl = e.target.closest(".handcard.legal");
+  if (S.suppressClickUntil && Date.now() < S.suppressClickUntil) return;
+  const cardEl = e.target.closest(".handcard");
   if (cardEl && (S.mode === "solo" || S.mode === "host" || S.mode === "guest")) {
-    const card = Number(cardEl.dataset.card);
-    if (S.mode === "guest") { try { S.hostConn.send({ type: "play", card }); sndCard(); } catch (err) {} }
-    else hostAction(0, { type: "play", card });
+    tapHandCard(cardEl);
     return;
   }
   const btn = e.target.closest("[data-action]");
   if (!btn || btn.disabled) return;
   const a = btn.dataset.action;
   if (a === "mute") {
-    S.muted = !S.muted;
-    if (!S.muted) { unlockAudio(); tone(880, 0.12, 0, 0.1); }
+    S.muted = !S.muted; SETTINGS.muted = S.muted; saveSettings();
+    if (!S.muted) { unlockAudio(); tone(880, 0.1, 0, 0.06); }
     btn.textContent = S.muted ? "Muted" : "Sound";
+    btn.setAttribute("aria-label", "Sound " + (S.muted ? "off" : "on"));
   }
-  else if (a === "rules") showRules();
+  else if (a === "rules" || a === "tutorial") showTutorial(0);
+  else if (a === "tutnext") {
+    if ((S.tutStep || 0) >= TUTORIAL.length - 1) {
+      store.set("bonusTutorialSeen", true); closeModal();
+    } else showTutorial((S.tutStep || 0) + 1);
+  }
+  else if (a === "tutskip") { store.set("bonusTutorialSeen", true); closeModal(); }
+  else if (a === "settings") showSettings();
+  else if (a === "setting") {
+    const k = btn.dataset.k;
+    SETTINGS[k] = !SETTINGS[k];
+    if (k === "muted") S.muted = SETTINGS.muted;
+    saveSettings(); applySettings();
+    btn.setAttribute("aria-pressed", String(!!SETTINGS[k]));
+    if (k !== "muted") { // restyle behind the sheet immediately
+      const v = currentView();
+      if (v && S.mode !== "home") renderGame(v);
+      else if (S.mode === "home") renderHome();
+    }
+    if (k === "muted" && !S.muted) { unlockAudio(); tone(880, 0.1, 0, 0.06); }
+  }
   else if (a === "closemodal") closeModal();
   else if (a === "scores") {
-    const v = S.mode === "guest" ? S.view : (S.g ? viewFor(0) : null);
+    const v = currentView();
     if (v) showScores(v);
   }
   else if (a === "seats") {
     store.set("bonusSeats", Number(btn.dataset.n));
-    document.querySelectorAll(".seatchip").forEach(c =>
-      c.classList.toggle("on", Number(c.dataset.n) === Number(btn.dataset.n)));
+    document.querySelectorAll(".seatchip").forEach(c => {
+      const on = Number(c.dataset.n) === Number(btn.dataset.n);
+      c.classList.toggle("on", on); c.setAttribute("aria-pressed", String(on));
+    });
     const hint = $("#seatHint");
     if (hint) hint.textContent = `${btn.dataset.n} players · rounds of 1–${maxHandSize(Number(btn.dataset.n))} cards`;
   }
+  else if (a === "difficulty") {
+    SETTINGS.difficulty = btn.dataset.d; saveSettings();
+    document.querySelectorAll(".diffchip").forEach(c => {
+      const on = c.dataset.d === btn.dataset.d;
+      c.classList.toggle("on", on); c.setAttribute("aria-pressed", String(on));
+    });
+  }
+  else if (a === "resume") resumeSolo();
+  else if (a === "discardSave") { store.del("bonusSoloSave"); renderHome(); }
   else if (a === "solo") startSolo(myName(), store.get("bonusSeats", 4));
   else if (a === "create") hostRoom(myName());
   else if (a === "join") joinRoom(myName(), $("#code").value);
@@ -1262,6 +1763,7 @@ document.addEventListener("click", e => {
   else if (a === "start" && S.mode === "host" && S.seats.length >= 2) beginMatch();
   else if (a === "bid") {
     const bid = Number(btn.dataset.b);
+    haptic(14);
     if (S.mode === "guest") { try { S.hostConn.send({ type: "bid", bid }); sndBid(); } catch (err) {} }
     else hostAction(0, { type: "bid", bid });
   }
@@ -1287,15 +1789,15 @@ function seededRng(seed) {
 window.__bonusDemo = function (kind) {
   clearTimers();
   const mkSeats = names => names.map((name, i) => ({ id: "s" + i, name, isAI: i > 0 }));
-  if (kind === "home") { S = { mode: "home", muted: S.muted, timers: [] }; renderHome(); return; }
+  if (kind === "home") { S = { mode: "home", muted: !!SETTINGS.muted, timers: [] }; renderHome(); return; }
   if (kind === "lobby") {
-    S = { mode: "host", muted: S.muted, timers: [], code: "K7QX2", g: null, demo: true,
+    S = { mode: "host", muted: !!SETTINGS.muted, timers: [], code: "K7QX2", g: null, demo: true,
       seats: [{id:"s0",name:"Ravi",isAI:false},{id:"s1",name:"Maya",isAI:false},{id:"s2",name:"Bolt",isAI:true},{id:"s3",name:"Nova",isAI:true}] };
     renderLobby(); return;
   }
   const rng = seededRng(42);
   if (kind === "bidding8") {
-    S = { mode: "solo", muted: S.muted, timers: [], demo: true, note: "",
+    S = { mode: "solo", muted: !!SETTINGS.muted, timers: [], demo: true, note: "",
       seats: mkSeats(["Ravi", "Bolt", "Pixel", "Nova", "Echo", "Gizmo", "Orbit", "Vega"]) };
     S.g = createGame(8, 7); S.g.handSize = 5; startRound(S.g, rng); // 6 cards, I bid first
     renderGame(viewFor(0)); return;
@@ -1303,7 +1805,7 @@ window.__bonusDemo = function (kind) {
   if (kind === "info4") {
     // Ravi's screenshot scenario: round 5, trump J♦, bids 0/1/1/1,
     // Pixel led 4♥, Nova played 10♥, Ravi to play.
-    S = { mode: "solo", muted: S.muted, timers: [], demo: true, note: "",
+    S = { mode: "solo", muted: !!SETTINGS.muted, timers: [], demo: true, note: "",
       seats: mkSeats(["Ravi", "Bolt", "Pixel", "Nova"]) };
     S.g = createGame(4, 1); S.g.handSize = 4; startRound(S.g, rng); // 5 cards
     const C = (suit, rank) => suit * 13 + (rank - 2);
@@ -1322,7 +1824,7 @@ window.__bonusDemo = function (kind) {
     renderGame(viewFor(0)); return;
   }
   if (kind === "play8") {
-    S = { mode: "solo", muted: S.muted, timers: [], demo: true, note: "",
+    S = { mode: "solo", muted: !!SETTINGS.muted, timers: [], demo: true, note: "",
       seats: mkSeats(["Ravi", "Bolt", "Pixel", "Nova", "Echo", "Gizmo", "Orbit", "Vega"]) };
     const rng8 = seededRng(99);
     S.g = createGame(8, 7); S.g.handSize = 5; startRound(S.g, rng8); // 6 cards
@@ -1338,7 +1840,7 @@ window.__bonusDemo = function (kind) {
     renderGame(viewFor(0)); return;
   }
   if (kind === "play10") {
-    S = { mode: "solo", muted: S.muted, timers: [], demo: true, note: "",
+    S = { mode: "solo", muted: !!SETTINGS.muted, timers: [], demo: true, note: "",
       seats: mkSeats(["Ravi", "Bolt", "Pixel", "Nova"]) };
     S.g = createGame(4, 1); S.g.handSize = 9; startRound(S.g, rng); // 10 cards
     S.g.totals = [34, 28, 41, 19];
@@ -1348,7 +1850,7 @@ window.__bonusDemo = function (kind) {
     renderGame(viewFor(0)); return;
   }
   if (kind === "trickWon") {
-    S = { mode: "solo", muted: S.muted, timers: [], demo: true, note: "", lastView: null,
+    S = { mode: "solo", muted: !!SETTINGS.muted, timers: [], demo: true, note: "", lastView: null,
       seats: mkSeats(["Ravi", "Bolt", "Pixel", "Nova"]) };
     S.g = createGame(4, 1); S.g.handSize = 3; startRound(S.g, rng); // 4 cards
     S.g.totals = [34, 28, 41, 19];
@@ -1356,8 +1858,44 @@ window.__bonusDemo = function (kind) {
     while (S.g.phase === "playing") applyPlay(S.g, S.g.turn, aiChooseCard(S.g, S.g.turn, rng));
     renderGame(viewFor(0)); return;
   }
+  if (kind === "settings") { renderHome(); showSettings(); return; }
+  if (kind === "tutorial") { renderHome(); showTutorial(1); return; }
+  if (kind === "play2" || kind === "needMore" || kind === "needMade" || kind === "needOver") {
+    const two = kind === "play2";
+    S = { mode: "solo", muted: !!SETTINGS.muted, timers: [], demo: true, note: "",
+      seats: mkSeats(two ? ["Ravi", "Bolt"] : ["Ravi", "Bolt", "Pixel", "Nova"]) };
+    S.g = createGame(S.seats.length, 1); S.g.handSize = 5; startRound(S.g, rng); // 6 cards
+    const C = (suit, rank) => suit * 13 + (rank - 2);
+    S.g.trumpCard = C(0, 13); S.g.trumpSuit = 0; // trump K♠
+    if (two) {
+      S.g.bids = [3, 2]; S.g.tricks = [1, 1];
+      S.g.hands = [[C(1,14), C(1,9), C(2,12), C(3,7), C(0,5)],
+                   [C(1,13), C(2,14), C(3,11), C(0,9), C(2,4)]];
+      S.g.phase = "playing"; S.g.leader = 1; S.g.turn = 0; S.g.trickNo = 2;
+      S.g.trick = [{ seat: 1, card: C(1, 6), cut: false }];
+    } else {
+      const cfg = { needMore: [3, 1], needMade: [2, 2], needOver: [1, 2] }[kind];
+      S.g.bids = [cfg[0], 2, 1, 2]; S.g.tricks = [cfg[1], 1, 0, 1];
+      S.g.hands = [
+        [C(1,14), C(1,9), C(2,12), C(3,7), C(0,5), C(3,3)],
+        [C(2,14), C(2,9), C(3,12), C(1,4), C(0,8)],
+        [C(3,14), C(3,9), C(2,7), C(1,6), C(0,11)],
+        [C(2,13), C(1,12), C(3,5), C(0,3), C(2,6)],
+      ];
+      // Trim hands to tricks already taken (6 - total tricks won).
+      const played = S.g.tricks.reduce((a, b) => a + b, 0);
+      S.g.hands = S.g.hands.map(h => h.slice(0, 6 - played));
+      S.g.phase = "playing"; S.g.leader = 2; S.g.turn = 0;
+      S.g.trickNo = played + 1;
+      S.g.trick = [{ seat: 2, card: C(1, 5), cut: false },
+                   { seat: 3, card: C(1, 10), cut: false }];
+      S.g.hands[2] = S.g.hands[2].slice(1);
+      S.g.hands[3] = S.g.hands[3].slice(1);
+    }
+    renderGame(viewFor(0)); return;
+  }
   if (kind === "roundEnd" || kind === "gameEnd") {
-    S = { mode: "solo", muted: S.muted, timers: [], demo: true, note: "",
+    S = { mode: "solo", muted: !!SETTINGS.muted, timers: [], demo: true, note: "",
       seats: mkSeats(["Ravi", "Bolt", "Pixel", "Nova"]) };
     S.g = createGame(4, 0);
     S.g.handSize = kind === "gameEnd" ? 9 : 3;
@@ -1373,6 +1911,7 @@ window.__bonusDemo = function (kind) {
   }
 };
 
+applySettings();
 renderHome();
 }
 </script>
