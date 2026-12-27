@@ -103,23 +103,32 @@ input{-webkit-user-select:text;user-select:text}
 .note{margin:0;text-align:center;color:var(--gold);font-size:13px;font-weight:700}
 .opponents{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
 .opp{background:rgba(0,0,0,.25);border:2px solid rgba(255,255,255,.14);border-radius:14px;
-  padding:7px 10px;min-width:104px;max-width:170px;flex:1 1 104px;text-align:center;
+  padding:6px 8px 7px;min-width:96px;max-width:170px;flex:1 1 96px;text-align:center;
   transition:border-color .45s ease,background-color .45s ease,transform .45s ease,box-shadow .45s ease}
-.opponents.many .opp{min-width:82px;flex-basis:82px;padding:5px 6px}
+.opponents.many .opp{min-width:80px;flex-basis:80px;padding:5px 4px 6px}
 .opp.turn{border-color:var(--gold);background:rgba(255,217,104,.16);transform:scale(1.035);
   box-shadow:0 0 14px rgba(255,217,104,.35)}
 .opp.won{border-color:#7be495;background:rgba(123,228,149,.16);transform:scale(1.035);
   box-shadow:0 0 16px rgba(123,228,149,.45)}
 @keyframes bidPulse{0%{transform:scale(1)}35%{transform:scale(1.06)}100%{transform:scale(1)}}
 .opp.bidlock,.myline.bidlock{animation:bidPulse .65s ease}
-.oppname{font-weight:800;font-size:14px;display:flex;align-items:center;justify-content:center;gap:5px}
-.oppnametext{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.oppname .aitag,.oppname .dealer{flex:0 0 auto}
+.oppname{font-weight:800;font-size:14px;display:flex;align-items:center;justify-content:center}
+.oppnametext{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
 .opponents.many .oppname{font-size:12px}
-.oppmeta{color:var(--muted);font-size:12px;font-weight:600}
-.dealer{display:inline-block;background:var(--cream);color:var(--ink);border-radius:50%;
-  width:17px;height:17px;line-height:17px;font-size:11px;font-weight:800;text-align:center}
-.oppbacks{display:flex;align-items:center;justify-content:center;gap:4px;color:var(--muted);font-size:12px;font-weight:700}
+/* won / bid: the dominant in-play figure */
+.bidfig{display:inline-flex;align-items:flex-start;justify-content:center;gap:5px;
+  margin-top:3px;color:var(--cream);line-height:1}
+.figcol{display:flex;flex-direction:column;align-items:center;min-width:27px}
+.figcol b{font-size:30px;font-weight:800;line-height:1;font-variant-numeric:tabular-nums}
+.figcol small{font-size:9px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--muted);margin-top:3px}
+.figsep{font-size:22px;font-weight:700;color:var(--muted);line-height:1.2}
+.figcol b.pending{color:var(--muted)}
+.bidfig.ontarget{color:var(--gold)}
+.bidfig.over{color:#ff9d8f}
+.opponents.many .figcol{min-width:22px}
+.opponents.many .figcol b{font-size:23px}
+.opponents.many .figsep{font-size:17px}
 .felt{position:relative;flex:1;min-height:150px;border-radius:24px;overflow:hidden;
   background:radial-gradient(90% 90% at 50% 50%,rgba(255,255,255,.07),rgba(0,0,0,.14));
   border:2px solid rgba(255,255,255,.14)}
@@ -152,9 +161,6 @@ input{-webkit-user-select:text;user-select:text}
 .card .corner.br{bottom:3px;right:4px;transform:rotate(180deg)}
 .card .pip{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
 .card.trump{outline:2px solid var(--gold);outline-offset:-2px}
-.card.back{background:repeating-linear-gradient(45deg,#2456a6 0 5px,#1b4486 5px 10px);
-  border:2px solid var(--card)}
-.card.mini{width:17px;height:24px;border-radius:3px;display:inline-block}
 .card.minicard{width:34px;height:48px}
 .card.minicard .corner{font-size:11px}.card.minicard .pip{font-size:17px}
 .card.trickcard{width:54px;height:76px;margin:0 auto}
@@ -175,8 +181,14 @@ input{-webkit-user-select:text;user-select:text}
 .card.handcard.legal{transform:translateY(-13px);cursor:pointer;
   box-shadow:0 0 0 2px var(--gold),0 8px 14px rgba(0,0,0,.45)}
 .card.handcard.illegal{opacity:.45}
-.myline{display:flex;align-items:center;gap:10px;font-weight:800}
-.mymeta{flex:1;color:var(--muted);font-size:13px;font-weight:600;text-align:center}
+.myline{display:flex;align-items:center;gap:12px;font-weight:800;padding:0 2px}
+.myname{flex:1 1 0;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+  font-size:17px;transition:color .45s ease}
+.myline.turn .myname{color:var(--gold)}
+.myline.won .myname{color:#7be495}
+.myline .bidfig{flex:0 0 auto;margin-top:0}
+.myline .figcol b{font-size:32px}
+.myline .ghostbtn{flex:0 0 auto}
 /* bidding + scores */
 .bidpanel{background:rgba(0,0,0,.3);border:1px solid rgba(255,255,255,.18);border-radius:18px;padding:12px}
 .bidtitle{text-align:center;font-weight:800;margin-bottom:10px}
@@ -565,8 +577,6 @@ function cardHTML(c, cls, style) {
     <span class="corner tl">${r}<br>${s}</span><span class="pip">${s}</span>
     <span class="corner br">${r}<br>${s}</span></div>`;
 }
-const cardBackHTML = cls => `<div class="card back ${cls || ""}"></div>`;
-
 /* --- home --- */
 function renderHome(error) {
   const name = store.get("bonusName", "");
@@ -668,6 +678,18 @@ function sortedHand(hand, trumpSuit) {
   return hand.slice().sort((a, b) =>
     order.indexOf(suitOf(a)) - order.indexOf(suitOf(b)) || rankOf(b) - rankOf(a));
 }
+/* The one figure that matters in play: tricks won / bid, big.
+   Gold = on target, red = over, neutral = still chasing. */
+function bidFigureHTML(p, phase) {
+  const status = p.bid === null || phase === "bidding" ? ""
+    : p.tricks > p.bid ? "over" : p.tricks === p.bid ? "ontarget" : "";
+  return `<span class="bidfig ${status}" role="img"
+    aria-label="won ${p.tricks} of bid ${p.bid === null ? "not yet bid" : p.bid}">
+    <span class="figcol"><b>${p.tricks}</b><small>won</small></span>
+    <span class="figsep">/</span>
+    <span class="figcol"><b${p.bid === null ? ' class="pending"' : ""}>${p.bid === null ? "—" : p.bid}</b><small>bid</small></span>
+  </span>`;
+}
 function statusText(v) {
   const me = v.mySeat, turnName = v.players[v.turn] ? v.players[v.turn].name : "";
   if (v.phase === "bidding") return v.turn === me ? "Your bid — how many tricks?" : `${turnName} is bidding…`;
@@ -711,11 +733,9 @@ function renderGame(v) {
   for (let k = 1; k < n; k++) opponents.push((me + k) % n);
   const chip = i => {
     const p = v.players[i];
-    const bidTxt = p.bid === null ? "bid –" : `bid ${p.bid} · took ${p.tricks}`;
     return `<div data-seat="${i}" class="opp ${v.turn === i && (v.phase === "bidding" || v.phase === "playing") ? "turn" : ""} ${v.phase === "trickEnd" && v.lastWinner === i ? "won" : ""}">
-      <div class="oppname"><span class="oppnametext">${esc(p.name)}</span>${p.isAI ? ' <span class="aitag">AI</span>' : ""}${v.dealer === i ? ' <span class="dealer" title="Dealer">D</span>' : ""}</div>
-      <div class="oppmeta">${bidTxt} · ${p.total} pts</div>
-      <div class="oppbacks">${cardBackHTML("mini")}<span>×${p.cardCount}</span></div>
+      <div class="oppname"><span class="oppnametext">${esc(p.name)}</span></div>
+      ${bidFigureHTML(p, v.phase)}
     </div>`;
   };
   // Trick cards positioned around the table by seat.
@@ -741,8 +761,6 @@ function renderGame(v) {
       + (myTurnPlay ? (legal ? " legal" : " illegal") : "");
     return cardHTML(c, cls, `margin-left:${i === 0 ? 0 : -overlap}px;z-index:${i}`);
   }).join("");
-  const myBidTxt = v.players[me].bid === null ? "" :
-    `You: bid ${v.players[me].bid} · took ${v.players[me].tricks} · ${v.players[me].total} pts`;
   let center = "";
   if (v.phase === "bidding" && v.turn === me) {
     center = `<div class="bidpanel"><div class="bidtitle">Your bid</div><div class="bidrow">
@@ -764,8 +782,9 @@ function renderGame(v) {
     ${(v.phase === "roundEnd" || v.phase === "gameEnd") ? "" :
       `<div class="felt"><div class="trumpmark ${v.trumpSuit === 1 || v.trumpSuit === 2 ? "redmark" : ""}${trumpReveal ? " reveal" : ""}" aria-hidden="true">${SUITS[v.trumpSuit]}</div>${trickCards}${trickCards ? "" : `<div class="feltlabel">${v.phase === "bidding" ? "Bidding" : ""}</div>`}</div>`}
     ${center}
-    <div class="myline"><span>${esc(v.players[me].name)}${v.dealer === me ? ' <span class="dealer">D</span>' : ""}</span>
-      <span class="mymeta">${myBidTxt}</span>
+    <div class="myline ${v.turn === me && (v.phase === "bidding" || v.phase === "playing") ? "turn" : ""} ${v.phase === "trickEnd" && v.lastWinner === me ? "won" : ""}">
+      <span class="myname">${esc(v.players[me].name)}</span>
+      ${bidFigureHTML(v.players[me], v.phase)}
       <button class="ghostbtn small" data-action="leave">Leave</button></div>
     ${hand.length ? `<div class="hand">${handHTML}</div>` : ""}
   </div>`;
@@ -800,8 +819,8 @@ function animateGame(v, fx) {
                   { opacity: 1 }],
         { duration: PACE.dealCard, delay: i * PACE.dealStagger, easing: ease, fill: "backwards" });
     });
-    document.querySelectorAll(".oppbacks").forEach((el, i) => {
-      el.animate([{ transform: "scale(.55)", opacity: 0 }, { transform: "scale(1)", opacity: 1 }],
+    document.querySelectorAll(".opp").forEach((el, i) => {
+      el.animate([{ transform: "scale(.82)", opacity: 0 }, { transform: "scale(1)", opacity: 1 }],
         { duration: 420, delay: 140 + i * 75, easing: ease, fill: "backwards" });
     });
     const tc = document.querySelector(".trumpbox .minicard");
@@ -1279,6 +1298,43 @@ window.__bonusDemo = function (kind) {
     S = { mode: "solo", muted: S.muted, timers: [], demo: true, note: "",
       seats: mkSeats(["Ravi", "Bolt", "Pixel", "Nova", "Echo", "Gizmo", "Orbit", "Vega"]) };
     S.g = createGame(8, 7); S.g.handSize = 5; startRound(S.g, rng); // 6 cards, I bid first
+    renderGame(viewFor(0)); return;
+  }
+  if (kind === "info4") {
+    // Ravi's screenshot scenario: round 5, trump J♦, bids 0/1/1/1,
+    // Pixel led 4♥, Nova played 10♥, Ravi to play.
+    S = { mode: "solo", muted: S.muted, timers: [], demo: true, note: "",
+      seats: mkSeats(["Ravi", "Bolt", "Pixel", "Nova"]) };
+    S.g = createGame(4, 1); S.g.handSize = 4; startRound(S.g, rng); // 5 cards
+    const C = (suit, rank) => suit * 13 + (rank - 2);
+    S.g.trumpCard = C(2, 11); S.g.trumpSuit = 2;
+    S.g.totals = [20, 20, 0, 10];
+    S.g.bids = [0, 1, 1, 1]; S.g.tricks = [0, 0, 0, 0];
+    S.g.hands = [
+      [C(0, 8), C(1, 11), C(1, 2), C(3, 13), C(3, 7)],
+      [C(0, 14), C(0, 13), C(0, 12), C(0, 3), C(0, 5)],
+      [C(1, 14), C(1, 13), C(1, 12), C(1, 3)],
+      [C(2, 14), C(2, 13), C(2, 12), C(2, 3)],
+    ];
+    S.g.phase = "playing"; S.g.leader = 2; S.g.turn = 0; S.g.trickNo = 1;
+    S.g.trick = [{ seat: 2, card: C(1, 4), cut: false },
+                 { seat: 3, card: C(1, 10), cut: false }];
+    renderGame(viewFor(0)); return;
+  }
+  if (kind === "play8") {
+    S = { mode: "solo", muted: S.muted, timers: [], demo: true, note: "",
+      seats: mkSeats(["Ravi", "Bolt", "Pixel", "Nova", "Echo", "Gizmo", "Orbit", "Vega"]) };
+    const rng8 = seededRng(99);
+    S.g = createGame(8, 7); S.g.handSize = 5; startRound(S.g, rng8); // 6 cards
+    const bids8 = [2, 2, 1, 0, 0, 2, 1, 0];
+    while (S.g.phase === "bidding") applyBid(S.g, S.g.turn, bids8[S.g.turn]);
+    let guard8 = 0;
+    while (!(S.g.phase === "playing" && S.g.trickNo === 4 && S.g.trick.length === 3)
+           && guard8++ < 300) {
+      if (S.g.phase === "playing") applyPlay(S.g, S.g.turn, aiChooseCard(S.g, S.g.turn, rng8));
+      else if (S.g.phase === "trickEnd") resolveTrick(S.g);
+      else break;
+    }
     renderGame(viewFor(0)); return;
   }
   if (kind === "play10") {
