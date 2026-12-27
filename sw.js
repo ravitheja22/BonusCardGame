@@ -3,7 +3,7 @@
    every push gets a fresh cache. index.html is stale-while-revalidate:
    an online reload serves the cached game instantly and fetches the newest
    build in the background, so the next load is current — never stuck. */
-const CACHE = "bonus-2d0315978e03";
+const CACHE = "bonus-8ea1b768a4f0";
 const PRECACHE = ["./", "./index.html", "./manifest.webmanifest", "./icon.svg"];
 
 self.addEventListener("install", event => {

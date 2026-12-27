@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <meta name="description" content="Bonus — trick-taking card game for 2–8 players. Bid exact for a +10 bonus. Play vs robots or friends by room code.">
-<meta name="bonus-build" content="2d0315978e03">
+<meta name="bonus-build" content="8ea1b768a4f0">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#F4F5F7">
 <meta name="mobile-web-app-capable" content="yes">
@@ -61,7 +61,8 @@ button:focus-visible,input:focus-visible,.handcard:focus-visible{
   padding:calc(10px + env(safe-area-inset-top)) calc(12px + env(safe-area-inset-right))
           calc(10px + env(safe-area-inset-bottom)) calc(12px + env(safe-area-inset-left))}
 .screen{display:flex;flex-direction:column;gap:12px;min-height:calc(100dvh - 20px)}
-.screen.game{gap:8px;height:calc(100dvh - 20px);min-height:0;overflow:hidden}
+.screen.game{gap:8px;min-height:0;overflow:hidden;
+  height:calc(100dvh - 20px - env(safe-area-inset-top) - env(safe-area-inset-bottom))}
 .center-screen{align-items:center;justify-content:center;text-align:center}
 .topbar{display:flex;align-items:center;gap:8px;min-height:40px}
 .logo{font-weight:800;letter-spacing:-.01em;font-size:18px}
@@ -70,6 +71,8 @@ button:focus-visible,input:focus-visible,.handcard:focus-visible{
 .iconbtn{background:var(--surface);color:var(--ink);border:1px solid var(--border);
   border-radius:999px;padding:7px 13px;font-size:13px;font-weight:700;cursor:pointer;min-height:36px}
 .iconbtn:active{transform:scale(.96)}
+.iconbtn.gear{display:inline-flex;align-items:center;justify-content:center;padding:7px}
+.gearsvg{width:20px;height:20px;fill:currentColor;display:block}
 .title{font-size:56px;margin:10px 0 0;text-align:center;letter-spacing:-.03em;font-weight:800}
 .title .dot{color:var(--accent)}
 .small-title{font-size:32px}
@@ -145,15 +148,16 @@ body.dark .bigbtn.alt{background:#F4F5F7;color:#17181C}
   display:flex;align-items:center;justify-content:center;border:2px solid var(--surface)}
 /* game header */
 .gamehead{display:flex;align-items:center;gap:6px;min-height:46px}
+.gamehead .trumpmodule{min-width:0}
+.gamehead .card.minicard{width:34px;height:48px}
 .gamehead .iconbtn{padding:7px 10px}
 .roundlabel{font-weight:800;font-size:15px;font-variant-numeric:tabular-nums;white-space:nowrap}
-.roundlabel small{display:block;font-size:12px;color:var(--secondary);font-weight:700}
 .gamehead .spacer{flex:1}
 .trumpmodule{display:flex;align-items:center;gap:8px;background:var(--surface);
   border:2px solid var(--accent);border-radius:16px;padding:4px 10px 4px 5px}
 .trumpmodule .tlabel{font-size:12px;font-weight:800;letter-spacing:.1em;color:var(--secondary);
   text-transform:uppercase;line-height:1.15}
-.trumpmodule .tname{font-size:16px;font-weight:800;line-height:1.2;white-space:nowrap;
+.trumpmodule .tname{font-size:15px;font-weight:800;line-height:1.2;white-space:nowrap;
   display:inline-flex;align-items:center;gap:5px}
 .trumpmodule .tname .suitsvg{width:19px;height:19px}
 /* crisp SVG suits; color follows deck setting + theme */
@@ -170,39 +174,34 @@ body.dark.fourcolor .suitink3{color:#32D583}
 .ledlabel .suitsvg{width:15px;height:15px;vertical-align:-2px}
 .note{margin:0;text-align:center;color:var(--bad);font-size:13px;font-weight:700}
 /* opponents */
-.opponents{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
-.opp{background:var(--surface);border:2px solid var(--border);border-radius:20px;
-  padding:8px 6px 7px;min-width:100px;max-width:190px;flex:1 1 100px;text-align:center;
-  transition:border-color .3s ease,transform .3s ease,box-shadow .3s ease}
-.opponents.many .opp{min-width:76px;flex:1 1 calc(25% - 8px);max-width:150px;padding:7px 3px 6px}
-.opp.turn{border-color:var(--ring,var(--accent));transform:translateY(-2px);
-  box-shadow:0 0 0 2px var(--ring,var(--accent))}
-.opp.won{border-color:var(--good);box-shadow:0 0 0 2px var(--good)}
+.opponents{display:flex;flex-wrap:wrap;gap:4px 8px;justify-content:center}
+.opp{background:transparent;border:0;border-radius:0;
+  padding:3px 2px 6px;min-width:100px;max-width:190px;flex:1 1 100px;text-align:center;
+  box-shadow:inset 0 -3px 0 transparent;transition:box-shadow .3s ease}
+.opponents.many .opp{min-width:76px;flex:1 1 calc(25% - 8px);max-width:150px;padding:3px 2px 5px}
+.opp.turn{box-shadow:inset 0 -3px 0 var(--ring,var(--accent))}
+.opp.won{box-shadow:inset 0 -3px 0 var(--good)}
 @keyframes bidPulse{0%{transform:scale(1)}35%{transform:scale(1.05)}100%{transform:scale(1)}}
 .opp.bidlock{animation:bidPulse .5s ease}
 .opphead{display:flex;align-items:center;justify-content:center;gap:7px;min-width:0}
-.opp .avatar{width:30px;height:30px;font-size:14px}
-.opponents.many .avatar{width:26px;height:26px;font-size:13px}
+.opp .avatar{width:28px;height:28px;font-size:13px}
+.opponents.many .avatar{width:24px;height:24px;font-size:12px}
+.dealerinline{display:inline-flex;align-items:center;justify-content:center;width:17px;height:17px;
+  border-radius:50%;background:var(--ink);color:var(--bg);font-size:11px;font-weight:800;
+  vertical-align:-3px;margin-left:2px}
 .oppname{font-weight:800;font-size:14px;white-space:nowrap;overflow:hidden;
   text-overflow:ellipsis;min-width:0}
 .opponents.many .oppname{font-size:13px}
-/* won / bid: the dominant in-play figure */
-.bidfig{display:inline-flex;align-items:flex-start;justify-content:center;gap:5px;
-  margin-top:2px;color:var(--ink);line-height:1}
-.figcol{display:flex;flex-direction:column;align-items:center;min-width:34px}
-.figcol b{font-size:30px;font-weight:800;line-height:1;font-variant-numeric:tabular-nums}
-.figcol small{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;
-  color:var(--secondary);margin-top:3px}
-.figsep{font-size:22px;font-weight:700;color:var(--secondary);line-height:1.25}
-.figcol b.pending{color:var(--secondary)}
-.bidfig.ontarget{color:var(--good)}
-.bidfig.over{color:var(--bad)}
-.opponents.many .figcol{min-width:28px}
-.opponents.many .figcol b{font-size:23px}
-.opponents.many .figsep{font-size:17px}
+.oppstatus{margin-top:2px;font-size:15px;font-weight:800;color:var(--ink);
+  font-variant-numeric:tabular-nums;line-height:1.25}
+.oppstatus.over{color:var(--bad)}
+.oppstatus.ontarget{color:var(--good)}
+.oppstatus.waiting{color:var(--secondary)}
+.oppstatus.active{color:var(--accent)}
+.opponents.many .oppstatus{font-size:14px}
 /* trick panel */
 .felt{position:relative;flex:1;min-height:150px;border-radius:24px;overflow:hidden;
-  background:var(--surface);border:1px solid var(--border)}
+  background:transparent;border:0}
 .trumpmark{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
   color:rgba(23,24,28,.07);pointer-events:none;z-index:0;user-select:none}
 .trumpmark .suitsvg{width:min(44vmin,300px);height:min(44vmin,300px)}
@@ -222,9 +221,9 @@ body.dark .trumpmark{color:rgba(244,245,247,.08)}
   border-radius:999px;padding:1px 8px;position:relative;z-index:6;
   font-size:12px;font-weight:700;color:var(--secondary);margin-top:3px;
   max-width:80px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.cutbadge{position:absolute;bottom:-10px;right:-24px;background:var(--red);color:#fff;font-size:12px;
+.cutbadge{position:absolute;top:-22px;right:-16px;background:var(--red);color:#fff;font-size:12px;
   font-weight:800;border-radius:999px;padding:3px 9px;transform:rotate(10deg);z-index:4}
-.winbadge{position:absolute;bottom:-14px;left:50%;transform:translateX(-50%) rotate(-3deg);
+.winbadge{position:absolute;top:-24px;left:50%;transform:translateX(-50%) rotate(-3deg);
   background:var(--good);color:#fff;font-size:12px;font-weight:800;
   border-radius:999px;padding:3px 9px;z-index:4;white-space:nowrap}
 @keyframes fadeIn{from{opacity:0}to{opacity:1}}
@@ -285,17 +284,23 @@ body.fourcolor .card.suit3{color:#067647}
   0%{box-shadow:0 0 0 3px var(--accent),var(--shadow-lift)}
   100%{box-shadow:var(--shadow-card)}}
 .card.trickcard.just-played{animation:justPlayed .8s ease-out}
-.hand{display:flex;justify-content:center;align-items:flex-end;padding:16px 2px 8px;min-height:108px}
-button.card.handcard{width:min(70px,17.5vw);aspect-ratio:5/7;flex:0 0 auto;touch-action:none;
+.hand{display:flex;flex-direction:column;gap:6px;padding:14px 0 6px}
+.handrow{display:flex;gap:6px;justify-content:center;align-items:flex-end}
+button.card.handcard{flex:1 1 0;max-width:58px;aspect-ratio:5/7;touch-action:none;
   cursor:pointer;transition:transform .25s cubic-bezier(.22,.61,.21,1),box-shadow .25s ease}
-.card.handcard .corner{font-size:16px}.card.handcard .pip{font-size:34px}
-.card.handcard.legal{transform:translateY(-10px)}
-.card.handcard.selected{transform:translateY(-26px);outline:3px solid var(--accent);
+.hand.two-rows button.card.handcard{max-width:54px}
+/* tile face: rank top-left, suit symbol below it — shape, not color alone */
+.card.handcard .corner.tl{top:5px;left:7px;font-size:20px}
+.card.handcard .corner.br{display:none}
+.card.handcard .pip{inset:auto;top:31px;left:0;right:0;font-size:30px}
+.card.handcard.trump{outline:none;box-shadow:inset 0 -5px 0 var(--accent),var(--shadow-card)}
+.card.handcard.legal{transform:translateY(-6px)}
+.card.handcard.selected{transform:translateY(-18px);outline:3px solid var(--accent);
   outline-offset:-1px;box-shadow:var(--shadow-lift);z-index:30!important}
 .card.handcard.illegal{cursor:default}
 .card.handcard.illegal::after{content:"";position:absolute;inset:0;border-radius:12px;
-  background:var(--illegal-veil);opacity:.88}
-body.dark .card.handcard.illegal::after{opacity:.62}
+  background:var(--illegal-veil);opacity:.55}
+body.dark .card.handcard.illegal::after{opacity:.45}
 @keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}
   55%{transform:translateX(6px)}80%{transform:translateX(-3px)}}
 .card.handcard.shake{animation:shake .35s ease}
@@ -318,40 +323,35 @@ body.dark .card.handcard.illegal::after{opacity:.62}
 .promptrow{display:flex;align-items:center;gap:8px;min-height:38px}
 .prompt{flex:1;font-size:16px;font-weight:700;line-height:1.3}
 .prompt .who{color:var(--secondary)}
-.myline{display:flex;align-items:center;gap:12px;font-weight:800;padding:0 2px}
-.myline .avatar{width:34px;height:34px;font-size:15px;background:var(--accent)}
-.myname{flex:1 1 auto;min-width:64px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:17px}
-.myline .bidfig{flex:0 0 auto;margin-top:0}
-.myline .figcol b{font-size:32px}
 /* bidding sheet + scores */
-.bidsheet{background:var(--surface);border:1px solid var(--border);border-radius:24px;
-  padding:14px 16px 16px;box-shadow:var(--shadow-lift)}
+.bidsheet{background:transparent;border:0;border-radius:0;padding:6px 0 8px;box-shadow:none}
 @keyframes sheetUp{from{transform:translateY(18px);opacity:0}to{transform:translateY(0);opacity:1}}
 .bidsheet{animation:sheetUp .3s cubic-bezier(.22,.61,.21,1) both}
 .bidtitle{text-align:center;font-weight:800;font-size:17px}
 .bidcontext{text-align:center;color:var(--secondary);font-size:13px;font-weight:600;margin:5px 0 11px;
   line-height:1.45}
 .bidcontext b{color:var(--ink)}
-.bidrow{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
-.bidbtn{width:58px;height:58px;font-size:23px;font-weight:800;border-radius:16px;cursor:pointer;
+.bidrow{display:grid;grid-template-columns:repeat(auto-fit,minmax(52px,1fr));gap:8px}
+.bidbtn{height:56px;font-size:23px;font-weight:800;border-radius:16px;cursor:pointer;
   background:var(--chip);color:var(--ink);border:2px solid transparent;
   font-variant-numeric:tabular-nums;transition:transform .15s ease,background-color .15s ease}
 .bidbtn:active{transform:scale(.93);background:var(--accent);color:#fff}
 .scorepanel{background:var(--surface);border:1px solid var(--border);border-radius:24px;
   padding:16px 14px;display:flex;flex-direction:column;gap:12px;overflow-y:auto}
 .scoretitle{text-align:center;font-size:22px;font-weight:800}
-.scoretable{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}
-.scoretable th{color:var(--secondary);font-size:12px;text-transform:uppercase;letter-spacing:.06em;
-  text-align:right;padding:4px 6px}
-.scoretable th:first-child{text-align:left}
-.scoretable td{padding:7px 4px;text-align:right;border-top:1px solid var(--border)}
-.scoretable td:first-child{text-align:left;font-weight:700;max-width:none;
+.scoretable{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums;
+  table-layout:fixed}
+.scoretable th{color:var(--secondary);font-size:12px;text-transform:uppercase;letter-spacing:.04em;
+  text-align:right;padding:4px 3px}
+.scoretable th:first-child{text-align:left;width:46%}
+.scoretable td{padding:7px 3px;text-align:right;border-top:1px solid var(--border);
   overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.scoretable td:first-child{text-align:left;font-weight:700}
 .scoretable tr.winrow td{color:var(--accent);font-weight:800}
-.exactbadge{display:inline-block;background:var(--good);color:#fff;font-size:12px;font-weight:800;
-  border-radius:999px;padding:2px 8px;margin-left:6px;vertical-align:1px}
-.overbadge{display:inline-block;background:var(--bad);color:#fff;font-size:12px;font-weight:800;
-  border-radius:999px;padding:2px 8px;margin-left:6px;vertical-align:1px}
+.exactbadge{display:inline-block;background:var(--good);color:#fff;font-size:11px;font-weight:800;
+  border-radius:999px;padding:1px 6px;margin-left:4px;vertical-align:1px}
+.overbadge{display:inline-block;background:var(--bad);color:#fff;font-size:11px;font-weight:800;
+  border-radius:999px;padding:1px 6px;margin-left:4px;vertical-align:1px}
 /* modal / settings / tutorial */
 .modalwrap{position:fixed;inset:0;background:rgba(16,16,20,.5);display:flex;align-items:flex-end;
   justify-content:center;padding:0;z-index:50}
@@ -383,41 +383,101 @@ body.dark .card.handcard.illegal::after{opacity:.62}
 @media (min-width:700px){
   .card.trickcard{width:66px;height:93px}
   .card.trickcard .corner{font-size:17px}.card.trickcard .pip{font-size:36px}
-  .card.handcard .corner{font-size:18px}.card.handcard .pip{font-size:38px}
+  .card.handcard .corner.tl{font-size:22px}.card.handcard .pip{font-size:34px;top:36px}
+  button.card.handcard{max-width:66px}
   .title{font-size:68px}
   .needbig{font-size:32px}
 }
-.felt.many .card.trickcard{width:48px;height:67px}
+/* 6-8 players: slot is exactly the card; name sits on the outer side and
+   badges on the inner edge (absolute), so a full trick fits the panel
+   with every rank + suit readable. */
+.felt.many .card.trickcard{width:40px;height:56px;border-radius:9px}
 .felt.many .card.trickcard .corner{font-size:13px}
-.felt.many .card.trickcard .pip{font-size:25px}
+.felt.many .card.trickcard .corner.tl{top:3px;left:4px}
+.felt.many .card.trickcard .corner.br{bottom:3px;right:4px}
+.felt.many .card.trickcard .pip{font-size:22px}
+.felt.many .trickslot{width:40px;height:56px}
+.felt.many .trickname{position:absolute;left:50%;transform:translateX(-50%);
+  margin-top:0;max-width:60px;padding:1px 7px;line-height:1.35}
+.felt.many .name-above .trickname{bottom:calc(100% + 3px)}
+.felt.many .name-below .trickname{top:calc(100% + 3px)}
+.felt.many .name-shift-r .trickname{left:calc(50% + 8px)}
+.felt.many .name-shift-l .trickname{left:calc(50% - 8px)}
+.felt.many .trickname.cutname{max-width:92px;background:var(--red);color:#fff;
+  border-color:transparent;font-weight:800}
+.felt.many .winbadge{left:50%;right:auto;bottom:auto;top:auto;
+  transform:translateX(-50%);padding:2px 8px;line-height:1.35}
+.felt.many .badge-below .winbadge{top:calc(100% + 2px)}
+.felt.many .badge-above .winbadge{bottom:calc(100% + 2px)}
+.felt.many .name-shift-r .winbadge{left:calc(50% + 10px)}
+.felt.many .name-shift-l .winbadge{left:calc(50% - 10px)}
+.felt.many .badge-side-l .winbadge{left:calc(50% + 16px);bottom:calc(100% - 20px)}
+.felt.many .badge-side-r .winbadge{left:calc(50% - 16px);bottom:calc(100% - 20px)}
+.felt.many .badge-side-l .trickname{left:calc(50% - 2px);max-width:48px}
+.felt.many .badge-side-r .trickname{left:calc(50% + 2px);max-width:48px}
+.felt.many .badge-side-l .trickname.cutname{left:calc(50% - 4px);max-width:54px;
+  white-space:normal;text-align:center}
+.felt.many .badge-side-r .trickname.cutname{left:calc(50% + 4px);max-width:54px;
+  white-space:normal;text-align:center}
+.felt.many .trickname.winname{max-width:64px;white-space:normal;text-align:center;
+  background:var(--good);color:#fff;border-color:transparent;font-weight:800}
+.felt.many .badge-side-l .trickname.winname{left:calc(50% + 2px);max-width:50px}
+.felt.many .badge-side-r .trickname.winname{left:calc(50% - 2px);max-width:50px}
+.felt.many .ledlabel{top:50%;left:50%;transform:translate(-50%,-50%);z-index:1;
+  font-size:12px;padding:3px 10px}
+@media (min-height:761px){
+  .felt.many .card.trickcard{width:52px;height:73px;border-radius:11px}
+  .felt.many .card.trickcard .corner{font-size:15px}
+  .felt.many .card.trickcard .pip{font-size:29px}
+  .felt.many .trickslot{width:52px;height:73px}
+  .felt.many .trickname{max-width:66px}
+}
+@media (min-width:700px){
+  .felt.many .card.trickcard{width:56px;height:78px}
+  .felt.many .trickslot{width:56px;height:78px}
+}
+/* Playing at 6-8 on a short screen: compress chrome (like bidding-many)
+   so the trick panel gets the height a full trick needs. */
+@media (max-height:760px){
+  .screen.game.playing-many{gap:5px}
+  .screen.game.playing-many .gamehead{min-height:0}
+  .screen.game.playing-many .card.minicard{width:32px;height:45px}
+  .screen.game.playing-many .card.minicard .minipip .suitsvg{width:19px;height:19px}
+  .screen.game.playing-many .trumpmodule .tname{font-size:15px}
+  .screen.game.playing-many .opponents{gap:2px 6px}
+  .screen.game.playing-many .opp{padding:2px 2px 4px}
+  .screen.game.playing-many .opp .avatar{width:22px;height:22px;font-size:12px}
+  .screen.game.playing-many .oppname{font-size:12px}
+  .screen.game.playing-many .oppstatus{font-size:13px;margin-top:1px}
+  .screen.game.playing-many .needpanel{padding:7px 14px 8px}
+  .screen.game.playing-many .needbig{font-size:21px}
+  .screen.game.playing-many .seg{height:24px;width:13px}
+  .screen.game.playing-many .promptrow{min-height:34px}
+  .screen.game.playing-many .prompt{font-size:15px}
+  .screen.game.playing-many .ghostbtn.small{min-height:32px;padding:4px 10px}
+  .screen.game.playing-many .hand{padding:10px 0 2px}
+}
 /* Bidding: trump showcase owns the center; compress chrome around it so
    sheet + hand + corner trump all stay visible, even 8 players on SE. */
-.screen.game.bidding-mine .bidsheet{padding:12px 14px 13px}
-.screen.game.bidding-mine .bidbtn{width:50px;height:50px}
-.screen.game.bidding-mine .hand{min-height:84px;padding-top:8px}
-.screen.game.bidding-mine .myline .figcol b{font-size:27px}
+.screen.game.bidding-mine .bidbtn{height:52px}
+.screen.game.bidding-mine .hand{padding-top:10px}
 .screen.game.bidding-many{gap:6px}
-.screen.game.bidding-many .opp{padding:5px 2px 4px}
-.screen.game.bidding-many .opp .avatar{width:24px;height:24px;font-size:12px}
+.screen.game.bidding-many .opp{padding:2px 2px 4px}
+.screen.game.bidding-many .opp .avatar{width:22px;height:22px;font-size:12px}
 .screen.game.bidding-many .oppname{font-size:12px}
-.screen.game.bidding-many .figcol b{font-size:19px}
-.screen.game.bidding-many .figcol small{font-size:12px;margin-top:1px}
+.screen.game.bidding-many .oppstatus{font-size:13px;margin-top:1px}
 .screen.game.bidding-many .felt.bidding{min-height:96px}
 .screen.game.bidding-many .card.showcasecard{width:60px;height:84px}
 .screen.game.bidding-many .card.showcasecard .minipip .suitsvg{width:36px;height:36px}
 .screen.game.bidding-many .showname{font-size:25px}
 .screen.game.bidding-many .showname .suitsvg{width:22px;height:22px}
 .screen.game.bidding-many .showsub{font-size:12px}
-.screen.game.bidding-many .bidsheet{padding:10px 12px 11px}
 .screen.game.bidding-many .bidtitle{font-size:16px}
 .screen.game.bidding-many .bidcontext{margin:3px 0 8px}
-.screen.game.bidding-many .bidbtn{width:46px;height:46px;font-size:20px}
+.screen.game.bidding-many .bidbtn{height:48px;font-size:20px}
 .screen.game.bidding-many .needpanel{padding:8px 14px 9px}
 .screen.game.bidding-many .needbig{font-size:22px}
-.screen.game.bidding-many .hand{min-height:76px;padding-top:4px;padding-bottom:2px}
-.screen.game.bidding-many button.card.handcard{width:min(54px,14.5vw)}
-.screen.game.bidding-many .card.handcard .pip{font-size:26px}
-.screen.game.bidding-many .myline .figcol b{font-size:24px}
+.screen.game.bidding-many .hand{padding-top:8px;padding-bottom:2px}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms!important;animation-delay:0ms!important;
     transition-duration:.01ms!important}
@@ -426,17 +486,12 @@ body.dark .card.handcard.illegal::after{opacity:.62}
 }
 @media (max-height:720px){
   .screen.game{gap:6px}
-  .hand{min-height:92px;padding-top:12px}
-  button.card.handcard{width:min(60px,15.5vw)}
-  .card.handcard .pip{font-size:29px}
+  .hand{padding-top:10px}
   .felt{min-height:118px}
   .needpanel{padding:9px 14px 10px}
   .needbig{font-size:24px}
   .seg{height:28px;width:14px}
-  .opp{padding:6px 4px 5px}
-  .figcol b{font-size:25px}
-  .opponents.many .figcol b{font-size:20px}
-  .bidbtn{width:52px;height:52px}
+  .bidbtn{height:52px}
 }
 </style>
 </head>
@@ -791,10 +846,11 @@ const sndWin = () => { tone(523, 0.11, 0, 0.06); tone(659, 0.11, 0.09, 0.06); to
 const sndEnd = () => { tone(784, 0.14, 0, 0.06); tone(659, 0.14, 0.13, 0.06); tone(523, 0.22, 0.26, 0.06); };
 const sndExact = () => { tone(659, 0.12, 0, 0.07); tone(880, 0.14, 0.1, 0.07); tone(1175, 0.22, 0.2, 0.07); };
 
+const GEAR_SVG = `<svg class="gearsvg" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19.4 13a7.5 7.5 0 0 0 0-2l2-1.6-2-3.4-2.4 1a7.6 7.6 0 0 0-1.7-1L14.9 3h-4l-.4 2.6a7.6 7.6 0 0 0-1.7 1l-2.4-1-2 3.4L6.4 11a7.5 7.5 0 0 0 0 2l-2 1.6 2 3.4 2.4-1a7.6 7.6 0 0 0 1.7 1l.4 2.6h4l.4-2.6a7.6 7.6 0 0 0 1.7-1l2.4 1 2-3.4-2-1.6zM12 15.5A3.5 3.5 0 1 1 12 8.5a3.5 3.5 0 0 1 0 7z"/></svg>`;
 function topBar(extra) {
   return `<div class="topbar"><span class="logo">Bonus</span><span class="topmid">${extra || ""}</span>
     <button class="iconbtn" data-action="tutorial" aria-label="How to play">?</button>
-    <button class="iconbtn" data-action="settings" aria-label="Settings">Settings</button>
+    <button class="iconbtn gear" data-action="settings" aria-label="Settings">${GEAR_SVG}</button>
     <button class="iconbtn" data-action="mute" aria-label="Sound ${S.muted ? "off" : "on"}">${S.muted ? "Muted" : "Sound"}</button></div>`;
 }
 const rankName = c => ({ 11: "Jack", 12: "Queen", 13: "King", 14: "Ace" }[rankOf(c)] || rankOf(c));
@@ -962,17 +1018,16 @@ function sortedHand(hand, trumpSuit) {
   return hand.slice().sort((a, b) =>
     order.indexOf(suitOf(a)) - order.indexOf(suitOf(b)) || rankOf(b) - rankOf(a));
 }
-/* The one figure that matters in play: tricks won / bid, big.
-   Gold = on target, red = over, neutral = still chasing. */
-function bidFigureHTML(p, phase) {
-  const status = p.bid === null || phase === "bidding" ? ""
-    : p.tricks > p.bid ? "over" : p.tricks === p.bid ? "ontarget" : "";
-  return `<span class="bidfig ${status}" role="img"
-    aria-label="won ${p.tricks} of bid ${p.bid === null ? "not yet bid" : p.bid}">
-    <span class="figcol"><b>${p.tricks}</b><small>won</small></span>
-    <span class="figsep">/</span>
-    <span class="figcol"><b${p.bid === null ? ' class="pending"' : ""}>${p.bid === null ? "—" : p.bid}</b><small>bid</small></span>
-  </span>`;
+/* Compact opponent status: "Bid X" / "Bidding…" / "–" while bidding,
+   "tricks of bid" in play, red when over. */
+function oppStatus(p, v, seat) {
+  if (v.phase === "bidding") {
+    if (p.bid !== null) return { text: `Bid ${p.bid}`, cls: "" };
+    return v.turn === seat ? { text: "Bidding…", cls: "active" }
+                           : { text: "–", cls: "waiting" };
+  }
+  return { text: `${p.tricks} of ${p.bid}`,
+           cls: p.tricks > p.bid ? "over" : p.tricks === p.bid ? "ontarget" : "" };
 }
 /* Plain-language prompt: always what to do, or who to wait for. */
 function promptText(v) {
@@ -1015,29 +1070,29 @@ function needState(v) {
     const rs = v.roundScores && v.roundScores[v.mySeat];
     if (rs && rs.took === rs.bid)
       return { cls: "made celebrate", big: "Exact bid +10",
-        sub: `Bid ${rs.bid} · won ${rs.took} · ${rs.points > 0 ? "+" : ""}${rs.points} this round`,
+        sub: `Bid ${rs.bid}, won ${rs.took}, ${rs.points > 0 ? "+" : ""}${rs.points} this round`,
         bid: rs.bid, won: rs.took, exact: true };
     if (rs && rs.took > rs.bid)
       return { cls: "over", big: `Over by ${rs.took - rs.bid}`,
-        sub: `Bid ${rs.bid} · won ${rs.took} · −10 this round`, bid: rs.bid, won: rs.took };
+        sub: `Bid ${rs.bid}, won ${rs.took}, −10 this round`, bid: rs.bid, won: rs.took };
     if (rs)
       return { cls: "", big: `Short by ${rs.bid - rs.took}`,
-        sub: `Bid ${rs.bid} · won ${rs.took} · +${rs.points} this round`, bid: rs.bid, won: rs.took };
+        sub: `Bid ${rs.bid}, won ${rs.took}, +${rs.points} this round`, bid: rs.bid, won: rs.took };
   }
   if (p.bid === null)
-    return { cls: "", big: "Your bid", sub: `Trump is ${SUIT_MANY[v.trumpSuit]} · ${v.handSize} trick${v.handSize === 1 ? "" : "s"} to win`,
+    return { cls: "", big: "Your bid", sub: `Trump is ${SUIT_MANY[v.trumpSuit]}, ${v.handSize} trick${v.handSize === 1 ? "" : "s"} to win`,
       bid: null, won: 0 };
   const need = p.bid - p.tricks;
   if (p.bid === 0 && p.tricks === 0)
-    return { cls: "made", big: "Win none", sub: "Bid 0 · stay clean for +10", bid: 0, won: 0 };
+    return { cls: "made", big: "Win none", sub: "Bid 0, stay clean for +10", bid: 0, won: 0 };
   if (need > 0)
     return { cls: "", big: `Win ${need} more`,
-      sub: `Bid ${p.bid} · won ${p.tricks}`, bid: p.bid, won: p.tricks };
+      sub: `Bid ${p.bid}, won ${p.tricks}`, bid: p.bid, won: p.tricks };
   if (need === 0)
-    return { cls: "made", big: "Bid made", sub: `Bid ${p.bid} · protect it, win no more`,
+    return { cls: "made", big: "Bid made", sub: `Bid ${p.bid}, protect it, win no more`,
       bid: p.bid, won: p.tricks };
   return { cls: "over", big: `Over by ${-need}`,
-    sub: `Bid ${p.bid} · won ${p.tricks} · −10 locked`, bid: p.bid, won: p.tricks };
+    sub: `Bid ${p.bid}, won ${p.tricks}, −10 locked`, bid: p.bid, won: p.tricks };
 }
 function needPanelHTML(v) {
   const ns = needState(v);
@@ -1113,12 +1168,13 @@ function renderGame(v) {
   const chip = i => {
     const p = v.players[i];
     const active = v.turn === i && (v.phase === "bidding" || v.phase === "playing");
+    const st = oppStatus(p, v, i);
     return `<div data-seat="${i}" style="--ring:${seatColor(i)}"
       class="opp ${active ? "turn" : ""} ${v.phase === "trickEnd" && v.lastWinner === i ? "won" : ""}"
-      aria-label="${esc(p.name)}${i === v.dealer ? ", dealer" : ""}${active ? ", to play" : ""}">
-      <div class="opphead">${avatarHTML(i, p.name, i === v.dealer)}
-        <span class="oppname">${esc(p.name)}</span></div>
-      ${bidFigureHTML(p, v.phase)}
+      aria-label="${esc(p.name)}${i === v.dealer ? ", dealer" : ""}, ${st.text}${active ? ", to play" : ""}">
+      <div class="opphead">${avatarHTML(i, p.name, false)}
+        <span class="oppname">${esc(p.name)}${i === v.dealer ? ` <span class="dealerinline" title="Dealer">D</span>` : ""}</span></div>
+      <div class="oppstatus ${st.cls}">${st.text}</div>
     </div>`;
   };
   // Current winning card (also during play, not just at trick end).
@@ -1126,14 +1182,29 @@ function renderGame(v) {
   const trickCards = v.trick.map((p, pi) => {
     const rel = (p.seat - me + n) % n;
     const ang = (90 + rel * 360 / n) * Math.PI / 180;
-    const x = 50 + (n > 5 ? 23 : 29) * Math.cos(ang), y = 50 + (n > 5 ? 19 : 24) * Math.sin(ang);
+    // 6-8 players: wide, flat ellipse so every card + label fits the panel
+    // (the old 23x19 ellipse clustered top/right seats and clipped).
+    const x = 50 + (n > 5 ? 42 : 29) * Math.cos(ang), y = 50 + (n > 5 ? 26 : 24) * Math.sin(ang);
     const winning = winSeat === p.seat;
-    return `<div class="trickslot" data-seat="${p.seat}" style="left:${x}%;top:${y}%;z-index:${2 + pi}">
+    // Many-player slots: name on the outer side, badges on the inner edge,
+    // so labels never sit between neighbouring cards.
+    const sn = Math.round(Math.sin(ang) * 1000) / 1000;
+    const cs = Math.round(Math.cos(ang) * 1000) / 1000;
+    const slotCls = n > 5
+      ? ` ${sn < 0 ? "name-above badge-below" : "name-below badge-above"}` +
+        `${Math.abs(sn) < 0.05 ? (cs < 0 ? " badge-side-l" : " badge-side-r") : ""}` +
+        `${cs < -0.3 ? " name-shift-r" : cs > 0.3 ? " name-shift-l" : ""}` +
+        `${winning ? " has-win" : ""}${p.cut ? " has-cut" : ""}`
+      : "";
+    // Side / near-side seats: a separate Winning badge would cover a
+    // neighbouring rank, so it integrates into the name pill instead.
+    const integrateWin = n > 5 && winning && v.trick.length > 1 && Math.abs(sn) < 0.35;
+    return `<div class="trickslot${slotCls}" data-seat="${p.seat}" style="left:${x}%;top:${y}%;z-index:${2 + pi}">
       ${cardHTML(p.card, "trickcard" + (winning ? " winning winner" : "") + (suitOf(p.card) === v.trumpSuit ? " trump" : ""),
         "", { label: `${cardName(p.card)} played by ${p.seat === me ? "you" : v.players[p.seat].name}${winning ? ", currently winning" : ""}` })}
-      <div class="trickname">${p.seat === me ? "You" : esc(v.players[p.seat].name)}</div>
-      ${winning && v.trick.length > 1 ? `<div class="winbadge">Winning</div>` : ""}
-      ${p.cut ? `<div class="cutbadge">Cut!</div>` : ""}
+      <div class="trickname${integrateWin ? " winname" : n > 5 && p.cut ? " cutname" : ""}">${p.seat === me ? "You" : esc(v.players[p.seat].name)}${n > 5 && p.cut ? " · Cut!" : ""}${integrateWin ? " · Winning" : ""}</div>
+      ${winning && v.trick.length > 1 && !integrateWin ? `<div class="winbadge">Winning</div>` : ""}
+      ${p.cut && n <= 5 ? `<div class="cutbadge">Cut!</div>` : ""}
     </div>`;
   }).join("");
   const ledSuit = v.trick.length ? suitOf(v.trick[0].card) : null;
@@ -1141,11 +1212,9 @@ function renderGame(v) {
     ? ["", "redmark", "bluemark", "greenmark"][v.trumpSuit]
     : (v.trumpSuit === 1 || v.trumpSuit === 2 ? "redmark" : "");
   const hand = sortedHand(v.myHand, v.trumpSuit);
-  const avail = Math.min(window.innerWidth, 780) - 20;
-  const cardW = Math.min(70, Math.max(46, window.innerWidth * 0.175));
-  const overlap = hand.length > 1 ? Math.max(6, (hand.length * cardW - avail) / (hand.length - 1)) : 0;
   const myTurnPlay = v.phase === "playing" && v.turn === me;
-  const handHTML = hand.map((c, i) => {
+  // No-overlap tiles; more than 6 cards split into two rows.
+  const tileHTML = (c, i) => {
     const legal = v.legal.includes(c);
     const selected = S.selected === c;
     const cls = "handcard" + (suitOf(c) === v.trumpSuit ? " trump" : "")
@@ -1154,19 +1223,24 @@ function renderGame(v) {
     const label = cardName(c) + (suitOf(c) === v.trumpSuit ? ", trump" : "")
       + (myTurnPlay ? (legal ? (selected ? ", selected, tap again to play" : ", legal, tap to select")
                              : ", illegal") : "");
-    return cardHTML(c, cls, `margin-left:${i === 0 ? 0 : -overlap}px;z-index:${selected ? 30 : i}`,
+    return cardHTML(c, cls, `z-index:${selected ? 30 : i}`,
       { button: true, label, pressed: selected });
-  }).join("");
+  };
+  const handRows = hand.length > 6
+    ? [hand.slice(0, Math.ceil(hand.length / 2)), hand.slice(Math.ceil(hand.length / 2))]
+    : [hand];
+  const handHTML = handRows.map((row, r) =>
+    `<div class="handrow">${row.map((c, i) => tileHTML(c, r * 10 + i)).join("")}</div>`).join("");
   let center = "";
   if (v.phase === "bidding" && v.turn === me) {
     const locked = v.players.filter(p => p.bid !== null);
     const totalBid = locked.reduce((a, p) => a + p.bid, 0);
-    const context = locked.length
-      ? locked.map(p => `${esc(p.name)} <b>${p.bid}</b>`).join(" · ")
-      : "You bid first";
+    const dealerNote = v.dealer === me
+      ? "You deal, so you bid last"
+      : `${esc(v.players[v.dealer].name)} deals and bids last`;
     center = `<div class="bidsheet" role="dialog" aria-label="Your bid">
-      <div class="bidtitle">How many tricks will you win?</div>
-      <div class="bidcontext">${context}<br>Bid so far <b>${totalBid}</b> of <b>${v.handSize}</b> tricks · trump <span class="suitink${v.trumpSuit}">${suitSVG(v.trumpSuit)}</span> ${SUIT_MANY[v.trumpSuit]}</div>
+      <div class="bidtitle">Your bid</div>
+      <div class="bidcontext"><b>${totalBid}</b> of <b>${v.handSize}</b> tricks called · ${dealerNote}</div>
       <div class="bidrow">
       ${Array.from({ length: v.handSize + 1 }, (_, b) =>
         `<button class="bidbtn" data-action="bid" data-b="${b}" aria-label="Bid ${b}">${b}</button>`).join("")}
@@ -1186,11 +1260,11 @@ function renderGame(v) {
         <div class="showname suitink${v.trumpSuit}">${suitSVG(v.trumpSuit)} ${SUIT_NAMES[v.trumpSuit]}</div>
         <div class="showsub">${trumpRank} of ${SUIT_MANY[v.trumpSuit]} flipped · out of play</div>
       </div></div>` : "";
-  app().innerHTML = `<div class="screen game${myBidding ? " bidding-mine" : ""}${bidding ? " bidding-phase" : ""}${bidding && n > 4 ? " bidding-many" : ""}">
+  app().innerHTML = `<div class="screen game${myBidding ? " bidding-mine" : ""}${bidding ? " bidding-phase" : ""}${bidding && n > 4 ? " bidding-many" : ""}${!bidding && n > 5 ? " playing-many" : ""}">
     <div class="gamehead">
-      <span class="roundlabel">Round ${v.handSize}<small>of ${v.maxHand}</small></span>
+      <span class="roundlabel">Round ${v.handSize} of ${v.maxHand}</span>
       <span class="spacer"></span>
-      <button class="iconbtn" data-action="settings" aria-label="Settings">Settings</button>
+      <button class="iconbtn gear" data-action="settings" aria-label="Settings">${GEAR_SVG}</button>
       <span class="trumpmodule" role="img" aria-label="Trump ${trumpRank} of ${SUIT_MANY[v.trumpSuit]}">
         ${trumpFaceHTML(v.trumpCard, "minicard")}
         <span><span class="tlabel">Trump</span><br>
@@ -1206,14 +1280,8 @@ function renderGame(v) {
     ${myBidding ? "" : needPanelHTML(v)}
     ${center}
     ${myBidding ? "" : `<div class="promptrow"><span class="prompt status" aria-live="polite">${esc(promptText(v))}</span>
-      <button class="ghostbtn small" data-action="scores">Scores</button>
-      <button class="ghostbtn small" data-action="leave">Leave</button></div>`}
-    <div class="myline">
-      ${avatarHTML(me, v.players[me].name, me === v.dealer)}
-      <span class="myname">${esc(v.players[me].name)}</span>
-      ${bidFigureHTML(v.players[me], v.phase)}
-    </div>
-    ${hand.length ? `<div class="hand">${handHTML}</div>` : ""}
+      <button class="ghostbtn small" data-action="scores">Scores</button></div>`}
+    ${hand.length ? `<div class="hand${handRows.length > 1 ? " two-rows" : ""}">${handHTML}</div>` : ""}
   </div>`;
   S.lastView = JSON.parse(JSON.stringify(v));
   S.currentView = v;
@@ -1353,11 +1421,14 @@ function showSettings() {
     ${row("muted", "Mute sound", "Soft sounds off; remembered")}
     <div class="setrow"><span class="grow"><span class="setname">How to play</span>
       <div class="setsub">30-second refresher</div></span>
-      <button class="ghostbtn" data-action="tutorial">Open</button></div>`);
+      <button class="ghostbtn" data-action="tutorial">Open</button></div>
+    ${S.mode !== "home" ? `<div class="setrow"><span class="grow"><span class="setname">Leave game</span>
+      <div class="setsub">Back to the home screen</div></span>
+      <button class="ghostbtn" data-action="leave">Leave</button></div>` : ""}`);
 }
 const TUTORIAL = [
   ["Bid exact", "Each round, bid how many tricks you'll win. Hit it exactly and you get your tricks <b>+10 bonus</b>. Go over and it's <b>−10</b>. Come up short and you keep just your tricks."],
-  ["Trump", "A random card flips each round — its suit is <b>trump</b>. The big symbol in the middle and the module up top always show it."],
+  ["Trump", "A random card flips each round — its suit is <b>trump</b>. It is shown big in the center while you bid, and in the corner module all round."],
   ["Follow or cut", "You must <b>follow suit</b> if you can. No card of the led suit? <b>Cut</b> with trump to win, or discard. First lead of a round can't be trump."],
   ["Win what you need", "The violet panel always says it plainly: <b>Win 2 more</b>, <b>Bid made</b>, or <b>Win none</b>. Rounds grow 1, 2, 3… up to 10 cards. Highest total wins."],
 ];
@@ -1779,7 +1850,7 @@ document.addEventListener("pointermove", e => {
   if (Math.abs(drag.dy) > 8) drag.moved = true;
   if (drag.moved && drag.el.classList.contains("legal")) {
     const lift = Math.max(-90, Math.min(0, drag.dy));
-    drag.el.style.transform = `translateY(${lift - 10}px)`;
+    drag.el.style.transform = `translateY(${lift - 6}px)`;
     drag.el.style.zIndex = 40;
   }
 }, { passive: true });
@@ -1993,6 +2064,30 @@ window.__bonusDemo = function (kind) {
       else if (S.g.phase === "trickEnd") resolveTrick(S.g);
       else break;
     }
+    renderGame(viewFor(0)); return;
+  }
+  if (/^trick[678](w\d)?$/.test(kind)) {
+    // Full trick at 6/7/8 players for layout audit: clubs led, winner cuts
+    // with trump (default last seat; trick8w3 = seat 3 wins). trickEnd hold.
+    const tn = Number(kind[5]);
+    const winner = kind[6] === "w" ? Number(kind[7]) : tn - 1;
+    const names = ["Ravi", "Bolt", "Pixel", "Nova", "Echo", "Gizmo", "Orbit", "Vega"];
+    S = { mode: "solo", muted: !!SETTINGS.muted, timers: [], demo: true, note: "",
+      seats: mkSeats(names.slice(0, tn)) };
+    S.g = createGame(tn, 0); S.g.handSize = 4; startRound(S.g, rng);
+    const C = (suit, rank) => suit * 13 + (rank - 2);
+    S.g.trumpCard = C(0, 13); S.g.trumpSuit = 0; // trump K♠
+    S.g.bids = Array.from({ length: tn }, (_, i) => i % 3);
+    S.g.tricks = Array.from({ length: tn }, (_, i) => (i + 1) % 2);
+    S.g.hands = Array.from({ length: tn }, (_, i) =>
+      [C(1, 2 + i), C(2, 14 - i), C(1, 13 - i)]);
+    const clubRanks = [14, 12, 11, 10, 9, 8, 7, 6];
+    const order = Array.from({ length: tn }, (_, i) => (i + 1) % tn); // seat1 leads
+    S.g.trick = order.map((seat, i) => seat === winner
+      ? { seat, card: C(0, 2), cut: true }
+      : { seat, card: C(3, clubRanks[i]), cut: false });
+    S.g.phase = "trickEnd"; S.g.leader = 1; S.g.turn = winner;
+    S.g.trickNo = 2; S.g.lastWinner = winner;
     renderGame(viewFor(0)); return;
   }
   if (kind === "play10") {
